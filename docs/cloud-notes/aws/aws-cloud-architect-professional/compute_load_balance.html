@@ -2,62 +2,65 @@
 <html lang="pt-BR" dir="ltr" class="docs-wrapper plugin-docs plugin-id-default docs-version-current docs-doc-page docs-doc-id-cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance" data-has-hydrated="false">
 <head>
 <meta charset="UTF-8">
-<meta name="generator" content="Docusaurus v3.7.0">
-<title data-rh="true">Computação &amp; Balanceador de carga | Uniii docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.uniii.com.br/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.uniii.com.br/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance"><meta data-rh="true" property="og:locale" content="pt_BR"><meta data-rh="true" name="docusaurus_locale" content="pt-BR"><meta data-rh="true" name="docsearch:language" content="pt-BR"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Computação &amp; Balanceador de carga | Uniii docs"><meta data-rh="true" name="description" content="image-20230212210211474"><meta data-rh="true" property="og:description" content="image-20230212210211474"><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance"><link data-rh="true" rel="alternate" href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance" hreflang="pt-BR"><link data-rh="true" rel="alternate" href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance" hreflang="x-default"><link rel="stylesheet" href="/assets/css/styles.b1ec8075.css">
-<script src="/assets/js/runtime~main.80daf056.js" defer="defer"></script>
-<script src="/assets/js/main.cd85f0d2.js" defer="defer"></script>
+<meta name="generator" content="Docusaurus v3.10.2">
+<title data-rh="true">Computação &amp; Balanceador de carga | Uniii docs</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.uniii.com.br/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.uniii.com.br/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance"><meta data-rh="true" property="og:locale" content="pt_BR"><meta data-rh="true" name="docusaurus_locale" content="pt-BR"><meta data-rh="true" name="docsearch:language" content="pt-BR"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Computação &amp; Balanceador de carga | Uniii docs"><meta data-rh="true" name="description" content="EC2, contêineres (ECS, EKS, ECR), Lambda, balanceadores de carga, API Gateway, Route 53 e Global Accelerator."><meta data-rh="true" property="og:description" content="EC2, contêineres (ECS, EKS, ECR), Lambda, balanceadores de carga, API Gateway, Route 53 e Global Accelerator."><link data-rh="true" rel="icon" href="/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance"><link data-rh="true" rel="alternate" href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance" hreflang="pt-BR"><link data-rh="true" rel="alternate" href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Computação & Balanceador de carga","item":"https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance"}]}</script><link rel="stylesheet" href="/assets/css/styles.d4a72d8f.css">
+<script src="/assets/js/runtime~main.444d99c0.js" defer="defer"></script>
+<script src="/assets/js/main.b1892bd9.js" defer="defer"></script>
 </head>
-<body class="navigation-with-keyboard">
-<script>!function(){function t(t){document.documentElement.setAttribute("data-theme",t)}var e=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();t(null!==e?e:"light")}(),function(){try{const n=new URLSearchParams(window.location.search).entries();for(var[t,e]of n)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/img/logo.svg"><div role="region" aria-label="Pular para o conteúdo principal"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Pular para o conteúdo principal</a></div><nav aria-label="Main" class="navbar navbar--fixed-top"><div class="navbar__inner"><div class="navbar__items"><button aria-label="Alternar a barra de navegação" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo.svg" alt="Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/img/logo.svg" alt="Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Uniii Docs</b></a><a class="navbar__item navbar__link" href="/docs/developer-notes">Developer Notes</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/cloud-notes">Cloud Notes</a><a class="navbar__item navbar__link" href="/docs/devops-notes">DevOps Notes</a></div><div class="navbar__items navbar__items--right"><a href="https://www.linkedin.com/in/uniliva" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Linkedin<svg width="13.5" height="13.5" aria-hidden="true" viewBox="0 0 24 24" class="iconExternalLink_nPIU"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"></path></svg></a><a href="https://github.com/Uniliva" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-hidden="true" viewBox="0 0 24 24" class="iconExternalLink_nPIU"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"></path></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="Alterar entre os modos claro e escuro (modo modo claro ativado)" aria-label="Alterar entre os modos claro e escuro (modo modo claro ativado)" aria-live="polite" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" class="lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" class="darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Volte para o topo" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Docs sidebar" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/cloud-notes">☁️ Cloud Notes</a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/cloud-notes/aws/aws-cloud-develop-associate/certificacao">📝 AWS Certifications</a></div><ul style="display:block;overflow:visible;height:auto" class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-develop-associate/certificacao">Developer Associate</a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-associate">Architect Associate</a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/certificacao">Architect Professional</a></div><ul style="display:block;overflow:visible;height:auto" class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/certificacao">Certificação</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/identidade_federacao">Identidade e Federação</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/seguranca">Segurança</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance">Computação &amp; Balanceador de carga</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/storage">Armazenamento</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/caching">Caching</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/database">Bancos de dados</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/service_communication">Comunicação entre serviço</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/data_engineering">Engenharia de dados</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/monitoring">Monitoramento</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/deployment">Provisionamento de recursos</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/cost_control">Controle de custos</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/migration">Migração para a AWS</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/vpc">Networking</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/machine_learning">Machine Learning</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/outros_servicos">Outros Serviços</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/questoes_prova">O que cai na prova</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/resumo">Resumo Completo - AWS SAP-C02</a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/visao_geral">Visao Geral - Respostas aos Temas da Prova</a></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-advanced-architecting">Advanced Architecting on AWS</a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Breadcrumbs"><ul class="breadcrumbs" itemscope="" itemtype="https://schema.org/BreadcrumbList"><li class="breadcrumbs__item"><a aria-label="Página Inicial" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">📝 AWS Certifications</span><meta itemprop="position" content="1"></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Architect Professional</span><meta itemprop="position" content="2"></li><li itemscope="" itemprop="itemListElement" itemtype="https://schema.org/ListItem" class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link" itemprop="name">Computação &amp; Balanceador de carga</span><meta itemprop="position" content="3"></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">Nessa página</button></div><div class="theme-doc-markdown markdown"><header><h1>Computação &amp; Balanceador de carga</h1></header><p><img decoding="async" loading="lazy" alt="image-20230212210211474" src="/assets/images/image-20230212210211474-e470bdaf6ebad21ca7de1b4971c88dc4.png" width="1128" height="497" class="img_ev3q"></p>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/img/logo.svg"><div role="region" aria-label="Pular para o conteúdo principal"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Pular para o conteúdo principal</a></div><nav aria-label="Navegação principal" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Alternar painel de navegação" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/"><div class="navbar__logo"><img src="/img/logo.svg" alt="Logo" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/img/logo.svg" alt="Logo" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate">Uniii Docs</b></a><a class="navbar__item navbar__link" href="/docs/developer-notes">Developer Notes</a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/docs/cloud-notes">Cloud Notes</a><a class="navbar__item navbar__link" href="/docs/devops-notes">DevOps Notes</a><a class="navbar__item navbar__link" href="/docs/ai-notes">AI Notes</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><a href="https://www.linkedin.com/in/uniliva" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">Linkedin<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><a href="https://github.com/Uniliva" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(opens in new tab)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="modo do sistema" aria-label="Mudar entre modo claro e escuro (modo do sistema está ativo)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Voltar para o topo" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Painel lateral de documentos" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/docs/cloud-notes"><span class="linkLabel_WmDU">☁️ Cloud Notes</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/docs/cloud-notes/aws/aws-cloud-develop-associate/certificacao"><span class="categoryLinkLabel_W154">📝 AWS Certifications</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-develop-associate/certificacao"><span class="categoryLinkLabel_W154">Developer Associate</span></a></div></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-associate"><span class="linkLabel_WmDU">Architect Associate</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-2 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/certificacao"><span class="categoryLinkLabel_W154">Architect Professional</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/certificacao"><span class="linkLabel_WmDU">Certificação</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/identidade_federacao"><span class="linkLabel_WmDU">Identidade e Federação</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/seguranca"><span class="linkLabel_WmDU">Segurança</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/compute_load_balance"><span class="linkLabel_WmDU">Computação &amp; Balanceador de carga</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/storage"><span class="linkLabel_WmDU">Armazenamento</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/caching"><span class="linkLabel_WmDU">Caching</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/database"><span class="linkLabel_WmDU">Bancos de dados</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/service_communication"><span class="linkLabel_WmDU">Comunicação entre serviço</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/data_engineering"><span class="linkLabel_WmDU">Engenharia de dados</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/monitoring"><span class="linkLabel_WmDU">Monitoramento</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/deployment"><span class="linkLabel_WmDU">Provisionamento de recursos</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/cost_control"><span class="linkLabel_WmDU">Controle de custos</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/migration"><span class="linkLabel_WmDU">Migração para a AWS</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/vpc"><span class="linkLabel_WmDU">Networking</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/machine_learning"><span class="linkLabel_WmDU">Machine Learning</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/outros_servicos"><span class="linkLabel_WmDU">Outros Serviços</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/questoes_prova"><span class="linkLabel_WmDU">O que cai na prova</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/resumo"><span class="linkLabel_WmDU">Resumo Completo - AWS SAP-C02</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-3 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/visao_geral"><span class="linkLabel_WmDU">Visão geral - Respostas aos temas da prova</span></a></li></ul></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/docs/cloud-notes/aws/aws-advanced-architecting"><span class="linkLabel_WmDU">Advanced Architecting on AWS</span></a></li></ul></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Trilha"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Página Inicial" class="breadcrumbs__link" href="/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">📝 AWS Certifications</span></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Architect Professional</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Computação &amp; Balanceador de carga</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">Nesta página</button></div><div class="theme-doc-markdown markdown"><header><h1>Computação &amp; Balanceador de carga</h1></header><p><img decoding="async" loading="lazy" alt="image-20230212210211474" src="/assets/images/image-20230212210211474-e470bdaf6ebad21ca7de1b4971c88dc4.png" width="1128" height="497" class="img_ev3q"></p>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="ec2---elastic-compute-cloud">EC2 - Elastic Compute Cloud<a href="#ec2---elastic-compute-cloud" class="hash-link" aria-label="Link direto para EC2 - Elastic Compute Cloud" title="Link direto para EC2 - Elastic Compute Cloud">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ec2---elastic-compute-cloud">EC2 - Elastic Compute Cloud<a href="#ec2---elastic-compute-cloud" class="hash-link" aria-label="Link direto para EC2 - Elastic Compute Cloud" title="Link direto para EC2 - Elastic Compute Cloud" translate="no">​</a></h2>
 <ul>
-<li><strong>Elastic Compute Cloud</strong> (EC2).</li>
-<li>Máquinas na nuvem que podem ser utilizadas sob demanda.</li>
-<li>O armazenamento pode ser feito de duas formas:<!-- -->
+<li class=""><strong>Elastic Compute Cloud</strong> (EC2).</li>
+<li class="">Máquinas na nuvem que podem ser utilizadas sob demanda.</li>
+<li class="">O armazenamento pode ser feito de duas formas:<!-- -->
 <ul>
-<li><strong>Network-attached:</strong>
+<li class=""><strong>Network-attached:</strong>
 <ul>
-<li>EBS (Elastic Block Storage).</li>
+<li class="">EBS (Elastic Block Storage).</li>
 </ul>
 </li>
-<li><strong>Hardware (EC2 Instance Store):</strong>
+<li class=""><strong>Hardware (EC2 Instance Store):</strong>
 <ul>
-<li>Armazenamento físico diretamente na instância.</li>
+<li class="">Armazenamento físico diretamente na instância.</li>
 </ul>
 </li>
 </ul>
 </li>
-<li>A instância precisa estar conectada a uma rede.</li>
-<li>Deve possuir um firewall (<strong>Security Group</strong>).</li>
-<li>Quando a instância é parada, os dados da memória são perdidos, mas os dados armazenados no <strong>EBS</strong> são mantidos até a próxima inicialização.</li>
-<li>Caso queira preservar os dados em memória ao parar a instância, use a opção <strong>Hibernate</strong> (hibernar), que mantém os dados na RAM.</li>
-<li>Quando a instância é encerrada:<!-- -->
+<li class="">A instância precisa estar conectada a uma rede.</li>
+<li class="">Deve possuir um firewall (<strong>Security Group</strong>).</li>
+<li class="">Quando a instância é parada, os dados da memória são perdidos, mas os dados armazenados no <strong>EBS</strong> são mantidos até a próxima inicialização.</li>
+<li class="">Caso queira preservar os dados em memória ao parar a instância, use a opção <strong>Hibernate</strong> (hibernar), que mantém os dados na RAM.</li>
+<li class="">Quando a instância é encerrada:<!-- -->
 <ul>
-<li>Os dados da memória e do <strong>EBS</strong> principal são perdidos.</li>
-<li>É possível adicionar um segundo EBS ou marcar a opção para preservar o volume principal.</li>
+<li class="">Os dados da memória e do <strong>EBS</strong> principal são perdidos.</li>
+<li class="">É possível adicionar um segundo EBS ou marcar a opção para preservar o volume principal.</li>
 </ul>
 </li>
 </ul>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>EC2 Nitro</div><div class="admonitionContent_BuS1"><p><strong>EC2 Nitro</strong> é uma tecnologia de virtualização da AWS que:</p><ul>
-<li>Melhora o desempenho da rede.</li>
-<li>Aumenta a eficiência de <strong>IOPS</strong> (operações de entrada/saída por segundo) no armazenamento <strong>EBS</strong>.</li>
+<li class="">Melhora o desempenho da rede.</li>
+<li class="">Aumenta a eficiência de <strong>IOPS</strong> (operações de entrada/saída por segundo) no armazenamento <strong>EBS</strong>.</li>
 </ul></div></div>
 <div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>EC2 Graviton</div><div class="admonitionContent_BuS1"><ul>
-<li>Proporciona melhor desempenho em relação ao custo, sendo <strong>46% mais eficiente</strong> que a 5ª geração.</li>
-<li>Suporta vários sistemas operacionais, como Linux e Amazon Linux 2 (AML 2).</li>
-<li><strong>Não é compatível com Windows.</strong></li>
+<li class="">Proporciona melhor desempenho em relação ao custo, sendo <strong>46% mais eficiente</strong> que a 5ª geração.</li>
+<li class="">Suporta vários sistemas operacionais, como Linux e Amazon Linux 2 (AML 2).</li>
+<li class=""><strong>Não é compatível com Windows.</strong></li>
 </ul></div></div>
 <hr>
 <blockquote>
 <p><strong>EC2 vCPU</strong></p>
 </blockquote>
 <ul>
-<li>Uma <strong>CPU física</strong> pode ter múltiplos núcleos (<strong>cores</strong>), cada um com múltiplas <strong>threads</strong>.</li>
-<li>Uma <strong>vCPU</strong> representa uma dessas threads.</li>
-<li>É possível configurar a quantidade de vCPUs conforme a necessidade da aplicação.<!-- -->
+<li class="">Uma <strong>CPU física</strong> pode ter múltiplos núcleos (<strong>cores</strong>), cada um com múltiplas <strong>threads</strong>.</li>
+<li class="">Uma <strong>vCPU</strong> representa uma dessas threads.</li>
+<li class="">É possível configurar a quantidade de vCPUs conforme a necessidade da aplicação.<!-- -->
 <ul>
-<li>Exemplo: uma aplicação Node.js que é <strong>single-threaded</strong> pode utilizar apenas <strong>1 vCPU</strong>.</li>
+<li class="">Exemplo: uma aplicação Node.js que é <strong>single-threaded</strong> pode utilizar apenas <strong>1 vCPU</strong>.</li>
 </ul>
 </li>
 </ul>
@@ -66,30 +69,30 @@
 <p><strong>Placement Groups (Grupos de Posicionamento)</strong></p>
 </blockquote>
 <ul>
-<li>Define a estratégia de posicionamento das instâncias EC2:<!-- -->
+<li class="">Define a estratégia de posicionamento das instâncias EC2:<!-- -->
 <ul>
-<li><strong>Cluster:</strong>
+<li class=""><strong>Cluster:</strong>
 <ul>
-<li>Todas as instâncias ficam juntas.</li>
-<li>Baixa latência, mas ficam em uma única <strong>AZ (Availability Zone)</strong>.</li>
-<li>Alta performance, porém com maior risco de falha.</li>
-<li>Ideal para <strong>processamento de Big Data</strong> e <strong>aplicações com baixa latência de rede</strong>.</li>
+<li class="">Todas as instâncias ficam juntas.</li>
+<li class="">Baixa latência, mas ficam em uma única <strong>AZ (Availability Zone)</strong>.</li>
+<li class="">Alta performance, porém com maior risco de falha.</li>
+<li class="">Ideal para <strong>processamento de Big Data</strong> e <strong>aplicações com baixa latência de rede</strong>.</li>
 </ul>
 </li>
-<li><strong>Spread:</strong>
+<li class=""><strong>Spread:</strong>
 <ul>
-<li>Instâncias espalhadas em servidores diferentes, até <strong>7 por AZ</strong>.</li>
-<li>Reduz riscos de indisponibilidade.</li>
-<li>Indicado para <strong>aplicações críticas</strong>.</li>
+<li class="">Instâncias espalhadas em servidores diferentes, até <strong>7 por AZ</strong>.</li>
+<li class="">Reduz riscos de indisponibilidade.</li>
+<li class="">Indicado para <strong>aplicações críticas</strong>.</li>
 </ul>
 </li>
-<li><strong>Partition:</strong>
+<li class=""><strong>Partition:</strong>
 <ul>
-<li>Similar ao Spread, mas as instâncias são distribuídas em <strong>diferentes partições (racks)</strong> dentro de uma AZ.</li>
-<li>Pode ter até <strong>7 partições por AZ</strong> e centenas de instâncias.</li>
-<li><strong>Partições não compartilham o mesmo rack</strong>.</li>
-<li>Se uma partição falhar, todas as instâncias dentro dela serão perdidas.</li>
-<li>Instâncias podem compartilhar dados da partição via <strong>EC2 Metadata</strong>.</li>
+<li class="">Similar ao Spread, mas as instâncias são distribuídas em <strong>diferentes partições (racks)</strong> dentro de uma AZ.</li>
+<li class="">Pode ter até <strong>7 partições por AZ</strong> e centenas de instâncias.</li>
+<li class=""><strong>Partições não compartilham o mesmo rack</strong>.</li>
+<li class="">Se uma partição falhar, todas as instâncias dentro dela serão perdidas.</li>
+<li class="">Instâncias podem compartilhar dados da partição via <strong>EC2 Metadata</strong>.</li>
 </ul>
 </li>
 </ul>
@@ -97,88 +100,88 @@
 </ul>
 <div class="wrapper_vprU"><button class="fullscreenBtn_C945" title="Tela cheia" aria-label="Abrir diagrama em tela cheia"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
 <table><thead><tr><th>Placement Group</th><th>Max Instâncias</th><th>Caso de Uso</th><th>Risco</th></tr></thead><tbody><tr><td><strong>Cluster</strong></td><td>Sem limite</td><td>HPC, Big Data, baixa latência</td><td>Alto (mesma AZ/rack)</td></tr><tr><td><strong>Spread</strong></td><td>7 por AZ</td><td>Apps críticas, HA</td><td>Baixo</td></tr><tr><td><strong>Partition</strong></td><td>Centenas (7 partições/AZ)</td><td>Hadoop, Cassandra, Kafka</td><td>Médio</td></tr></tbody></table>
-<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>atenção</div><div class="admonitionContent_BuS1"><p><strong>Mover uma instância entre Placement Groups:</strong></p><ul>
-<li>É necessário <strong>parar a instância</strong>.</li>
-<li>Utilizar <strong>CLI</strong> para alterar o Placement Group.</li>
-<li>Reiniciar a instância após a mudança.</li>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>aviso</div><div class="admonitionContent_BuS1"><p><strong>Mover uma instância entre Placement Groups:</strong></p><ul>
+<li class="">É necessário <strong>parar a instância</strong>.</li>
+<li class="">Utilizar <strong>CLI</strong> para alterar o Placement Group.</li>
+<li class="">Reiniciar a instância após a mudança.</li>
 </ul></div></div>
 <hr>
 <blockquote>
 <p>Auto Scaling Group</p>
 </blockquote>
 <ul>
-<li>Permite ajustar automaticamente a quantidade de instâncias <strong>EC2</strong> com base na demanda.</li>
-<li>O ajuste pode ser feito com <strong>CloudWatch</strong> através de métricas ou eventos.</li>
-<li>Não há cobrança pelo <strong>Auto Scaling Group</strong>, apenas pelos recursos utilizados.
+<li class="">Permite ajustar automaticamente a quantidade de instâncias <strong>EC2</strong> com base na demanda.</li>
+<li class="">O ajuste pode ser feito com <strong>CloudWatch</strong> através de métricas ou eventos.</li>
+<li class="">Não há cobrança pelo <strong>Auto Scaling Group</strong>, apenas pelos recursos utilizados.
 <strong>Características principais:</strong></li>
-<li><strong>Escalabilidade:</strong> capacidade de aumentar ou reduzir instâncias.</li>
-<li><strong>Elasticidade:</strong> ajuste dinâmico com base na necessidade.</li>
-<li><strong>Agilidade:</strong> provisionamento rápido de infraestrutura.
+<li class=""><strong>Escalabilidade:</strong> capacidade de aumentar ou reduzir instâncias.</li>
+<li class=""><strong>Elasticidade:</strong> ajuste dinâmico com base na necessidade.</li>
+<li class=""><strong>Agilidade:</strong> provisionamento rápido de infraestrutura.
 <strong>Políticas de escalabilidade:</strong></li>
-<li><strong>Dynamic Scaling Policy:</strong>
+<li class=""><strong>Dynamic Scaling Policy:</strong>
 <ul>
-<li>Baseia-se em métricas do <strong>CloudWatch</strong>, como <strong>CPUUtilization</strong> e <strong>RequestCountPerTarget</strong>.</li>
+<li class="">Baseia-se em métricas do <strong>CloudWatch</strong>, como <strong>CPUUtilization</strong> e <strong>RequestCountPerTarget</strong>.</li>
 </ul>
 </li>
-<li><strong>Scheduled Scaling Policy:</strong>
+<li class=""><strong>Scheduled Scaling Policy:</strong>
 <ul>
-<li>Agendamento para um período específico (ex: horário comercial).</li>
+<li class="">Agendamento para um período específico (ex: horário comercial).</li>
 </ul>
 </li>
-<li><strong>Predictive Scaling Policy:</strong>
+<li class=""><strong>Predictive Scaling Policy:</strong>
 <ul>
-<li>Utiliza <strong>Machine Learning</strong> para prever e ajustar a escalabilidade com base em dados históricos.</li>
+<li class="">Utiliza <strong>Machine Learning</strong> para prever e ajustar a escalabilidade com base em dados históricos.</li>
 </ul>
 </li>
 </ul>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>nota</div><div class="admonitionContent_BuS1"><p><strong>Para certificação:</strong></p><ul>
-<li>O <strong>Auto Scaling Group</strong> encerra instâncias seguindo estas etapas:<!-- -->
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>observação</div><div class="admonitionContent_BuS1"><p><strong>Para certificação:</strong></p><ul>
+<li class="">O <strong>Auto Scaling Group</strong> encerra instâncias seguindo estas etapas:<!-- -->
 <ol>
-<li>Encontra a AZ com maior número de instâncias.</li>
-<li>Remove a instância com a configuração mais antiga.</li>
+<li class="">Encontra a AZ com maior número de instâncias.</li>
+<li class="">Remove a instância com a configuração mais antiga.</li>
 </ol>
 </li>
-<li><strong>Diferença entre Launch Configuration e Launch Template:</strong>
+<li class=""><strong>Diferença entre Launch Configuration e Launch Template:</strong>
 <ul>
-<li><strong>Launch Configuration:</strong> legado, precisa ser recriado para cada alteração.</li>
-<li><strong>Launch Template:</strong> moderno, com suporte a versionamento e configuração flexível.</li>
+<li class=""><strong>Launch Configuration:</strong> legado, precisa ser recriado para cada alteração.</li>
+<li class=""><strong>Launch Template:</strong> moderno, com suporte a versionamento e configuração flexível.</li>
 </ul>
 </li>
 </ul></div></div>
 <p><strong>Importante</strong></p>
 <ul>
-<li>Acesse pra mais <a href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-associate#ec2" target="_blank" rel="noopener noreferrer">detalhes do EC2</a></li>
-<li>Veja também <a href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-associate#alta-performance-computacional-hpc" target="_blank" rel="noopener noreferrer">HPC - Alta performance</a></li>
+<li class="">Acesse pra mais <a class="" href="/docs/cloud-notes/aws/aws-cloud-architect-associate#ec2">detalhes do EC2</a></li>
+<li class="">Veja também <a class="" href="/docs/cloud-notes/aws/aws-cloud-architect-associate#alta-performance-computacional-hpc">HPC - Alta performance</a></li>
 </ul>
 <p>Para informações detalhadas sobre tipos de instâncias, acesse:</p>
 <ul>
-<li><a href="https://aws.amazon.com/pt/ec2/instance-types/" target="_blank" rel="noopener noreferrer">AWS EC2 Instance Types</a></li>
-<li><a href="https://instances.vantage.sh/" target="_blank" rel="noopener noreferrer">Vantage - AWS Instances</a></li>
+<li class=""><a href="https://aws.amazon.com/pt/ec2/instance-types/" target="_blank" rel="noopener noreferrer" class="">AWS EC2 Instance Types</a></li>
+<li class=""><a href="https://instances.vantage.sh/" target="_blank" rel="noopener noreferrer" class="">Vantage - AWS Instances</a></li>
 </ul>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="ecs---elastic-container-service">ECS - Elastic Container Service<a href="#ecs---elastic-container-service" class="hash-link" aria-label="Link direto para ECS - Elastic Container Service" title="Link direto para ECS - Elastic Container Service">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecs---elastic-container-service">ECS - Elastic Container Service<a href="#ecs---elastic-container-service" class="hash-link" aria-label="Link direto para ECS - Elastic Container Service" title="Link direto para ECS - Elastic Container Service" translate="no">​</a></h2>
 <ul>
-<li><strong>Elastic Container Service (ECS)</strong> - Serviço de container proprietário da AWS.</li>
-<li>Você deve prover e manter a infraestrutura (instâncias EC2) ou utilizar o <strong>Fargate</strong>, que abstrai esse gerenciamento.</li>
-<li>O ECS em si não tem custo, você paga apenas pelos recursos utilizados (EC2, EBS, etc.).</li>
-<li>Para subir um container, primeiro é necessário configurar uma <strong>ECS Task</strong>, que descreve como o container será construído. A Task é semelhante a um arquivo <strong>docker-compose</strong> e define:<!-- -->
+<li class=""><strong>Elastic Container Service (ECS)</strong> - Serviço de container proprietário da AWS.</li>
+<li class="">Você deve prover e manter a infraestrutura (instâncias EC2) ou utilizar o <strong>Fargate</strong>, que abstrai esse gerenciamento.</li>
+<li class="">O ECS em si não tem custo, você paga apenas pelos recursos utilizados (EC2, EBS, etc.).</li>
+<li class="">Para subir um container, primeiro é necessário configurar uma <strong>ECS Task</strong>, que descreve como o container será construído. A Task é semelhante a um arquivo <strong>docker-compose</strong> e define:<!-- -->
 <ul>
-<li>Políticas de acesso a recursos utilizados pela aplicação.</li>
-<li>Configurações de rede e grupos de segurança.</li>
+<li class="">Políticas de acesso a recursos utilizados pela aplicação.</li>
+<li class="">Configurações de rede e grupos de segurança.</li>
 </ul>
 </li>
-<li>As Tasks podem ser disparadas pelo <strong>EventBridge</strong>, que aciona a execução do ECS.</li>
-<li>Integração direta com o <strong>Application Load Balancer</strong> e <strong>Network Load Balancer</strong>.</li>
+<li class="">As Tasks podem ser disparadas pelo <strong>EventBridge</strong>, que aciona a execução do ECS.</li>
+<li class="">Integração direta com o <strong>Application Load Balancer</strong> e <strong>Network Load Balancer</strong>.</li>
 </ul>
-<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>info</div><div class="admonitionContent_BuS1"><p>A <strong>ECS Task</strong> é um conceito essencial para a certificação AWS. Você deve entender como configurá-la e como ela se relaciona com a execução dos containers.</p></div></div>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>informação</div><div class="admonitionContent_BuS1"><p>A <strong>ECS Task</strong> é um conceito essencial para a certificação AWS. Você deve entender como configurá-la e como ela se relaciona com a execução dos containers.</p></div></div>
 <blockquote>
 <p>Conceitos</p>
 </blockquote>
 <ul>
-<li><strong>Execução em EC2 vs. Fargate:</strong>
+<li class=""><strong>Execução em EC2 vs. Fargate:</strong>
 <ul>
-<li>EC2: Requer provisionamento e gerenciamento das instâncias.</li>
-<li>Fargate: AWS gerencia automaticamente a infraestrutura.</li>
+<li class="">EC2: Requer provisionamento e gerenciamento das instâncias.</li>
+<li class="">Fargate: AWS gerencia automaticamente a infraestrutura.</li>
 </ul>
 </li>
 </ul>
@@ -192,34 +195,34 @@
 <img decoding="async" loading="lazy" alt="fagate_ec2" src="/assets/images/image-20210903074403137-43c3400c4426dee0aa81dcf19fcc7c02.png" width="647" height="464" class="img_ev3q">
 <img decoding="async" loading="lazy" alt="ec2-fargate" src="/assets/images/image-20210903074442934-89b15bf6f45215c1621d3d87a1172b54.png" width="669" height="335" class="img_ev3q"></p>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="eks---elastic-kubernetes-service">EKS - Elastic Kubernetes Service<a href="#eks---elastic-kubernetes-service" class="hash-link" aria-label="Link direto para EKS - Elastic Kubernetes Service" title="Link direto para EKS - Elastic Kubernetes Service">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="eks---elastic-kubernetes-service">EKS - Elastic Kubernetes Service<a href="#eks---elastic-kubernetes-service" class="hash-link" aria-label="Link direto para EKS - Elastic Kubernetes Service" title="Link direto para EKS - Elastic Kubernetes Service" translate="no">​</a></h2>
 <ul>
-<li><strong>Amazon Elastic Kubernetes Service (EKS)</strong> - Serviço de Kubernetes totalmente gerenciado pela AWS.</li>
-<li>Custo de <strong>$0,1 por hora por cluster</strong> Kubernetes (~$75/mês) mais os recursos utilizados (EC2, EBS, etc.).</li>
-<li><strong>Deploy complexo</strong>, requer conhecimento especializado.</li>
-<li><strong>Open source</strong>, facilitando a migração entre nuvens.</li>
-<li>Utiliza o <strong>ECR</strong> para armazenar as imagens.</li>
+<li class=""><strong>Amazon Elastic Kubernetes Service (EKS)</strong> - Serviço de Kubernetes totalmente gerenciado pela AWS.</li>
+<li class="">Custo de <strong>$0,1 por hora por cluster</strong> Kubernetes (~$75/mês) mais os recursos utilizados (EC2, EBS, etc.).</li>
+<li class=""><strong>Deploy complexo</strong>, requer conhecimento especializado.</li>
+<li class=""><strong>Open source</strong>, facilitando a migração entre nuvens.</li>
+<li class="">Utiliza o <strong>ECR</strong> para armazenar as imagens.</li>
 </ul>
 <blockquote>
 <p>Tipos de Nodes</p>
 </blockquote>
 <ul>
-<li><strong>Gerenciados pela AWS</strong></li>
-<li><strong>Gerenciados pelo cliente</strong></li>
-<li><strong>AWS Fargate</strong></li>
+<li class=""><strong>Gerenciados pela AWS</strong></li>
+<li class=""><strong>Gerenciados pelo cliente</strong></li>
+<li class=""><strong>AWS Fargate</strong></li>
 </ul>
 <blockquote>
 <p>Volumes</p>
 </blockquote>
 <ul>
-<li>Ao criar um node, é necessário especificar a classe de armazenamento.</li>
-<li>Utiliza <strong>CSI (Container Storage Interface)</strong>.</li>
-<li>Suporte a:<!-- -->
+<li class="">Ao criar um node, é necessário especificar a classe de armazenamento.</li>
+<li class="">Utiliza <strong>CSI (Container Storage Interface)</strong>.</li>
+<li class="">Suporte a:<!-- -->
 <ul>
-<li><strong>EBS</strong></li>
-<li><strong>EFS (quando usando Fargate)</strong></li>
-<li><strong>FSx for Lustre</strong></li>
-<li><strong>FSx for NetApp ONTAP</strong></li>
+<li class=""><strong>EBS</strong></li>
+<li class=""><strong>EFS (quando usando Fargate)</strong></li>
+<li class=""><strong>FSx for Lustre</strong></li>
+<li class=""><strong>FSx for NetApp ONTAP</strong></li>
 </ul>
 </li>
 </ul>
@@ -228,123 +231,123 @@
 <p>EKS On-Premises (EKS Anywhere)</p>
 </blockquote>
 <ul>
-<li>
+<li class="">
 <p>Permite rodar o <strong>EKS no ambiente on-premises</strong>.</p>
 </li>
-<li>
+<li class="">
 <p>Pode-se utilizar uma <strong>AMI customizada da Amazon para Kubernetes</strong> localmente.</p>
 </li>
-<li>
+<li class="">
 <p>Conexão do <strong>EKS on-premises à AWS</strong> via <strong>EKS Connector</strong>.</p>
 </li>
-<li>
+<li class="">
 <p>Útil para casos onde:</p>
 <ul>
-<li>É necessário <strong>reduzir latência</strong>.</li>
-<li>Existem <strong>regras regulatórias</strong> exigindo armazenamento local de dados (exemplo: dados governamentais do Chile).</li>
+<li class="">É necessário <strong>reduzir latência</strong>.</li>
+<li class="">Existem <strong>regras regulatórias</strong> exigindo armazenamento local de dados (exemplo: dados governamentais do Chile).</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="eks" src="/assets/images/image-20210903074736202-d8dffe48459feeddfdf07417d0f3cd8f.png" width="1059" height="537" class="img_ev3q"></p>
 </li>
 </ul>
-<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>atenção</div><div class="admonitionContent_BuS1"><p>O EKS Anywhere é um tema relevante para certificações, pois permite rodar Kubernetes em ambientes híbridos.</p></div></div>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>aviso</div><div class="admonitionContent_BuS1"><p>O EKS Anywhere é um tema relevante para certificações, pois permite rodar Kubernetes em ambientes híbridos.</p></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="ecr---elastic-container-registry">ECR - Elastic Container Registry<a href="#ecr---elastic-container-registry" class="hash-link" aria-label="Link direto para ECR - Elastic Container Registry" title="Link direto para ECR - Elastic Container Registry">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ecr---elastic-container-registry">ECR - Elastic Container Registry<a href="#ecr---elastic-container-registry" class="hash-link" aria-label="Link direto para ECR - Elastic Container Registry" title="Link direto para ECR - Elastic Container Registry" translate="no">​</a></h2>
 <ul>
-<li><strong>AWS Elastic Container Registry (ECR)</strong> - Repositório de imagens de containers.</li>
-<li>Pode conter <strong>repositórios públicos e privados</strong>.</li>
-<li><strong>Alta integração com ECS e EKS</strong>.</li>
-<li>Acessos controlados via <strong>IAM</strong>.</li>
-<li><strong>Suporte à replicação</strong> em múltiplas regiões e contas AWS.</li>
+<li class=""><strong>AWS Elastic Container Registry (ECR)</strong> - Repositório de imagens de containers.</li>
+<li class="">Pode conter <strong>repositórios públicos e privados</strong>.</li>
+<li class=""><strong>Alta integração com ECS e EKS</strong>.</li>
+<li class="">Acessos controlados via <strong>IAM</strong>.</li>
+<li class=""><strong>Suporte à replicação</strong> em múltiplas regiões e contas AWS.</li>
 </ul>
 <blockquote>
 <p>Segurança e Scans de Imagens</p>
 </blockquote>
 <ul>
-<li>Possui scanner de segurança integrado:<!-- -->
+<li class="">Possui scanner de segurança integrado:<!-- -->
 <ul>
-<li><strong>Base scanning (CVE)</strong> - Notifica vulnerabilidades via <strong>EventBridge</strong>.</li>
-<li><strong>Scan profundo</strong> - Utiliza o <strong>Amazon Inspector</strong> para análises mais detalhadas.</li>
+<li class=""><strong>Base scanning (CVE)</strong> - Notifica vulnerabilidades via <strong>EventBridge</strong>.</li>
+<li class=""><strong>Scan profundo</strong> - Utiliza o <strong>Amazon Inspector</strong> para análises mais detalhadas.</li>
 </ul>
 </li>
 </ul>
 <div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"></path></svg></span>perigo</div><div class="admonitionContent_BuS1"><p>A segurança das imagens de containers é frequentemente abordada em certificações AWS. Certifique-se de entender como funcionam os scans e as notificações de vulnerabilidades.</p></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="aws-lambda">AWS Lambda<a href="#aws-lambda" class="hash-link" aria-label="Link direto para AWS Lambda" title="Link direto para AWS Lambda">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aws-lambda">AWS Lambda<a href="#aws-lambda" class="hash-link" aria-label="Link direto para AWS Lambda" title="Link direto para AWS Lambda" translate="no">​</a></h2>
 <ul>
-<li>Trabalha com eventos.</li>
-<li>Possui de <strong>128 MB</strong> até <strong>10 GB</strong> de memória disponível.</li>
-<li>Tem escopo regional.</li>
-<li>Pagamento baseado no <strong>milissegundo</strong> de execução.</li>
-<li><strong>Serverless</strong> (não há necessidade de gerenciar servidores).</li>
-<li>Foco no código da aplicação, sem preocupações com infraestrutura.</li>
-<li>É necessário monitoramento adequado, pois a infraestrutura é liberada após o uso.</li>
-<li>Provisiona servidores automaticamente conforme a demanda.</li>
-<li><strong>Altamente disponível</strong> e <strong>tolerante a falhas</strong>.</li>
-<li>Tempo máximo de execução: <strong>15 minutos</strong>.</li>
-<li>Cobrança a cada <strong>100 milissegundos de uso</strong>.</li>
-<li>Faz escalonamento horizontal e pode ter <strong>até 999 execuções simultâneas</strong>.</li>
+<li class="">Trabalha com eventos.</li>
+<li class="">Possui de <strong>128 MB</strong> até <strong>10 GB</strong> de memória disponível.</li>
+<li class="">Tem escopo regional.</li>
+<li class="">Pagamento baseado no <strong>milissegundo</strong> de execução.</li>
+<li class=""><strong>Serverless</strong> (não há necessidade de gerenciar servidores).</li>
+<li class="">Foco no código da aplicação, sem preocupações com infraestrutura.</li>
+<li class="">É necessário monitoramento adequado, pois a infraestrutura é liberada após o uso.</li>
+<li class="">Provisiona servidores automaticamente conforme a demanda.</li>
+<li class=""><strong>Altamente disponível</strong> e <strong>tolerante a falhas</strong>.</li>
+<li class="">Tempo máximo de execução: <strong>15 minutos</strong>.</li>
+<li class="">Cobrança a cada <strong>100 milissegundos de uso</strong>.</li>
+<li class="">Faz escalonamento horizontal e pode ter <strong>até 999 execuções simultâneas</strong>.</li>
 </ul>
 <hr>
 <blockquote>
 <p>Triggers</p>
 </blockquote>
 <ul>
-<li>API Gateway,</li>
-<li>Kinesis,</li>
-<li>DynamoDB Data Streams,</li>
-<li>S3 events,</li>
-<li>CloudFront,</li>
-<li>EventBridge,</li>
-<li>SNS, SQS,</li>
-<li>CloudWatch Logs,</li>
-<li>AWS Cognito,</li>
+<li class="">API Gateway,</li>
+<li class="">Kinesis,</li>
+<li class="">DynamoDB Data Streams,</li>
+<li class="">S3 events,</li>
+<li class="">CloudFront,</li>
+<li class="">EventBridge,</li>
+<li class="">SNS, SQS,</li>
+<li class="">CloudWatch Logs,</li>
+<li class="">AWS Cognito,</li>
 </ul>
-<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>info</div><div class="admonitionContent_BuS1"><p>É essencial entender os diferentes gatilhos (triggers) do AWS Lambda para a certificação AWS.</p></div></div>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>informação</div><div class="admonitionContent_BuS1"><p>É essencial entender os diferentes gatilhos (triggers) do AWS Lambda para a certificação AWS.</p></div></div>
 <hr>
 <blockquote>
 <p>Limitações</p>
 </blockquote>
 <ul>
-<li>
+<li class="">
 <p><strong>Execução</strong></p>
 <ul>
-<li><strong>Alocação de memória:</strong> 128MB - 10GB.</li>
-<li><strong>CPU:</strong> Vinculada à memória RAM (não é possível alterar diretamente).<!-- -->
+<li class=""><strong>Alocação de memória:</strong> 128MB - 10GB.</li>
+<li class=""><strong>CPU:</strong> Vinculada à memória RAM (não é possível alterar diretamente).<!-- -->
 <ul>
-<li>2vCPU - 1,719 MB de RAM.</li>
-<li>6vCPU - 10,240 MB de RAM.</li>
+<li class="">2vCPU - 1,719 MB de RAM.</li>
+<li class="">6vCPU - 10,240 MB de RAM.</li>
 </ul>
 </li>
-<li><strong>Tempo máximo de execução:</strong> 15 minutos.</li>
-<li><strong>Variáveis de ambiente:</strong> até 4KB.</li>
-<li><strong>Espaço em disco no container do Lambda (/tmp):</strong> 10 MB.</li>
-<li><strong>Execuções simultâneas da mesma Lambda:</strong> 1000 (pode ser alterado mediante solicitação).</li>
-<li><strong>Tamanho do payload:</strong>
+<li class=""><strong>Tempo máximo de execução:</strong> 15 minutos.</li>
+<li class=""><strong>Variáveis de ambiente:</strong> até 4KB.</li>
+<li class=""><strong>Espaço em disco no container do Lambda (/tmp):</strong> 10 MB.</li>
+<li class=""><strong>Execuções simultâneas da mesma Lambda:</strong> 1000 (pode ser alterado mediante solicitação).</li>
+<li class=""><strong>Tamanho do payload:</strong>
 <ul>
-<li>6MB (síncrono).</li>
-<li>256 KB (assíncrono).</li>
+<li class="">6MB (síncrono).</li>
+<li class="">256 KB (assíncrono).</li>
 </ul>
 </li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>Deploy</strong></p>
 <ul>
-<li>Tamanho máximo do pacote compactado (zip): 50MB.</li>
-<li>Tamanho máximo do pacote descompactado: 250MB.</li>
-<li>Tamanho máximo da imagem do container: 10 GB.</li>
+<li class="">Tamanho máximo do pacote compactado (zip): 50MB.</li>
+<li class="">Tamanho máximo do pacote descompactado: 250MB.</li>
+<li class="">Tamanho máximo da imagem do container: 10 GB.</li>
 </ul>
 </li>
 </ul>
-<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>atenção</div><div class="admonitionContent_BuS1"><p>As limitações de execução e deploy do AWS Lambda são frequentemente cobradas em exames de certificação.</p></div></div>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>aviso</div><div class="admonitionContent_BuS1"><p>As limitações de execução e deploy do AWS Lambda são frequentemente cobradas em exames de certificação.</p></div></div>
 <blockquote>
 <p>Lambdas@Edge</p>
 </blockquote>
 <ul>
-<li>
+<li class="">
 <p>Permite executar Lambdas em pontos de presença (PoPs), auxiliando serviços como <strong>CDN</strong> e <strong>Route 53</strong>.</p>
 </li>
-<li>
+<li class="">
 <p>Reduz latência ao executar código próximo ao usuário final.</p>
 <p><img decoding="async" loading="lazy" alt="lambda@edge" src="/assets/images/image-20210903204606738-03351d44099666a21f5c97f00355f7d7.png" width="1003" height="316" class="img_ev3q"></p>
 </li>
@@ -353,48 +356,48 @@
 <p>CloudFront Functions</p>
 </blockquote>
 <ul>
-<li>Saiba mais em <a href="https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/caching#edge-function" target="_blank" rel="noopener noreferrer">Edge Functions</a>.</li>
+<li class="">Saiba mais em <a class="" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/caching#edge-function">Edge Functions</a>.</li>
 </ul>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="aws-app-runner">AWS App Runner<a href="#aws-app-runner" class="hash-link" aria-label="Link direto para AWS App Runner" title="Link direto para AWS App Runner">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aws-app-runner">AWS App Runner<a href="#aws-app-runner" class="hash-link" aria-label="Link direto para AWS App Runner" title="Link direto para AWS App Runner" translate="no">​</a></h2>
 <ul>
-<li>
+<li class="">
 <p>Serviço <strong>gerenciado pela AWS</strong> que facilita o deploy de aplicações web ou APIs em escala.</p>
 </li>
-<li>
+<li class="">
 <p><strong>Não requer conhecimento de infraestrutura</strong> para ser utilizado.</p>
 </li>
-<li>
+<li class="">
 <p>Pode ser iniciado a partir do <strong>código-fonte</strong> ou de uma <strong>imagem de container</strong>.</p>
 </li>
-<li>
+<li class="">
 <p><strong>Compila e faz deploy automaticamente</strong> da aplicação.</p>
 </li>
-<li>
+<li class="">
 <p><strong>Escala automaticamente</strong>, garantindo alta disponibilidade, load balancing e criptografia.</p>
 </li>
-<li>
+<li class="">
 <p>Suporte a <strong>acesso a VPC</strong>.</p>
 </li>
-<li>
+<li class="">
 <p>Permite integração com <strong>banco de dados, cache e mensageria</strong>.</p>
 </li>
-<li>
+<li class="">
 <p>Semelhante ao conceito do <strong>Heroku</strong>.</p>
 <p><img decoding="async" loading="lazy" alt="image-20230214194005966" src="/assets/images/image-20230214194005966-ee6590fe9a1dd0f738d492909f1a9540.png" width="1157" height="614" class="img_ev3q"></p>
 </li>
 </ul>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>dica</div><div class="admonitionContent_BuS1"><p>O AWS App Runner é uma opção para quem busca simplicidade na implementação de aplicações sem gerenciar infraestrutura, algo que pode ser cobrado na certificação AWS.</p></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="elastic-load-balancing">Elastic Load Balancing<a href="#elastic-load-balancing" class="hash-link" aria-label="Link direto para Elastic Load Balancing" title="Link direto para Elastic Load Balancing">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="elastic-load-balancing">Elastic Load Balancing<a href="#elastic-load-balancing" class="hash-link" aria-label="Link direto para Elastic Load Balancing" title="Link direto para Elastic Load Balancing" translate="no">​</a></h2>
 <ul>
-<li>Distribui o tráfego entre as instâncias de EC2.</li>
-<li>Usa o <strong>health check</strong> para verificar o status das instâncias.</li>
-<li>Cria um <strong>endpoint</strong> para ser a única entrada de requisições.</li>
-<li>Não gerencia sessões por padrão. Existe uma <strong>feature</strong> chamada <strong>Sticky Session</strong>, que realiza isso. No entanto, não é recomendado o uso, pois o controle dos dados da sessão deve ser feito pela aplicação.</li>
-<li>Serviço gerenciado pela AWS.</li>
-<li>Pode ser configurado como <strong>privado</strong> ou <strong>público</strong>.</li>
-<li>Envia métricas para o CloudWatch.</li>
+<li class="">Distribui o tráfego entre as instâncias de EC2.</li>
+<li class="">Usa o <strong>health check</strong> para verificar o status das instâncias.</li>
+<li class="">Cria um <strong>endpoint</strong> para ser a única entrada de requisições.</li>
+<li class="">Não gerencia sessões por padrão. Existe uma <strong>feature</strong> chamada <strong>Sticky Session</strong>, que realiza isso. No entanto, não é recomendado o uso, pois o controle dos dados da sessão deve ser feito pela aplicação.</li>
+<li class="">Serviço gerenciado pela AWS.</li>
+<li class="">Pode ser configurado como <strong>privado</strong> ou <strong>público</strong>.</li>
+<li class="">Envia métricas para o CloudWatch.</li>
 </ul>
 <hr>
 <blockquote>
@@ -404,44 +407,44 @@
 <table><thead><tr><th>Load Balancer</th><th>Layer</th><th>Protocolos</th><th>IP Estático</th><th>Latência</th><th>Caso de Uso</th></tr></thead><tbody><tr><td><strong>CLB</strong></td><td>4/7</td><td>HTTP, HTTPS, TCP</td><td>Não</td><td>~400ms</td><td>Legacy</td></tr><tr><td><strong>ALB</strong></td><td>7</td><td>HTTP, HTTPS, WebSocket</td><td>Não</td><td>~400ms</td><td>Microservices, routing</td></tr><tr><td><strong>NLB</strong></td><td>4</td><td>TCP, UDP, TLS</td><td>Sim (1/AZ)</td><td>~100ms</td><td>Gaming, IoT, performance</td></tr><tr><td><strong>GWLB</strong></td><td>3</td><td>IP, GENEVE (6081)</td><td>Não</td><td>-</td><td>Security appliances</td></tr></tbody></table>
 <p><strong>Classic Load Balancer (CLB) - (v1 - geração antiga - 2009)</strong></p>
 <ul>
-<li>Suporta <strong>HTTP, HTTPS e TCP</strong>.</li>
-<li>Verifica a saúde via endpoint da aplicação (<strong>HTTP ou TCP</strong>).</li>
-<li>Necessário adicionar instâncias manualmente.</li>
+<li class="">Suporta <strong>HTTP, HTTPS e TCP</strong>.</li>
+<li class="">Verifica a saúde via endpoint da aplicação (<strong>HTTP ou TCP</strong>).</li>
+<li class="">Necessário adicionar instâncias manualmente.</li>
 </ul>
 <p><strong>Application Load Balancer (ALB) - (v2 - nova geração - 2016)</strong></p>
 <ul>
-<li>Suporta <strong>HTTP, HTTPS, WebSocket e HTTP/2</strong>.</li>
-<li>Utiliza <strong>target groups</strong> para agrupar instâncias.</li>
-<li>Suporte a <strong>routing</strong> baseado em <strong>listeners</strong>, incluindo:<!-- -->
+<li class="">Suporta <strong>HTTP, HTTPS, WebSocket e HTTP/2</strong>.</li>
+<li class="">Utiliza <strong>target groups</strong> para agrupar instâncias.</li>
+<li class="">Suporte a <strong>routing</strong> baseado em <strong>listeners</strong>, incluindo:<!-- -->
 <ul>
-<li><strong>Path-based routing</strong> (exemplo: <code>uni.com/post</code> &amp; <code>uni.com/users</code>).</li>
-<li><strong>Hostname-based routing</strong> (<code>curriculo.uni.com</code> e <code>fotos.uni.com</code>).</li>
-<li><strong>Query string routing</strong> (<code>uni.com?id=123&amp;order=123</code>).</li>
+<li class=""><strong>Path-based routing</strong> (exemplo: <code>uni.com/post</code> &amp; <code>uni.com/users</code>).</li>
+<li class=""><strong>Hostname-based routing</strong> (<code>curriculo.uni.com</code> e <code>fotos.uni.com</code>).</li>
+<li class=""><strong>Query string routing</strong> (<code>uni.com?id=123&amp;order=123</code>).</li>
 </ul>
 </li>
-<li>Muito utilizado em arquiteturas de microserviços.</li>
+<li class="">Muito utilizado em arquiteturas de microserviços.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="image-20230215065448165" src="/assets/images/image-20230215065448165-7536c112dc954c5119aa46f6bf67ed15.png" width="1121" height="475" class="img_ev3q"></p>
 <p><strong>Gateway Load Balancer (GWLB) - (v2 - 2020)</strong></p>
 <ul>
-<li>Opera na camada <strong>3</strong> (rede) - protocolo <strong>IP</strong>.</li>
-<li>Usado para balancear carga de soluções de terceiros.</li>
-<li>Aplicado para <strong>firewall</strong>, <strong>sistemas de detecção e intrusão</strong>, e inspeção de tráfego.</li>
-<li>Utiliza o protocolo <strong>GENEVE</strong> na porta <strong>6081</strong>.</li>
+<li class="">Opera na camada <strong>3</strong> (rede) - protocolo <strong>IP</strong>.</li>
+<li class="">Usado para balancear carga de soluções de terceiros.</li>
+<li class="">Aplicado para <strong>firewall</strong>, <strong>sistemas de detecção e intrusão</strong>, e inspeção de tráfego.</li>
+<li class="">Utiliza o protocolo <strong>GENEVE</strong> na porta <strong>6081</strong>.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="image-20230215071036163" src="/assets/images/image-20230215071036163-a9c864d0f122ee0c361977da5e530810.png" width="426" height="643" class="img_ev3q"></p>
 <p><strong>Network Load Balancer (NLB) - (v2 - nova geração - 2017)</strong></p>
 <ul>
-<li>Suporta <strong>TCP, TLS (Secure TCP) e UDP</strong>.</li>
-<li>Possui latência menor que o ALB (~100ms vs. 400ms do ALB).</li>
-<li>Tem um <strong>IP estático</strong> por <strong>AZ</strong>, podendo usar um <strong>Elastic IP</strong>.</li>
+<li class="">Suporta <strong>TCP, TLS (Secure TCP) e UDP</strong>.</li>
+<li class="">Possui latência menor que o ALB (~100ms vs. 400ms do ALB).</li>
+<li class="">Tem um <strong>IP estático</strong> por <strong>AZ</strong>, podendo usar um <strong>Elastic IP</strong>.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="Network load balancer" src="/assets/images/image-20210819053951068-9e54526072c67b583e2082579d1b2f70.png" width="1093" height="466" class="img_ev3q"></p>
 <p><strong>DNS Zonal do NLB</strong></p>
 <ul>
-<li>Como cada <strong>AZ</strong> possui um IP estático, ao acionar o DNS ele retorna todos os IPs das AZs associadas ao NLB.</li>
-<li>Se precisar retornar apenas um IP, é necessário adicionar a <strong>Região + AZ</strong> no DNS.</li>
-<li><strong>Caso de uso:</strong> Se uma aplicação <strong>A</strong> precisa se comunicar com <strong>B</strong> em diferentes regiões, pode-se otimizar os custos evitando o tráfego <strong>Cross-Region</strong>.</li>
+<li class="">Como cada <strong>AZ</strong> possui um IP estático, ao acionar o DNS ele retorna todos os IPs das AZs associadas ao NLB.</li>
+<li class="">Se precisar retornar apenas um IP, é necessário adicionar a <strong>Região + AZ</strong> no DNS.</li>
+<li class=""><strong>Caso de uso:</strong> Se uma aplicação <strong>A</strong> precisa se comunicar com <strong>B</strong> em diferentes regiões, pode-se otimizar os custos evitando o tráfego <strong>Cross-Region</strong>.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="image-20230215070245743" src="/assets/images/image-20230215070245743-0d248c91895bdca8be1057d996737654.png" width="458" height="528" class="img_ev3q"></p>
 <hr>
@@ -449,16 +452,16 @@
 <p>Target Groups</p>
 </blockquote>
 <ul>
-<li>Agrupam os recursos para onde o tráfego será redirecionado.</li>
-<li>Podem conter <strong>instâncias EC2, servidores on-premises (via IP) e Lambdas</strong>.</li>
-<li>Possuem suporte a:<!-- -->
+<li class="">Agrupam os recursos para onde o tráfego será redirecionado.</li>
+<li class="">Podem conter <strong>instâncias EC2, servidores on-premises (via IP) e Lambdas</strong>.</li>
+<li class="">Possuem suporte a:<!-- -->
 <ul>
-<li><strong>Instâncias EC2</strong></li>
-<li><strong>Tasks do ECS</strong></li>
-<li><strong>Lambda Functions</strong> (a requisição é traduzida para um evento)</li>
+<li class=""><strong>Instâncias EC2</strong></li>
+<li class=""><strong>Tasks do ECS</strong></li>
+<li class=""><strong>Lambda Functions</strong> (a requisição é traduzida para um evento)</li>
 </ul>
 </li>
-<li>Responsáveis por verificar a saúde das instâncias.</li>
+<li class="">Responsáveis por verificar a saúde das instâncias.</li>
 </ul>
 <hr>
 <blockquote>
@@ -466,32 +469,32 @@
 </blockquote>
 <p><img decoding="async" loading="lazy" alt="image-20230215071913741" src="/assets/images/image-20230215071913741-7c5368212c9f07f435c3a813b739fb49.png" width="378" height="476" class="img_ev3q"></p>
 <ul>
-<li>Permite que requisições subsequentes sejam enviadas à mesma instância que já atendeu o cliente, evitando perda de dados de sessão.</li>
-<li>Tipos de cookies suportados:<!-- -->
+<li class="">Permite que requisições subsequentes sejam enviadas à mesma instância que já atendeu o cliente, evitando perda de dados de sessão.</li>
+<li class="">Tipos de cookies suportados:<!-- -->
 <ul>
-<li><strong>Application-based cookies</strong>
+<li class=""><strong>Application-based cookies</strong>
 <ul>
-<li><strong>Custom cookie</strong>
+<li class=""><strong>Custom cookie</strong>
 <ul>
-<li>Gerado pelo <strong>target</strong>.</li>
-<li>Pode incluir diversos atributos.</li>
-<li>Pode ter um nome individual por target group.</li>
-<li>Nomes <strong>AWSALB, AWSALBAPP, AWSALBBTG</strong> são reservados e não devem ser utilizados.</li>
+<li class="">Gerado pelo <strong>target</strong>.</li>
+<li class="">Pode incluir diversos atributos.</li>
+<li class="">Pode ter um nome individual por target group.</li>
+<li class="">Nomes <strong>AWSALB, AWSALBAPP, AWSALBBTG</strong> são reservados e não devem ser utilizados.</li>
 </ul>
 </li>
-<li><strong>Application cookie</strong>
+<li class=""><strong>Application cookie</strong>
 <ul>
-<li>Gerado pelo load balancer.</li>
-<li>Nome do cookie: <strong>AWSALBAPP</strong>.</li>
+<li class="">Gerado pelo load balancer.</li>
+<li class="">Nome do cookie: <strong>AWSALBAPP</strong>.</li>
 </ul>
 </li>
 </ul>
 </li>
-<li><strong>Duration-based cookies</strong>
+<li class=""><strong>Duration-based cookies</strong>
 <ul>
-<li>Gerado pelo load balancer.</li>
-<li>Possui duração especificada.</li>
-<li>Nome do cookie: <strong>AWSALB</strong> (ALB) e <strong>AWSALBBTG</strong> (CLB).</li>
+<li class="">Gerado pelo load balancer.</li>
+<li class="">Possui duração especificada.</li>
+<li class="">Nome do cookie: <strong>AWSALB</strong> (ALB) e <strong>AWSALBBTG</strong> (CLB).</li>
 </ul>
 </li>
 </ul>
@@ -502,30 +505,30 @@
 <p>Cross-Zone Load Balancing</p>
 </blockquote>
 <ul>
-<li>Distribui o tráfego igualmente entre as instâncias, independentemente da zona de disponibilidade (AZ).</li>
-<li>Caso <strong>desativado</strong>, a distribuição ocorre apenas entre as AZs, podendo resultar em tráfego desigual entre instâncias.</li>
+<li class="">Distribui o tráfego igualmente entre as instâncias, independentemente da zona de disponibilidade (AZ).</li>
+<li class="">Caso <strong>desativado</strong>, a distribuição ocorre apenas entre as AZs, podendo resultar em tráfego desigual entre instâncias.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="Cross-Zone load balance" src="/assets/images/image-20210819054020911-0c06debe3c6e338a9f532ade72304881.png" width="1086" height="582" class="img_ev3q"></p>
 <ul>
-<li>Algoritmos de roteamento de requisição<!-- -->
+<li class="">Algoritmos de roteamento de requisição<!-- -->
 <ul>
-<li><strong>Least Outstanding Request</strong> (Solicitação menos pendente)<!-- -->
+<li class=""><strong>Least Outstanding Request</strong> (Solicitação menos pendente)<!-- -->
 <ul>
-<li>Redireciona para a instância com menos requisições pendentes.</li>
-<li>Funciona com <strong>ALB (HTTP) e CLB (HTTP)</strong>.</li>
+<li class="">Redireciona para a instância com menos requisições pendentes.</li>
+<li class="">Funciona com <strong>ALB (HTTP) e CLB (HTTP)</strong>.</li>
 </ul>
 </li>
-<li><strong>Round Robin</strong> (Sequência circular)<!-- -->
+<li class=""><strong>Round Robin</strong> (Sequência circular)<!-- -->
 <ul>
-<li>Funciona com <strong>ALB e CLB</strong>.</li>
-<li>Redireciona as requisições em sequência (1, 2, 3... e reinicia o ciclo).</li>
+<li class="">Funciona com <strong>ALB e CLB</strong>.</li>
+<li class="">Redireciona as requisições em sequência (1, 2, 3... e reinicia o ciclo).</li>
 </ul>
 </li>
-<li><strong>Flow Hash</strong>
+<li class=""><strong>Flow Hash</strong>
 <ul>
-<li>Seleciona o destino baseado no <strong>protocolo, IP, porta de origem e destino, e número sequencial do TCP</strong>.</li>
-<li>Cada conexão <strong>UDP/TCP</strong> é roteada para um único destino durante toda a sessão.</li>
-<li>Funciona com <strong>NLB</strong>.</li>
+<li class="">Seleciona o destino baseado no <strong>protocolo, IP, porta de origem e destino, e número sequencial do TCP</strong>.</li>
+<li class="">Cada conexão <strong>UDP/TCP</strong> é roteada para um único destino durante toda a sessão.</li>
+<li class="">Funciona com <strong>NLB</strong>.</li>
 </ul>
 </li>
 </ul>
@@ -536,13 +539,13 @@
 <p>SSL Certificates</p>
 </blockquote>
 <ul>
-<li>Permite <strong>criptografar</strong> o tráfego entre o cliente e o <strong>load balancer</strong> (<strong>in-flight encryption</strong>).</li>
-<li>Atualmente, o <strong>TLS</strong> é mais seguro que o <strong>SSL</strong>.</li>
-<li>Suporte por tipo de ELB:<!-- -->
+<li class="">Permite <strong>criptografar</strong> o tráfego entre o cliente e o <strong>load balancer</strong> (<strong>in-flight encryption</strong>).</li>
+<li class="">Atualmente, o <strong>TLS</strong> é mais seguro que o <strong>SSL</strong>.</li>
+<li class="">Suporte por tipo de ELB:<!-- -->
 <ul>
-<li><strong>CLB</strong>: Suporta apenas <strong>uma aplicação</strong> e <strong>um certificado</strong>.</li>
-<li><strong>ALB</strong>: Suporta <strong>múltiplos listeners</strong> (diferentes aplicações) e <strong>múltiplos certificados</strong>, utilizando <strong>SNI</strong> (Server Name Indication).</li>
-<li><strong>NLB</strong>: Suporta <strong>múltiplos listeners</strong> e <strong>múltiplos certificados</strong>, também utilizando <strong>SNI</strong>.</li>
+<li class=""><strong>CLB</strong>: Suporta apenas <strong>uma aplicação</strong> e <strong>um certificado</strong>.</li>
+<li class=""><strong>ALB</strong>: Suporta <strong>múltiplos listeners</strong> (diferentes aplicações) e <strong>múltiplos certificados</strong>, utilizando <strong>SNI</strong> (Server Name Indication).</li>
+<li class=""><strong>NLB</strong>: Suporta <strong>múltiplos listeners</strong> e <strong>múltiplos certificados</strong>, também utilizando <strong>SNI</strong>.</li>
 </ul>
 </li>
 </ul>
@@ -554,12 +557,12 @@
 </blockquote>
 <p>O <strong>Auto Scaling Group (ASG)</strong> é um serviço da AWS que permite aumentar ou reduzir dinamicamente a quantidade de instâncias <strong>EC2</strong> de acordo com a demanda. Isso pode ser feito automaticamente com base em métricas do <strong>CloudWatch</strong>, garantindo escalabilidade eficiente e otimização de custos.</p>
 <ul>
-<li><strong>Não há cobrança direta pelo ASG</strong>, apenas pelos recursos consumidos, como EC2 e EBS.</li>
-<li>Benefícios:<!-- -->
+<li class=""><strong>Não há cobrança direta pelo ASG</strong>, apenas pelos recursos consumidos, como EC2 e EBS.</li>
+<li class="">Benefícios:<!-- -->
 <ul>
-<li><strong>Escalabilidade</strong> – Capacidade de escalar verticalmente (instâncias maiores) e/ou horizontalmente (mais instâncias).</li>
-<li><strong>Elasticidade</strong> – Ajuste dinâmico do número de instâncias conforme a demanda, ativado por métricas ou alarmes.</li>
-<li><strong>Agilidade</strong> – Infraestrutura altamente responsiva, permitindo ajustes automáticos com rapidez.</li>
+<li class=""><strong>Escalabilidade</strong> – Capacidade de escalar verticalmente (instâncias maiores) e/ou horizontalmente (mais instâncias).</li>
+<li class=""><strong>Elasticidade</strong> – Ajuste dinâmico do número de instâncias conforme a demanda, ativado por métricas ou alarmes.</li>
+<li class=""><strong>Agilidade</strong> – Infraestrutura altamente responsiva, permitindo ajustes automáticos com rapidez.</li>
 </ul>
 </li>
 </ul>
@@ -570,30 +573,30 @@
 </blockquote>
 <p>O ASG é composto pelos seguintes elementos principais:</p>
 <ul>
-<li>
+<li class="">
 <p><strong>Configuração de lançamento (Launch Configuration) ou Template de Lançamento (Launch Template)</strong><br>
 <!-- -->Define os detalhes das instâncias EC2 que serão criadas, incluindo:</p>
 <ul>
-<li>Tipo da máquina (exemplo: t3.micro, m5.large).</li>
-<li>Tipo de armazenamento.</li>
-<li>Security Groups.</li>
-<li>Chave SSH.</li>
-<li>User Data (scripts de inicialização).</li>
+<li class="">Tipo da máquina (exemplo: t3.micro, m5.large).</li>
+<li class="">Tipo de armazenamento.</li>
+<li class="">Security Groups.</li>
+<li class="">Chave SSH.</li>
+<li class="">User Data (scripts de inicialização).</li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>Capacidade mínima e máxima</strong><br>
 <!-- -->Define a quantidade mínima e máxima de instâncias no grupo.</p>
 </li>
-<li>
+<li class="">
 <p><strong>Rede</strong><br>
 <!-- -->Especifica em quais <strong>Subnets</strong> e <strong>Zonas de Disponibilidade (AZs)</strong> as instâncias serão lançadas.</p>
 </li>
-<li>
+<li class="">
 <p><strong>Integração com Load Balancer</strong><br>
 <!-- -->Se o ASG estiver vinculado a um <strong>Elastic Load Balancer (ELB)</strong>, as instâncias serão automaticamente adicionadas ao balanceamento de carga.</p>
 </li>
-<li>
+<li class="">
 <p><strong>Política de escalabilidade</strong><br>
 <!-- -->Determina as condições para adicionar ou remover instâncias.</p>
 </li>
@@ -603,30 +606,30 @@
 <p>Tipos de Políticas de Escalabilidade</p>
 </blockquote>
 <ul>
-<li>
+<li class="">
 <p><strong>Dynamic Scaling Policy</strong></p>
 <ul>
-<li>Usa métricas do <strong>CloudWatch</strong> para aumentar ou reduzir instâncias conforme necessário.</li>
-<li>Exemplos:<!-- -->
+<li class="">Usa métricas do <strong>CloudWatch</strong> para aumentar ou reduzir instâncias conforme necessário.</li>
+<li class="">Exemplos:<!-- -->
 <ul>
-<li>Se o uso de CPU ultrapassar 70%, adicionar uma nova instância.</li>
-<li>Se o número de requisições ultrapassar um limite, escalar horizontalmente.</li>
+<li class="">Se o uso de CPU ultrapassar 70%, adicionar uma nova instância.</li>
+<li class="">Se o número de requisições ultrapassar um limite, escalar horizontalmente.</li>
 </ul>
 </li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>Scheduled Scaling Policy</strong></p>
 <ul>
-<li>Permite programar a escalabilidade para horários específicos.</li>
-<li>Exemplo: Aumentar o número de instâncias às 8h e reduzir às 22h.</li>
+<li class="">Permite programar a escalabilidade para horários específicos.</li>
+<li class="">Exemplo: Aumentar o número de instâncias às 8h e reduzir às 22h.</li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>Predictive Scaling Policy</strong></p>
 <ul>
-<li>Usa <strong>Machine Learning</strong> para prever o uso futuro e ajustar a escalabilidade automaticamente.</li>
-<li>Baseia-se em dados históricos para antecipar picos de tráfego.</li>
+<li class="">Usa <strong>Machine Learning</strong> para prever o uso futuro e ajustar a escalabilidade automaticamente.</li>
+<li class="">Baseia-se em dados históricos para antecipar picos de tráfego.</li>
 </ul>
 </li>
 </ul>
@@ -635,10 +638,10 @@
 <p>Scaling Cooldowns</p>
 </blockquote>
 <ul>
-<li><strong>Cooldown Period</strong>
+<li class=""><strong>Cooldown Period</strong>
 <ul>
-<li>Após lançar uma nova instância, o ASG aguarda um tempo antes de avaliar novas escalabilidades.</li>
-<li>Isso evita que instâncias sejam adicionadas ou removidas rapidamente, causando instabilidade.</li>
+<li class="">Após lançar uma nova instância, o ASG aguarda um tempo antes de avaliar novas escalabilidades.</li>
+<li class="">Isso evita que instâncias sejam adicionadas ou removidas rapidamente, causando instabilidade.</li>
 </ul>
 </li>
 </ul>
@@ -646,39 +649,39 @@
 <blockquote>
 <p>🎯 Para a Prova: Conceitos Importantes</p>
 </blockquote>
-<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>info</div><div class="admonitionContent_BuS1"><ul>
-<li>O <strong>Auto Scaling Group</strong> tem uma <strong>política de encerramento de instâncias</strong>:<!-- -->
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>informação</div><div class="admonitionContent_BuS1"><ul>
+<li class="">O <strong>Auto Scaling Group</strong> tem uma <strong>política de encerramento de instâncias</strong>:<!-- -->
 <ol>
-<li>Identifica a <strong>Zona de Disponibilidade (AZ)</strong> com mais instâncias.</li>
-<li>Escolhe a instância mais antiga (com a configuração de inicialização mais antiga) para encerramento.</li>
+<li class="">Identifica a <strong>Zona de Disponibilidade (AZ)</strong> com mais instâncias.</li>
+<li class="">Escolhe a instância mais antiga (com a configuração de inicialização mais antiga) para encerramento.</li>
 </ol>
 </li>
-<li><strong>Ciclo de vida de uma instância no ASG</strong>:<br>
+<li class=""><strong>Ciclo de vida de uma instância no ASG</strong>:<br>
 <img decoding="async" loading="lazy" alt="Ciclo de Vida da Instância" src="/assets/images/image-20210819054243240-1676454365145-2-a7773d764ab484f1bc68264b0499b4ca.png" width="1124" height="566" class="img_ev3q"></li>
 </ul></div></div>
 <blockquote>
 <p><strong>Diferença entre Launch Configuration e Launch Template</strong></p>
 </blockquote>
 <ul>
-<li>
+<li class="">
 <p><strong>Launch Configuration</strong></p>
 <ul>
-<li><strong>Legado</strong> – Não recomendado para novos projetos.</li>
-<li><strong>Não suporta versionamento</strong> – qualquer alteração exige a recriação do ASG.</li>
+<li class=""><strong>Legado</strong> – Não recomendado para novos projetos.</li>
+<li class=""><strong>Não suporta versionamento</strong> – qualquer alteração exige a recriação do ASG.</li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>Launch Template</strong></p>
 <ul>
-<li><strong>Moderno e recomendado</strong>.</li>
-<li><strong>Suporta versionamento</strong>, permitindo modificações sem precisar recriar o ASG.</li>
-<li>Permite <strong>herança de configurações</strong> entre diferentes templates.</li>
-<li>Suporta <strong>instâncias On-Demand e Spot</strong>, permitindo um <strong>mix de ambos</strong> para otimizar custos.</li>
+<li class=""><strong>Moderno e recomendado</strong>.</li>
+<li class=""><strong>Suporta versionamento</strong>, permitindo modificações sem precisar recriar o ASG.</li>
+<li class="">Permite <strong>herança de configurações</strong> entre diferentes templates.</li>
+<li class="">Suporta <strong>instâncias On-Demand e Spot</strong>, permitindo um <strong>mix de ambos</strong> para otimizar custos.</li>
 </ul>
 </li>
 </ul>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="amazon-api-gateway">Amazon API Gateway<a href="#amazon-api-gateway" class="hash-link" aria-label="Link direto para Amazon API Gateway" title="Link direto para Amazon API Gateway">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="amazon-api-gateway">Amazon API Gateway<a href="#amazon-api-gateway" class="hash-link" aria-label="Link direto para Amazon API Gateway" title="Link direto para Amazon API Gateway" translate="no">​</a></h2>
 <p>O <strong>Amazon API Gateway</strong> é um serviço totalmente gerenciado e <strong>serverless</strong>, usado para criar, publicar, manter, monitorar e proteger <strong>APIs REST e WebSocket</strong>. Ele facilita a comunicação entre clientes e serviços da AWS ou sistemas externos.</p>
 <div class="wrapper_vprU"><button class="fullscreenBtn_C945" title="Tela cheia" aria-label="Abrir diagrama em tela cheia"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
 <table><thead><tr><th>Tipo de API</th><th>Custo</th><th>Features</th><th>Caso de Uso</th></tr></thead><tbody><tr><td><strong>REST API</strong></td><td>$$$</td><td>Completo (cache, WAF, validação)</td><td>APIs empresariais</td></tr><tr><td><strong>HTTP API</strong></td><td>$</td><td>Básico (mais rápido)</td><td>Microservices, Lambda proxy</td></tr><tr><td><strong>WebSocket</strong></td><td>Por msg/conexão</td><td>Bidirectional</td><td>Chat, gaming, real-time</td></tr></tbody></table>
@@ -687,10 +690,10 @@
 <p>Benefícios</p>
 </blockquote>
 <ul>
-<li><strong>Escalabilidade automática</strong> – Suporta milhares de chamadas simultâneas sem precisar gerenciar infraestrutura.</li>
-<li><strong>Segurança integrada</strong> – Suporte para autenticação via IAM, Lambda Authorizer e Amazon Cognito.</li>
-<li><strong>Gerenciamento de tráfego</strong> – Permite controle sobre o uso da API com <strong>throttling</strong> e <strong>rate limiting</strong>.</li>
-<li><strong>Monitoramento nativo</strong> – Integração com <strong>CloudWatch Logs</strong> e <strong>AWS X-Ray</strong>.</li>
+<li class=""><strong>Escalabilidade automática</strong> – Suporta milhares de chamadas simultâneas sem precisar gerenciar infraestrutura.</li>
+<li class=""><strong>Segurança integrada</strong> – Suporte para autenticação via IAM, Lambda Authorizer e Amazon Cognito.</li>
+<li class=""><strong>Gerenciamento de tráfego</strong> – Permite controle sobre o uso da API com <strong>throttling</strong> e <strong>rate limiting</strong>.</li>
+<li class=""><strong>Monitoramento nativo</strong> – Integração com <strong>CloudWatch Logs</strong> e <strong>AWS X-Ray</strong>.</li>
 </ul>
 <hr>
 <blockquote>
@@ -698,25 +701,25 @@
 </blockquote>
 <p>O <strong>API Gateway</strong> suporta diferentes tipos de APIs, cada uma adequada para casos específicos:</p>
 <ul>
-<li>
+<li class="">
 <p><strong>APIs RESTful</strong></p>
 <ul>
-<li>Ideal para chamadas síncronas HTTP/HTTPS.</li>
-<li>Pode se conectar a <strong>EC2, Lambda, DynamoDB, entre outros</strong>.</li>
+<li class="">Ideal para chamadas síncronas HTTP/HTTPS.</li>
+<li class="">Pode se conectar a <strong>EC2, Lambda, DynamoDB, entre outros</strong>.</li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>APIs WebSocket</strong></p>
 <ul>
-<li>Suporte para comunicação <strong>bidirecional e em tempo real</strong>.</li>
-<li>Usado para <strong>chats, jogos multiplayer e sistemas de notificação</strong>.</li>
+<li class="">Suporte para comunicação <strong>bidirecional e em tempo real</strong>.</li>
+<li class="">Usado para <strong>chats, jogos multiplayer e sistemas de notificação</strong>.</li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>APIs AWS Service</strong></p>
 <ul>
-<li>Exposição de serviços internos da AWS via API Gateway.</li>
-<li>Exemplo: disparar mensagens no <strong>SQS</strong>, iniciar <strong>Step Functions</strong>, acessar <strong>S3</strong>, entre outros.</li>
+<li class="">Exposição de serviços internos da AWS via API Gateway.</li>
+<li class="">Exemplo: disparar mensagens no <strong>SQS</strong>, iniciar <strong>Step Functions</strong>, acessar <strong>S3</strong>, entre outros.</li>
 </ul>
 </li>
 </ul>
@@ -725,51 +728,51 @@
 <p>Recursos do API Gateway</p>
 </blockquote>
 <ul>
-<li><strong>Versionamento de APIs</strong> – Permite criar múltiplas versões para facilitar atualizações e compatibilidade.</li>
-<li><strong>Gerenciamento de tráfego</strong> – Controle de acesso por <strong>API Keys</strong>, <strong>Throttling</strong> (limites por segundo) e <strong>cotas</strong> (número total de requisições permitidas).</li>
+<li class=""><strong>Versionamento de APIs</strong> – Permite criar múltiplas versões para facilitar atualizações e compatibilidade.</li>
+<li class=""><strong>Gerenciamento de tráfego</strong> – Controle de acesso por <strong>API Keys</strong>, <strong>Throttling</strong> (limites por segundo) e <strong>cotas</strong> (número total de requisições permitidas).</li>
 </ul>
 <hr>
 <blockquote>
 <p>📌 Limitações Importantes</p>
 </blockquote>
 <div class="theme-admonition theme-admonition-danger admonition_xJq3 alert alert--danger"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M5.05.31c.81 2.17.41 3.38-.52 4.31C3.55 5.67 1.98 6.45.9 7.98c-1.45 2.05-1.7 6.53 3.53 7.7-2.2-1.16-2.67-4.52-.3-6.61-.61 2.03.53 3.33 1.94 2.86 1.39-.47 2.3.53 2.27 1.67-.02.78-.31 1.44-1.13 1.81 3.42-.59 4.78-3.42 4.78-5.56 0-2.84-2.53-3.22-1.25-5.61-1.52.13-2.03 1.13-1.89 2.75.09 1.08-1.02 1.8-1.86 1.33-.67-.41-.66-1.19-.06-1.78C8.18 5.31 8.68 2.45 5.05.32L5.03.3l.02.01z"></path></svg></span>perigo</div><div class="admonitionContent_BuS1"><ul>
-<li><strong>Timeout máximo:</strong> 29 segundos</li>
-<li><strong>Tamanho máximo do payload:</strong> 10 MB</li>
+<li class=""><strong>Timeout máximo:</strong> 29 segundos</li>
+<li class=""><strong>Tamanho máximo do payload:</strong> 10 MB</li>
 </ul></div></div>
 <hr>
 <blockquote>
 <p>Deployment Stages</p>
 </blockquote>
 <ul>
-<li>Permite criar <strong>vários estágios de deploy</strong> (ex.: <code>dev</code>, <code>staging</code>, <code>production</code>).</li>
-<li>Possibilita <strong>rollback</strong> para versões anteriores.</li>
-<li>Permite controle de tráfego entre diferentes versões da API.</li>
+<li class="">Permite criar <strong>vários estágios de deploy</strong> (ex.: <code>dev</code>, <code>staging</code>, <code>production</code>).</li>
+<li class="">Possibilita <strong>rollback</strong> para versões anteriores.</li>
+<li class="">Permite controle de tráfego entre diferentes versões da API.</li>
 </ul>
 <hr>
 <blockquote>
 <p>Logs e Monitoramento</p>
 </blockquote>
 <ul>
-<li>
+<li class="">
 <p><strong>CloudWatch Logs</strong></p>
 <ul>
-<li>Captura logs detalhados de requisições (ERRO e INFO).</li>
-<li>Permite logar <strong>requests</strong> e <strong>responses</strong> completos.</li>
-<li>Logs podem ser enviados para <strong>Kinesis Data Firehose</strong> como alternativa.</li>
+<li class="">Captura logs detalhados de requisições (ERRO e INFO).</li>
+<li class="">Permite logar <strong>requests</strong> e <strong>responses</strong> completos.</li>
+<li class="">Logs podem ser enviados para <strong>Kinesis Data Firehose</strong> como alternativa.</li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>Métricas</strong></p>
 <ul>
-<li>API Gateway gera métricas por <strong>stage</strong> no <strong>CloudWatch</strong>.</li>
-<li>É possível ativar métricas detalhadas.</li>
+<li class="">API Gateway gera métricas por <strong>stage</strong> no <strong>CloudWatch</strong>.</li>
+<li class="">É possível ativar métricas detalhadas.</li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>AWS X-Ray</strong></p>
 <ul>
-<li>Permite rastrear requisições e visualizar o fluxo da API até o serviço de destino.</li>
-<li>Ajuda na <strong>detecção de gargalos</strong> e <strong>problemas de desempenho</strong>.</li>
+<li class="">Permite rastrear requisições e visualizar o fluxo da API até o serviço de destino.</li>
+<li class="">Ajuda na <strong>detecção de gargalos</strong> e <strong>problemas de desempenho</strong>.</li>
 </ul>
 </li>
 </ul>
@@ -778,21 +781,21 @@
 <p>Tipos de Endpoints</p>
 </blockquote>
 <ul>
-<li><strong>Edge-Optimized (Padrão)</strong>- Melhora a latência globalmente usando a rede da <strong>Amazon CloudFront</strong>.</li>
-<li><strong>Regional</strong> - Restrito a uma <strong>única região</strong> da AWS.</li>
-<li><strong>Private</strong> - Acesso apenas por <strong>máquinas dentro da mesma VPC</strong>.</li>
+<li class=""><strong>Edge-Optimized (Padrão)</strong>- Melhora a latência globalmente usando a rede da <strong>Amazon CloudFront</strong>.</li>
+<li class=""><strong>Regional</strong> - Restrito a uma <strong>única região</strong> da AWS.</li>
+<li class=""><strong>Private</strong> - Acesso apenas por <strong>máquinas dentro da mesma VPC</strong>.</li>
 </ul>
 <hr>
 <blockquote>
 <p>Caching no API Gateway</p>
 </blockquote>
 <ul>
-<li><strong>Reduz chamadas ao backend, melhorando a performance</strong>.</li>
-<li><strong>TTL padrão:</strong> 300 segundos (pode ser configurado entre <strong>0 a 3600 segundos</strong>).</li>
-<li><strong>Configuração por Stage</strong>, mas pode ser aplicada por método específico.</li>
-<li><strong>Tamanho do cache:</strong> 0.5GB a 237GB.</li>
-<li><strong>Suporte a criptografia</strong> para segurança adicional.</li>
-<li><strong>O cliente pode invalidar o cache</strong> enviando o header <code>Cache-Control: max-age=0</code> (requer permissões via IAM).</li>
+<li class=""><strong>Reduz chamadas ao backend, melhorando a performance</strong>.</li>
+<li class=""><strong>TTL padrão:</strong> 300 segundos (pode ser configurado entre <strong>0 a 3600 segundos</strong>).</li>
+<li class=""><strong>Configuração por Stage</strong>, mas pode ser aplicada por método específico.</li>
+<li class=""><strong>Tamanho do cache:</strong> 0.5GB a 237GB.</li>
+<li class=""><strong>Suporte a criptografia</strong> para segurança adicional.</li>
+<li class=""><strong>O cliente pode invalidar o cache</strong> enviando o header <code>Cache-Control: max-age=0</code> (requer permissões via IAM).</li>
 </ul>
 <hr>
 <blockquote>
@@ -800,12 +803,12 @@
 </blockquote>
 <p>Define <strong>quem pode acessar a API</strong> e <strong>com que frequência</strong>.</p>
 <ul>
-<li><strong>Throttling</strong> – Define <strong>limites de requisições por segundo</strong>.</li>
-<li><strong>Cotas</strong> – Define um <strong>limite total de requisições</strong> em um período.</li>
-<li><strong>API Keys</strong>
+<li class=""><strong>Throttling</strong> – Define <strong>limites de requisições por segundo</strong>.</li>
+<li class=""><strong>Cotas</strong> – Define um <strong>limite total de requisições</strong> em um período.</li>
+<li class=""><strong>API Keys</strong>
 <ul>
-<li>Identificam clientes individualmente no API Gateway.</li>
-<li>Associadas a <strong>Planos de Uso</strong> para aplicar restrições.</li>
+<li class="">Identificam clientes individualmente no API Gateway.</li>
+<li class="">Associadas a <strong>Planos de Uso</strong> para aplicar restrições.</li>
 </ul>
 </li>
 </ul>
@@ -815,8 +818,8 @@
 </blockquote>
 <p>A segurança no API Gateway envolve dois conceitos principais:</p>
 <ul>
-<li><strong>Autenticação</strong> – Garante que o usuário está logado (<strong>feito via IAM</strong>).</li>
-<li><strong>Autorização</strong> – Define o que o usuário pode acessar (<strong>feito via IAM Policy</strong>).</li>
+<li class=""><strong>Autenticação</strong> – Garante que o usuário está logado (<strong>feito via IAM</strong>).</li>
+<li class=""><strong>Autorização</strong> – Define o que o usuário pode acessar (<strong>feito via IAM Policy</strong>).</li>
 </ul>
 <p>O <strong>API Gateway</strong> verifica permissões usando <strong>SigV4</strong> (assinatura de credenciais enviadas no header).<br>
 <!-- -->Ideal para controle de <strong>usuários internos</strong> dentro da <strong>AWS Organization</strong>.</p>
@@ -826,11 +829,11 @@
 <p>Lambda Authorizer</p>
 </blockquote>
 <ul>
-<li>Também chamado de <strong>autorizador personalizado</strong>.</li>
-<li><strong>Valida tokens customizados</strong> (ex.: OAuth, JWT, SAML).</li>
-<li><strong>Responde com permissões do usuário</strong>, permitindo ou negando acesso à API.</li>
-<li><strong>Resultados podem ser cacheados por até 1 hora</strong>, reduzindo chamadas à Lambda.</li>
-<li>Cobrado <strong>por invocação da Lambda</strong>.</li>
+<li class="">Também chamado de <strong>autorizador personalizado</strong>.</li>
+<li class=""><strong>Valida tokens customizados</strong> (ex.: OAuth, JWT, SAML).</li>
+<li class=""><strong>Responde com permissões do usuário</strong>, permitindo ou negando acesso à API.</li>
+<li class=""><strong>Resultados podem ser cacheados por até 1 hora</strong>, reduzindo chamadas à Lambda.</li>
+<li class="">Cobrado <strong>por invocação da Lambda</strong>.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="Custom Authorization" src="/assets/images/image-20210904053330911-679f35ab87ebc48a283116874b26bd7c.png" width="601" height="343" class="img_ev3q"></p>
 <hr>
@@ -838,10 +841,10 @@
 <p>Cognito User Pools</p>
 </blockquote>
 <ul>
-<li><strong>Gerencia autenticação de usuários</strong> na AWS.</li>
-<li>Não realiza autorização, apenas autenticação.</li>
-<li>Suporte a <strong>Google, Facebook, Amazon, Apple</strong> para login externo.</li>
-<li>Pode ser integrado ao API Gateway para <strong>controle de acesso via JWT tokens</strong>.</li>
+<li class=""><strong>Gerencia autenticação de usuários</strong> na AWS.</li>
+<li class="">Não realiza autorização, apenas autenticação.</li>
+<li class="">Suporte a <strong>Google, Facebook, Amazon, Apple</strong> para login externo.</li>
+<li class="">Pode ser integrado ao API Gateway para <strong>controle de acesso via JWT tokens</strong>.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="Cognito" src="/assets/images/image-20210904053801646-0c50c20bf242efaa7111d7834265f9c0.png" width="862" height="287" class="img_ev3q"></p>
 <hr>
@@ -850,10 +853,10 @@
 </blockquote>
 <p><strong>Upload de arquivos para o S3 via API Gateway</strong></p>
 <ul>
-<li>API Gateway <strong>tem um limite de 10 MB</strong>, o que pode ser um problema para uploads grandes.<!-- -->
+<li class="">API Gateway <strong>tem um limite de 10 MB</strong>, o que pode ser um problema para uploads grandes.<!-- -->
 <ul>
-<li><strong>Solução recomendada:</strong> gerar uma <strong>URL assinada (pre-signed URL)</strong> no S3 e retornar via API Gateway.</li>
-<li>Essa abordagem permite uploads <strong>sem limite de tamanho</strong> diretamente para o S3.</li>
+<li class=""><strong>Solução recomendada:</strong> gerar uma <strong>URL assinada (pre-signed URL)</strong> no S3 e retornar via API Gateway.</li>
+<li class="">Essa abordagem permite uploads <strong>sem limite de tamanho</strong> diretamente para o S3.</li>
 </ul>
 </li>
 </ul>
@@ -864,41 +867,41 @@
 </blockquote>
 <p><strong>EC2 com Elastic IP</strong></p>
 <ul>
-<li>Em caso de falha, cria-se uma nova instância e <strong>reatribui-se o Elastic IP</strong>.</li>
-<li><strong>Funcional e barato</strong>, mas <strong>não escalável</strong> (apenas um IP fixo).</li>
+<li class="">Em caso de falha, cria-se uma nova instância e <strong>reatribui-se o Elastic IP</strong>.</li>
+<li class=""><strong>Funcional e barato</strong>, mas <strong>não escalável</strong> (apenas um IP fixo).</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="EC2 com Elastic IP" src="/assets/images/image-20230217061653780-1a28949504d6a2f2f6cab57ca54b3f46.png" width="687" height="495" class="img_ev3q"></p>
 <p><strong>API Gateway + AWS Service</strong></p>
 <ul>
-<li>API Gateway pode ser usado para <strong>expor serviços internos da AWS</strong>.</li>
-<li>Exemplo: ativar um <strong>Step Function</strong>, enviar mensagem para <strong>SQS</strong>, etc.</li>
+<li class="">API Gateway pode ser usado para <strong>expor serviços internos da AWS</strong>.</li>
+<li class="">Exemplo: ativar um <strong>Step Function</strong>, enviar mensagem para <strong>SQS</strong>, etc.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="API Gateway com AWS Service" src="/assets/images/image-20230217062549339-e7fab99c00e88f9058944b7755c3016a.png" width="1156" height="555" class="img_ev3q"></p>
 <hr>
 <blockquote>
 <p>🎯 Para a Prova: Conceitos Importantes</p>
 </blockquote>
-<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>info</div><div class="admonitionContent_BuS1"><ul>
-<li><strong>Timeout máximo de requisições:</strong> 29 segundos</li>
-<li><strong>Tamanho máximo do payload:</strong> 10 MB</li>
-<li><strong>Caching:</strong> TTL padrão de 300 segundos (pode ser alterado).</li>
-<li><strong>Métodos de autenticação:</strong>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>informação</div><div class="admonitionContent_BuS1"><ul>
+<li class=""><strong>Timeout máximo de requisições:</strong> 29 segundos</li>
+<li class=""><strong>Tamanho máximo do payload:</strong> 10 MB</li>
+<li class=""><strong>Caching:</strong> TTL padrão de 300 segundos (pode ser alterado).</li>
+<li class=""><strong>Métodos de autenticação:</strong>
 <ul>
-<li>IAM (interno AWS)</li>
-<li>Lambda Authorizer (customizado)</li>
-<li>Cognito (para usuários externos)</li>
+<li class="">IAM (interno AWS)</li>
+<li class="">Lambda Authorizer (customizado)</li>
+<li class="">Cognito (para usuários externos)</li>
 </ul>
 </li>
-<li><strong>Melhores práticas de escalabilidade e segurança:</strong>
+<li class=""><strong>Melhores práticas de escalabilidade e segurança:</strong>
 <ul>
-<li>Usar <strong>Regional Endpoints</strong> quando a API for consumida apenas em uma região.</li>
-<li>Utilizar <strong>CloudFront</strong> para reduzir a latência globalmente.</li>
-<li>Evitar expor APIs privadas sem controle adequado de segurança.</li>
+<li class="">Usar <strong>Regional Endpoints</strong> quando a API for consumida apenas em uma região.</li>
+<li class="">Utilizar <strong>CloudFront</strong> para reduzir a latência globalmente.</li>
+<li class="">Evitar expor APIs privadas sem controle adequado de segurança.</li>
 </ul>
 </li>
 </ul></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="aws-appsync">AWS AppSync<a href="#aws-appsync" class="hash-link" aria-label="Link direto para AWS AppSync" title="Link direto para AWS AppSync">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aws-appsync">AWS AppSync<a href="#aws-appsync" class="hash-link" aria-label="Link direto para AWS AppSync" title="Link direto para AWS AppSync" translate="no">​</a></h2>
 <p>O <strong>AWS AppSync</strong> é um serviço <strong>gerenciado de GraphQL</strong> que permite a criação de APIs para acessar, manipular e sincronizar dados de diferentes fontes, como <strong>bancos de dados, DynamoDB, APIs REST, e outros serviços da AWS</strong>.</p>
 <p>Além disso, <strong>suporta comunicação em tempo real</strong> através de <strong>WebSockets</strong> e <strong>MQTT sobre WebSockets</strong>, tornando-o ideal para aplicações que exigem atualizações instantâneas.</p>
 <hr>
@@ -906,10 +909,10 @@
 <p>Benefícios</p>
 </blockquote>
 <ul>
-<li><strong>Gerenciado pela AWS</strong> – Reduz a necessidade de configuração e manutenção.</li>
-<li><strong>Suporte a múltiplas fontes de dados</strong> – Integra-se com DynamoDB, RDS, Lambda, APIs REST, entre outros.</li>
-<li><strong>Suporte a comunicação em tempo real</strong> – Permite atualizações dinâmicas para clientes conectados.</li>
-<li><strong>Sincronização offline</strong> – Perfeito para aplicações móveis que precisam armazenar dados localmente e sincronizar quando houver conexão com a internet.</li>
+<li class=""><strong>Gerenciado pela AWS</strong> – Reduz a necessidade de configuração e manutenção.</li>
+<li class=""><strong>Suporte a múltiplas fontes de dados</strong> – Integra-se com DynamoDB, RDS, Lambda, APIs REST, entre outros.</li>
+<li class=""><strong>Suporte a comunicação em tempo real</strong> – Permite atualizações dinâmicas para clientes conectados.</li>
+<li class=""><strong>Sincronização offline</strong> – Perfeito para aplicações móveis que precisam armazenar dados localmente e sincronizar quando houver conexão com a internet.</li>
 </ul>
 <hr>
 <blockquote>
@@ -918,7 +921,7 @@
 <p>O <strong>AppSync</strong> permite definir um esquema GraphQL que abstrai múltiplas fontes de dados. Assim, em vez de fazer várias chamadas a APIs distintas, um cliente pode <strong>recuperar ou modificar</strong> dados de diversas origens com <strong>uma única requisição GraphQL</strong>.</p>
 <p>Exemplo:</p>
 <ul>
-<li>Um aplicativo pode buscar <strong>usuários de um DynamoDB</strong>, <strong>dados financeiros de um RDS</strong> e <strong>notícias de uma API REST</strong>, tudo dentro de uma única chamada GraphQL.</li>
+<li class="">Um aplicativo pode buscar <strong>usuários de um DynamoDB</strong>, <strong>dados financeiros de um RDS</strong> e <strong>notícias de uma API REST</strong>, tudo dentro de uma única chamada GraphQL.</li>
 </ul>
 <hr>
 <blockquote>
@@ -926,16 +929,16 @@
 </blockquote>
 <p>O <strong>AWS AppSync</strong> pode ser integrado com o <strong>Amazon Cognito</strong> para <strong>autenticação e controle de acesso</strong>.</p>
 <ul>
-<li>
+<li class="">
 <p><strong>Permissões baseadas em grupos de usuários</strong></p>
 <ul>
-<li>Exemplo: em um blog, diferentes tipos de usuários (administradores, escritores e leitores) podem ter <strong>diferentes permissões</strong> definidas diretamente no AppSync.</li>
+<li class="">Exemplo: em um blog, diferentes tipos de usuários (administradores, escritores e leitores) podem ter <strong>diferentes permissões</strong> definidas diretamente no AppSync.</li>
 </ul>
 </li>
-<li>
+<li class="">
 <p><strong>Vantagem:</strong></p>
 <ul>
-<li>As permissões <strong>não precisam estar no código do aplicativo</strong>, facilitando mudanças e gerenciamento de segurança.</li>
+<li class="">As permissões <strong>não precisam estar no código do aplicativo</strong>, facilitando mudanças e gerenciamento de segurança.</li>
 </ul>
 </li>
 </ul>
@@ -946,8 +949,8 @@
 <p>AppSync para Aplicações Móveis</p>
 </blockquote>
 <ul>
-<li><strong>Suporte a sincronização offline</strong> – Os dados podem ser armazenados localmente e <strong>sincronizados automaticamente</strong> quando houver conexão.</li>
-<li><strong>Ideal para aplicativos móveis</strong> que precisam de acesso a dados mesmo sem internet.</li>
+<li class=""><strong>Suporte a sincronização offline</strong> – Os dados podem ser armazenados localmente e <strong>sincronizados automaticamente</strong> quando houver conexão.</li>
+<li class=""><strong>Ideal para aplicativos móveis</strong> que precisam de acesso a dados mesmo sem internet.</li>
 </ul>
 <p>📌 <strong>Exemplo de sincronização de dados em um aplicativo mobile:</strong><br>
 <img decoding="async" loading="lazy" alt="Sincronização Offline" src="/assets/images/image-20230819135735921-9341dce837b89cd39b189a510a5cad90.png" width="886" height="392" class="img_ev3q"></p>
@@ -955,32 +958,32 @@
 <blockquote>
 <p>🎯 Para a Prova: Conceitos Importantes</p>
 </blockquote>
-<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>info</div><div class="admonitionContent_BuS1"><ul>
-<li><strong>AppSync é um serviço de GraphQL gerenciado pela AWS.</strong></li>
-<li><strong>Suporte a múltiplas fontes de dados</strong>, como DynamoDB, RDS e APIs REST.</li>
-<li><strong>Permite comunicação em tempo real</strong> via <strong>WebSocket e MQTT sobre WebSocket</strong>.</li>
-<li><strong>Integração com Cognito para controle de permissões baseado em grupos.</strong></li>
-<li><strong>Ideal para aplicações móveis</strong> devido ao suporte à <strong>sincronização offline</strong>.</li>
+<div class="theme-admonition theme-admonition-info admonition_xJq3 alert alert--info"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7s-2.56 5.7-5.7 5.7A5.71 5.71 0 0 1 1.3 8c0-3.14 2.56-5.7 5.7-5.7zM7 1C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm1 3H6v5h2V4zm0 6H6v2h2v-2z"></path></svg></span>informação</div><div class="admonitionContent_BuS1"><ul>
+<li class=""><strong>AppSync é um serviço de GraphQL gerenciado pela AWS.</strong></li>
+<li class=""><strong>Suporte a múltiplas fontes de dados</strong>, como DynamoDB, RDS e APIs REST.</li>
+<li class=""><strong>Permite comunicação em tempo real</strong> via <strong>WebSocket e MQTT sobre WebSocket</strong>.</li>
+<li class=""><strong>Integração com Cognito para controle de permissões baseado em grupos.</strong></li>
+<li class=""><strong>Ideal para aplicações móveis</strong> devido ao suporte à <strong>sincronização offline</strong>.</li>
 </ul></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="amazon-route-53">Amazon Route 53<a href="#amazon-route-53" class="hash-link" aria-label="Link direto para Amazon Route 53" title="Link direto para Amazon Route 53">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="amazon-route-53">Amazon Route 53<a href="#amazon-route-53" class="hash-link" aria-label="Link direto para Amazon Route 53" title="Link direto para Amazon Route 53" translate="no">​</a></h2>
 <p>O <strong>Amazon Route 53</strong> é um serviço gerenciado de <strong>DNS (Domain Name System)</strong> da AWS, usado para registrar domínios, rotear tráfego da internet para recursos da AWS e gerenciar a alta disponibilidade de aplicações.</p>
 <ul>
-<li><strong>Serviço pago</strong>: custa <strong>$0.50 por zona hospedada</strong>.</li>
-<li><strong>Roteamento inteligente</strong>: permite direcionar tráfego com base em <strong>latência, geolocalização, failover</strong> e outras regras.</li>
-<li><strong>Recuperação de desastres</strong>: identifica falhas e redireciona automaticamente para recursos alternativos.</li>
-<li><strong>Registro de domínios</strong>: pode ser usado para <strong>comprar domínios</strong> diretamente pela AWS.</li>
-<li><strong>TTL (Time To Live)</strong>: define o tempo de cache de um registro. O TTL é <strong>obrigatório</strong> para todos os tipos de registros, exceto o <strong>Alias</strong>.</li>
+<li class=""><strong>Serviço pago</strong>: custa <strong>$0.50 por zona hospedada</strong>.</li>
+<li class=""><strong>Roteamento inteligente</strong>: permite direcionar tráfego com base em <strong>latência, geolocalização, failover</strong> e outras regras.</li>
+<li class=""><strong>Recuperação de desastres</strong>: identifica falhas e redireciona automaticamente para recursos alternativos.</li>
+<li class=""><strong>Registro de domínios</strong>: pode ser usado para <strong>comprar domínios</strong> diretamente pela AWS.</li>
+<li class=""><strong>TTL (Time To Live)</strong>: define o tempo de cache de um registro. O TTL é <strong>obrigatório</strong> para todos os tipos de registros, exceto o <strong>Alias</strong>.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="route-53" src="/assets/images/image-20210820062829949-24edc640fb11881c2e93d3318925f83a.png" width="658" height="303" class="img_ev3q"></p>
 <p><strong>Common Records (Tipos de Registros)</strong></p>
 <table><thead><tr><th>Tipo</th><th>Descrição</th></tr></thead><tbody><tr><td><strong>A Record (IPv4)</strong></td><td>Mapeia um domínio para um endereço IP v4. Ex: <code>www.google.com -&gt; 12.34.56.78</code></td></tr><tr><td><strong>AAAA Record (IPv6)</strong></td><td>Mapeia um domínio para um endereço IPv6. Ex: <code>www.google.com -&gt; 2001::od:b8::7337</code></td></tr><tr><td><strong>CNAME</strong></td><td>Aponta um hostname para outro hostname (<code>www.search.google.com -&gt; www.google.com</code>). <br>🔸 <strong>Não pode ser usado no domínio raiz (ex: google.com)</strong>. <br>🔸 <strong>Registro pago</strong>.</td></tr><tr><td><strong>Alias</strong></td><td>Aponta um hostname para um <strong>recurso AWS</strong> (S3, ELB, CloudFront, etc.). <br>🔹 <strong>Gratuito na AWS</strong>. <br>🔹 <strong>Funciona no domínio raiz</strong>. <br>🔹 <strong>TTL gerenciado automaticamente pelo Route 53</strong>.</td></tr><tr><td><strong>NS (Name Server)</strong></td><td>Define os servidores de nomes responsáveis pela resolução do domínio.</td></tr></tbody></table>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>nota</div><div class="admonitionContent_BuS1"><div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_biex"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain"># Para verificar os valores retornados pelos DNS use:</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">nslookup &lt;url&gt;</span><br></span><span class="token-line" style="color:#393A34"><span class="token plain">dig &lt;url&gt;</span><br></span></code></pre><div class="buttonGroup__atx"><button type="button" aria-label="Copiar código para a área de transferência" title="Copiar" class="clean-btn"><span class="copyButtonIcons_eSgA" aria-hidden="true"><svg viewBox="0 0 24 24" class="copyButtonIcon_y97N"><path fill="currentColor" d="M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z"></path></svg><svg viewBox="0 0 24 24" class="copyButtonSuccessIcon_LjdS"><path fill="currentColor" d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"></path></svg></span></button></div></div></div></div></div>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>observação</div><div class="admonitionContent_BuS1"><div class="language-shell codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-shell codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token comment" style="color:#999988;font-style:italic"># Para verificar os valores retornados pelos DNS use:</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">nslookup</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">url</span><span class="token operator" style="color:#393A34">&gt;</span><span class="token plain"></span><br></div><div class="token-line" style="color:#393A34"><span class="token plain"></span><span class="token function" style="color:#d73a49">dig</span><span class="token plain"> </span><span class="token operator" style="color:#393A34">&lt;</span><span class="token plain">url</span><span class="token operator" style="color:#393A34">&gt;</span><br></div></code></pre></div></div></div></div>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>dica</div><div class="admonitionContent_BuS1"><p>📌 <strong>Dica para a Prova</strong><br>
 <strong>Alias vs CNAME</strong>:</p><ul>
-<li>O <strong>CNAME</strong> é pago e não pode ser usado no domínio raiz.</li>
-<li>O <strong>Alias</strong> é gratuito e pode ser usado no domínio raiz.</li>
-<li>O <strong>Alias</strong> é recomendado para apontar para <strong>recursos AWS</strong> (S3, ELB, CloudFront).</li>
+<li class="">O <strong>CNAME</strong> é pago e não pode ser usado no domínio raiz.</li>
+<li class="">O <strong>Alias</strong> é gratuito e pode ser usado no domínio raiz.</li>
+<li class="">O <strong>Alias</strong> é recomendado para apontar para <strong>recursos AWS</strong> (S3, ELB, CloudFront).</li>
 </ul></div></div>
 <hr>
 <blockquote>
@@ -991,57 +994,57 @@
 <table><thead><tr><th>Routing Policy</th><th>Health Check</th><th>Caso de Uso</th></tr></thead><tbody><tr><td><strong>Simple</strong></td><td>Não</td><td>Um servidor, sem redundância</td></tr><tr><td><strong>Weighted</strong></td><td>Opcional</td><td>Testes A/B, blue/green</td></tr><tr><td><strong>Failover</strong></td><td>Obrigatório</td><td>Disaster recovery</td></tr><tr><td><strong>Latency</strong></td><td>Recomendado</td><td>Performance global</td></tr><tr><td><strong>Geolocation</strong></td><td>Recomendado</td><td>Compliance, localização</td></tr><tr><td><strong>Geoproximity</strong></td><td>Recomendado</td><td>Ajuste fino de tráfego</td></tr><tr><td><strong>Multi-Value</strong></td><td>Obrigatório</td><td>Load balancing DNS</td></tr><tr><td><strong>IP-Based</strong></td><td>Opcional</td><td>Roteamento por CIDR</td></tr></tbody></table>
 <p><strong>1. Simple Routing (Roteamento Simples)</strong></p>
 <ul>
-<li>Retorna <strong>um único IP</strong> para um domínio.</li>
-<li><strong>Não suporta</strong> health checks.</li>
-<li>Se houver vários IPs configurados, o <strong>navegador escolhe qual usar</strong>.</li>
+<li class="">Retorna <strong>um único IP</strong> para um domínio.</li>
+<li class=""><strong>Não suporta</strong> health checks.</li>
+<li class="">Se houver vários IPs configurados, o <strong>navegador escolhe qual usar</strong>.</li>
 </ul>
 <p><strong>2. Weighted Routing (Roteamento por Peso)</strong></p>
 <ul>
-<li>Distribui tráfego entre <strong>vários servidores</strong> com base em <strong>pesos atribuídos</strong>.</li>
-<li>Exemplo:<!-- -->
+<li class="">Distribui tráfego entre <strong>vários servidores</strong> com base em <strong>pesos atribuídos</strong>.</li>
+<li class="">Exemplo:<!-- -->
 <ul>
-<li>Servidor A (peso 80) recebe 80% do tráfego.</li>
-<li>Servidor B (peso 20) recebe 20% do tráfego.</li>
+<li class="">Servidor A (peso 80) recebe 80% do tráfego.</li>
+<li class="">Servidor B (peso 20) recebe 20% do tráfego.</li>
 </ul>
 </li>
 </ul>
 <p><strong>3. Latency Routing (Roteamento por Latência)</strong></p>
 <ul>
-<li>Redireciona tráfego para o servidor <strong>com menor latência</strong>.</li>
-<li>Usa métricas da AWS para determinar a <strong>melhor região</strong> para o usuário.</li>
+<li class="">Redireciona tráfego para o servidor <strong>com menor latência</strong>.</li>
+<li class="">Usa métricas da AWS para determinar a <strong>melhor região</strong> para o usuário.</li>
 </ul>
 <p><strong>4. Failover Routing (Roteamento por Failover)</strong></p>
 <ul>
-<li><strong>Garante alta disponibilidade</strong> direcionando tráfego para um <strong>servidor de backup</strong> quando o principal falha.</li>
-<li><strong>Requer health checks</strong> para monitorar a saúde dos servidores.</li>
+<li class=""><strong>Garante alta disponibilidade</strong> direcionando tráfego para um <strong>servidor de backup</strong> quando o principal falha.</li>
+<li class=""><strong>Requer health checks</strong> para monitorar a saúde dos servidores.</li>
 </ul>
 <p><strong>5. Geolocation Routing (Roteamento por Geolocalização)</strong></p>
 <ul>
-<li>Direciona tráfego <strong>com base na localização do usuário</strong>.</li>
-<li>Exemplo:<!-- -->
+<li class="">Direciona tráfego <strong>com base na localização do usuário</strong>.</li>
+<li class="">Exemplo:<!-- -->
 <ul>
-<li>Usuários do Brasil → Servidor na AWS São Paulo</li>
-<li>Usuários dos EUA → Servidor na AWS Virgínia</li>
+<li class="">Usuários do Brasil → Servidor na AWS São Paulo</li>
+<li class="">Usuários dos EUA → Servidor na AWS Virgínia</li>
 </ul>
 </li>
 </ul>
 <p><strong>6. Geoproximity Routing (Roteamento por Proximidade)</strong></p>
 <ul>
-<li>Similar ao <strong>Geolocation</strong>, mas permite ajustar a proximidade de um destino com o <strong>bias</strong>.</li>
-<li>Exemplo: aumentar o bias para a região da Europa para direcionar mais tráfego para lá.</li>
+<li class="">Similar ao <strong>Geolocation</strong>, mas permite ajustar a proximidade de um destino com o <strong>bias</strong>.</li>
+<li class="">Exemplo: aumentar o bias para a região da Europa para direcionar mais tráfego para lá.</li>
 </ul>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>nota</div><div class="admonitionContent_BuS1"><p>O <strong>Bias</strong> (ou viés) no contexto do Geoproximity Routing do Route 53 é um ajuste que permite manipular a proximidade de um local para aumentar ou diminuir a chance de um usuário ser direcionado para determinada região.</p></div></div>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>observação</div><div class="admonitionContent_BuS1"><p>O <strong>Bias</strong> (ou viés) no contexto do Geoproximity Routing do Route 53 é um ajuste que permite manipular a proximidade de um local para aumentar ou diminuir a chance de um usuário ser direcionado para determinada região.</p></div></div>
 <p><img decoding="async" loading="lazy" alt="image-20230216203132009" src="/assets/images/image-20230216203132009-7cdb54cfc35c8ff8fc5856c8cdd86b34.png" width="1059" height="539" class="img_ev3q"></p>
 <p><strong>7. Multi Value Routing (Roteamento Multi Valor)</strong></p>
 <ul>
-<li>Retorna <strong>múltiplos IPs</strong> e permite que o navegador escolha qual utilizar.</li>
-<li><strong>Requer health checks</strong> para garantir que apenas IPs saudáveis sejam retornados.</li>
-<li><strong>Suporta até 8 registros saudáveis</strong>.</li>
+<li class="">Retorna <strong>múltiplos IPs</strong> e permite que o navegador escolha qual utilizar.</li>
+<li class=""><strong>Requer health checks</strong> para garantir que apenas IPs saudáveis sejam retornados.</li>
+<li class=""><strong>Suporta até 8 registros saudáveis</strong>.</li>
 </ul>
 <p><strong>8. IP-based Routing (Roteamento por Bloco de IPs)</strong></p>
 <ul>
-<li>Direciona tráfego <strong>com base no bloco de IP (CIDR)</strong> do usuário.</li>
-<li>Útil para <strong>controlar custos de rede</strong> e otimizar conexões internas.</li>
+<li class="">Direciona tráfego <strong>com base no bloco de IP (CIDR)</strong> do usuário.</li>
+<li class="">Útil para <strong>controlar custos de rede</strong> e otimizar conexões internas.</li>
 </ul>
 <hr>
 <blockquote>
@@ -1049,25 +1052,25 @@
 </blockquote>
 <p>O <strong>Route 53</strong> pode monitorar a saúde dos seus recursos para garantir <strong>alta disponibilidade</strong>.</p>
 <ul>
-<li><strong>Custo</strong>:<!-- -->
+<li class=""><strong>Custo</strong>:<!-- -->
 <ul>
-<li><strong>$0.50 por endpoint AWS</strong>.</li>
-<li><strong>$0.70 por endpoint externo</strong>.</li>
+<li class=""><strong>$0.50 por endpoint AWS</strong>.</li>
+<li class=""><strong>$0.70 por endpoint externo</strong>.</li>
 </ul>
 </li>
-<li><strong>Suporta</strong>:<!-- -->
+<li class=""><strong>Suporta</strong>:<!-- -->
 <ul>
-<li>HTTP, HTTPS, TCP.</li>
-<li><strong>String Matching</strong> (verificar se a resposta contém um valor específico).</li>
-<li><strong>Medição de latência</strong>.</li>
+<li class="">HTTP, HTTPS, TCP.</li>
+<li class=""><strong>String Matching</strong> (verificar se a resposta contém um valor específico).</li>
+<li class=""><strong>Medição de latência</strong>.</li>
 </ul>
 </li>
-<li><strong>São 15 localizações diferentes</strong> ao redor do mundo para testar a disponibilidade.</li>
-<li><strong>Pode ser usado para monitorar servidores on-premises</strong>.</li>
+<li class=""><strong>São 15 localizações diferentes</strong> ao redor do mundo para testar a disponibilidade.</li>
+<li class=""><strong>Pode ser usado para monitorar servidores on-premises</strong>.</li>
 </ul>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>dica</div><div class="admonitionContent_BuS1"><p>📌 <strong>Dica para a Prova</strong></p><ul>
-<li>Health Checks são <strong>essenciais para failover automático</strong>.</li>
-<li>Pode-se configurar um <strong>Health Check Calculado</strong>, que combina múltiplas verificações para decidir se um serviço está saudável ou não.</li>
+<li class="">Health Checks são <strong>essenciais para failover automático</strong>.</li>
+<li class="">Pode-se configurar um <strong>Health Check Calculado</strong>, que combina múltiplas verificações para decidir se um serviço está saudável ou não.</li>
 </ul></div></div>
 <p><img decoding="async" loading="lazy" alt="image-20230216204214129" src="/assets/images/image-20230216204214129-207da6861640967ab479b4fde7ce8d27.png" width="1139" height="592" class="img_ev3q"></p>
 <hr>
@@ -1076,11 +1079,11 @@
 </blockquote>
 <p>Uma <strong>Hosted Zone</strong> é um <strong>container de registros DNS</strong>.</p>
 <ul>
-<li><strong>Custo:</strong> $0.50 por zona hospedada.</li>
-<li><strong>Tipos:</strong>
+<li class=""><strong>Custo:</strong> $0.50 por zona hospedada.</li>
+<li class=""><strong>Tipos:</strong>
 <ul>
-<li><strong>Pública</strong>: visível para a internet.</li>
-<li><strong>Privada</strong>: visível apenas dentro de uma <strong>VPC</strong>.</li>
+<li class=""><strong>Pública</strong>: visível para a internet.</li>
+<li class=""><strong>Privada</strong>: visível apenas dentro de uma <strong>VPC</strong>.</li>
 </ul>
 </li>
 </ul>
@@ -1091,52 +1094,52 @@
 </blockquote>
 <p><strong>Hybrid DNS</strong></p>
 <ul>
-<li>Permite combinar <strong>Route 53 + outros servidores DNS</strong> (ex: um DNS on-premises).</li>
-<li>Útil para cenários híbridos <strong>AWS + Data Center local</strong>.</li>
+<li class="">Permite combinar <strong>Route 53 + outros servidores DNS</strong> (ex: um DNS on-premises).</li>
+<li class="">Útil para cenários híbridos <strong>AWS + Data Center local</strong>.</li>
 </ul>
 <p><strong>Route 53 Resolvers</strong></p>
 <ul>
-<li><strong>Permitem resolver domínios entre VPCs e redes on-premises</strong>.</li>
-<li><strong>Inbound Endpoint</strong>: recebe queries DNS da rede externa para a AWS.</li>
-<li><strong>Outbound Endpoint</strong>: permite que a AWS envie queries para um DNS externo.</li>
+<li class=""><strong>Permitem resolver domínios entre VPCs e redes on-premises</strong>.</li>
+<li class=""><strong>Inbound Endpoint</strong>: recebe queries DNS da rede externa para a AWS.</li>
+<li class=""><strong>Outbound Endpoint</strong>: permite que a AWS envie queries para um DNS externo.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="image-20230217055352111" src="/assets/images/image-20230217055352111-cf8fb3a37d90a0965a44e9796af9c1be.png" width="1188" height="481" class="img_ev3q"></p>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span>dica</div><div class="admonitionContent_BuS1"><p>📌 <strong>Dica para a Prova</strong></p><ul>
-<li><strong>Inbound Endpoint</strong> é usado para <strong>resolver DNS da AWS internamente</strong>.</li>
-<li><strong>Outbound Endpoint</strong> permite <strong>consultar DNS externos</strong> a partir da AWS.</li>
+<li class=""><strong>Inbound Endpoint</strong> é usado para <strong>resolver DNS da AWS internamente</strong>.</li>
+<li class=""><strong>Outbound Endpoint</strong> permite <strong>consultar DNS externos</strong> a partir da AWS.</li>
 </ul></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="aws-global-accelerator">AWS Global Accelerator<a href="#aws-global-accelerator" class="hash-link" aria-label="Link direto para AWS Global Accelerator" title="Link direto para AWS Global Accelerator">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aws-global-accelerator">AWS Global Accelerator<a href="#aws-global-accelerator" class="hash-link" aria-label="Link direto para AWS Global Accelerator" title="Link direto para AWS Global Accelerator" translate="no">​</a></h2>
 <p>O <strong>AWS Global Accelerator</strong> melhora a <strong>disponibilidade</strong> e o <strong>desempenho</strong> de aplicações globais ao utilizar a rede <strong>AWS Global Network</strong> e <strong>Pontos de Presença (PoPs)</strong> da AWS. Isso pode <strong>reduzir a latência em até 60%</strong> para usuários finais.</p>
 <p><strong>Principais Características</strong></p>
 <ul>
-<li><strong>Dois Anycast IPs</strong> são criados para redirecionar o tráfego para os pontos de presença da AWS.</li>
-<li>Atua como um <strong>proxy</strong> para as aplicações hospedadas na AWS.</li>
-<li><strong>Indicado para servidores HTTP com conteúdo dinâmico</strong> (não estático).</li>
-<li>Funciona com:<!-- -->
+<li class=""><strong>Dois Anycast IPs</strong> são criados para redirecionar o tráfego para os pontos de presença da AWS.</li>
+<li class="">Atua como um <strong>proxy</strong> para as aplicações hospedadas na AWS.</li>
+<li class=""><strong>Indicado para servidores HTTP com conteúdo dinâmico</strong> (não estático).</li>
+<li class="">Funciona com:<!-- -->
 <ul>
-<li><strong>Elastic IPs</strong></li>
-<li><strong>Application Load Balancer (ALB)</strong></li>
-<li><strong>Network Load Balancer (NLB)</strong></li>
-<li><strong>Instâncias EC2</strong></li>
+<li class=""><strong>Elastic IPs</strong></li>
+<li class=""><strong>Application Load Balancer (ALB)</strong></li>
+<li class=""><strong>Network Load Balancer (NLB)</strong></li>
+<li class=""><strong>Instâncias EC2</strong></li>
 </ul>
 </li>
-<li><strong>Preserva o IP do cliente</strong>, exceto quando usado com <strong>NLBs e Elastic IPs</strong>.</li>
+<li class=""><strong>Preserva o IP do cliente</strong>, exceto quando usado com <strong>NLBs e Elastic IPs</strong>.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="image-20230217055915316" src="/assets/images/image-20230217055915316-b25b0e3e0568d63565a9174f9b835615.png" width="645" height="264" class="img_ev3q"></p>
 <p><strong>Diferença entre <strong>CloudFront</strong> e <strong>Global Accelerator</strong></strong></p>
 <table><thead><tr><th>Recurso</th><th>CloudFront</th><th>Global Accelerator</th></tr></thead><tbody><tr><td><strong>Uso principal</strong></td><td>Distribuição de conteúdo estático</td><td>Aplicações interativas e comunicação em tempo real</td></tr><tr><td><strong>Cache</strong></td><td>Sim (nos pontos de presença)</td><td>Não faz cache</td></tr><tr><td><strong>Protocolos</strong></td><td>HTTP, HTTPS</td><td>TCP, UDP</td></tr><tr><td><strong>Casos de uso</strong></td><td>Streaming, imagens, sites estáticos</td><td>Jogos, VoIP, bancos de dados distribuídos, APIs globais</td></tr><tr><td><strong>IP fixo</strong></td><td>Não</td><td>Sim</td></tr></tbody></table>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span><strong>Dica para a prova 🎯</strong></div><div class="admonitionContent_BuS1"><p>Se a questão mencionar <strong>conteúdo estático</strong> e <strong>cache</strong>, a resposta provavelmente é <strong>CloudFront</strong>.<br>
 <!-- -->Se falar de <strong>baixa latência para conexões TCP/UDP globais</strong>, a resposta tende a ser <strong>Global Accelerator</strong>.<br>
-<a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html" target="_blank" rel="noopener noreferrer">Saiba mais sobre AWS Global Accelerator</a></p></div></div>
+<a href="https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html" target="_blank" rel="noopener noreferrer" class="">Saiba mais sobre AWS Global Accelerator</a></p></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="aws-outposts">AWS Outposts<a href="#aws-outposts" class="hash-link" aria-label="Link direto para AWS Outposts" title="Link direto para AWS Outposts">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aws-outposts">AWS Outposts<a href="#aws-outposts" class="hash-link" aria-label="Link direto para AWS Outposts" title="Link direto para AWS Outposts" translate="no">​</a></h2>
 <p>O <strong>AWS Outposts</strong> permite que empresas <strong>executem serviços da AWS dentro de seus próprios data centers</strong>, criando uma <strong>nuvem híbrida</strong>.</p>
 <p><strong>Como funciona?</strong></p>
 <ul>
-<li>A AWS fornece <strong>racks físicos</strong> que as empresas instalam <strong>on-premises</strong>.</li>
-<li>A responsabilidade pela <strong>segurança física</strong> desses racks é da empresa.</li>
-<li><strong>Mantém a experiência da AWS</strong>, mas dentro da infraestrutura local.</li>
+<li class="">A AWS fornece <strong>racks físicos</strong> que as empresas instalam <strong>on-premises</strong>.</li>
+<li class="">A responsabilidade pela <strong>segurança física</strong> desses racks é da empresa.</li>
+<li class=""><strong>Mantém a experiência da AWS</strong>, mas dentro da infraestrutura local.</li>
 </ul>
 <p><strong>Vantagens</strong></p>
 <p>✅ <strong>Baixa latência</strong>: Ideal para aplicações que precisam de tempo de resposta rápido.<br>
@@ -1144,56 +1147,56 @@
 <!-- -->✅ <strong>Redução de custos com transferência de dados</strong> entre AWS e o data center da empresa.</p>
 <p><strong>Serviços suportados no AWS Outposts</strong></p>
 <ul>
-<li><strong>EC2, EBS, S3, EKS, ECS, RDS, EMR</strong>, entre outros.</li>
+<li class=""><strong>EC2, EBS, S3, EKS, ECS, RDS, EMR</strong>, entre outros.</li>
 </ul>
 <p><img decoding="async" loading="lazy" alt="image-20230218125409314" src="/assets/images/image-20230218125409314-cc60ac2a7740606615da7c56d44bb03e.png" width="1051" height="578" class="img_ev3q"></p>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span><strong>Casos comuns em provas da AWS</strong></div><div class="admonitionContent_BuS1"><ul>
-<li>Se a questão mencionar <strong>latência ultrabaixa</strong> e <strong>uso de AWS dentro da própria infraestrutura</strong>, a resposta provavelmente será <strong>AWS Outposts</strong>.</li>
-<li>É útil para <strong>governança e conformidade</strong>, onde dados precisam ficar armazenados <strong>localmente</strong>.<br>
-<a href="https://aws.amazon.com/outposts/" target="_blank" rel="noopener noreferrer">Saiba mais sobre AWS Outposts</a></li>
+<li class="">Se a questão mencionar <strong>latência ultrabaixa</strong> e <strong>uso de AWS dentro da própria infraestrutura</strong>, a resposta provavelmente será <strong>AWS Outposts</strong>.</li>
+<li class="">É útil para <strong>governança e conformidade</strong>, onde dados precisam ficar armazenados <strong>localmente</strong>.<br>
+<a href="https://aws.amazon.com/outposts/" target="_blank" rel="noopener noreferrer" class="">Saiba mais sobre AWS Outposts</a></li>
 </ul></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="aws-wavelength">AWS Wavelength<a href="#aws-wavelength" class="hash-link" aria-label="Link direto para AWS Wavelength" title="Link direto para AWS Wavelength">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aws-wavelength">AWS Wavelength<a href="#aws-wavelength" class="hash-link" aria-label="Link direto para AWS Wavelength" title="Link direto para AWS Wavelength" translate="no">​</a></h2>
 <p>O <strong>AWS Wavelength</strong> é um serviço da AWS que leva a <strong>nuvem para dentro da infraestrutura das operadoras de telefonia móvel</strong>, possibilitando <strong>baixa latência</strong> para aplicações <strong>5G</strong>.</p>
 <p><strong>Como funciona?</strong></p>
 <ul>
-<li>A AWS disponibiliza <strong>racks Outposts</strong> dentro dos <strong>data centers das operadoras de telecom</strong>.</li>
-<li>Isso permite que aplicações na AWS fiquem <strong>fisicamente mais próximas dos usuários móveis</strong>, reduzindo a latência.</li>
-<li>É especialmente útil para <strong>aplicações que exigem resposta em tempo real</strong>.</li>
+<li class="">A AWS disponibiliza <strong>racks Outposts</strong> dentro dos <strong>data centers das operadoras de telecom</strong>.</li>
+<li class="">Isso permite que aplicações na AWS fiquem <strong>fisicamente mais próximas dos usuários móveis</strong>, reduzindo a latência.</li>
+<li class="">É especialmente útil para <strong>aplicações que exigem resposta em tempo real</strong>.</li>
 </ul>
 <p><strong>Casos de Uso</strong></p>
 <ul>
-<li>🚗 <strong>Carros conectados</strong> (veículos autônomos e monitoramento em tempo real).</li>
-<li>🎥 <strong>Streaming ao vivo e interativo</strong> (lives sem delay).</li>
-<li>🕶️ <strong>Realidade Aumentada/Virtual (AR/VR)</strong>.</li>
-<li>🎮 <strong>Jogos online em tempo real</strong>.</li>
+<li class="">🚗 <strong>Carros conectados</strong> (veículos autônomos e monitoramento em tempo real).</li>
+<li class="">🎥 <strong>Streaming ao vivo e interativo</strong> (lives sem delay).</li>
+<li class="">🕶️ <strong>Realidade Aumentada/Virtual (AR/VR)</strong>.</li>
+<li class="">🎮 <strong>Jogos online em tempo real</strong>.</li>
 </ul>
 <p><strong>Serviços compatíveis</strong></p>
 <ul>
-<li><strong>EC2, EBS, VPC</strong>, entre outros.</li>
+<li class=""><strong>EC2, EBS, VPC</strong>, entre outros.</li>
 </ul>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span><strong>Dica para a prova 📌</strong></div><div class="admonitionContent_BuS1"><p>Se a questão mencionar <strong>baixa latência para dispositivos móveis 5G</strong>, a resposta pode ser <strong>AWS Wavelength</strong>.<br>
-<a href="https://aws.amazon.com/wavelength/" target="_blank" rel="noopener noreferrer">Saiba mais sobre AWS Wavelength</a></p></div></div>
+<a href="https://aws.amazon.com/wavelength/" target="_blank" rel="noopener noreferrer" class="">Saiba mais sobre AWS Wavelength</a></p></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="aws-local-zones">AWS Local Zones<a href="#aws-local-zones" class="hash-link" aria-label="Link direto para AWS Local Zones" title="Link direto para AWS Local Zones">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aws-local-zones">AWS Local Zones<a href="#aws-local-zones" class="hash-link" aria-label="Link direto para AWS Local Zones" title="Link direto para AWS Local Zones" translate="no">​</a></h2>
 <p>O <strong>AWS Local Zones</strong> permite que empresas <strong>executem serviços da AWS mais próximos dos usuários finais</strong>, reduzindo a <strong>latência</strong> e melhorando o <strong>desempenho</strong> de aplicações sensíveis ao tempo de resposta.</p>
 <blockquote>
 <p>Como funciona?</p>
 </blockquote>
 <ul>
-<li>A AWS implanta <strong>infraestrutura local</strong> (data centers menores) <strong>próxima a grandes centros urbanos</strong>.</li>
-<li>Essas zonas locais estão <strong>conectadas a uma região AWS principal</strong>, o que permite rodar cargas de trabalho críticas de baixa latência sem precisar depender exclusivamente da região AWS mais próxima.</li>
-<li>Empresas podem habilitar <strong>Local Zones</strong> em sua conta AWS, caso estejam disponíveis na localização desejada.</li>
+<li class="">A AWS implanta <strong>infraestrutura local</strong> (data centers menores) <strong>próxima a grandes centros urbanos</strong>.</li>
+<li class="">Essas zonas locais estão <strong>conectadas a uma região AWS principal</strong>, o que permite rodar cargas de trabalho críticas de baixa latência sem precisar depender exclusivamente da região AWS mais próxima.</li>
+<li class="">Empresas podem habilitar <strong>Local Zones</strong> em sua conta AWS, caso estejam disponíveis na localização desejada.</li>
 </ul>
 <blockquote>
 <p>Serviços disponíveis nas AWS Local Zones</p>
 </blockquote>
 <ul>
-<li><strong>EC2 (máquinas virtuais)</strong></li>
-<li><strong>EBS (armazenamento de bloco)</strong></li>
-<li><strong>RDS (banco de dados gerenciado)</strong></li>
-<li><strong>ElastiCache (cache de alto desempenho)</strong></li>
-<li><strong>Direct Connect (conexão direta com a AWS)</strong></li>
+<li class=""><strong>EC2 (máquinas virtuais)</strong></li>
+<li class=""><strong>EBS (armazenamento de bloco)</strong></li>
+<li class=""><strong>RDS (banco de dados gerenciado)</strong></li>
+<li class=""><strong>ElastiCache (cache de alto desempenho)</strong></li>
+<li class=""><strong>Direct Connect (conexão direta com a AWS)</strong></li>
 </ul>
 <blockquote>
 <p>Exemplo de uso</p>
@@ -1202,17 +1205,17 @@
 <!-- -->Se uma empresa no <strong>Chile</strong> quiser uma latência menor, ela poderia habilitar uma <strong>AWS Local Zone</strong> no Chile (caso disponível) para executar seus serviços <strong>sem precisar se conectar diretamente à região de São Paulo</strong>.</p>
 <p><img decoding="async" loading="lazy" alt="image-20230218130317935" src="/assets/images/image-20230218130317935-78b9e27064a5f5037e3568f963315590.png" width="1131" height="651" class="img_ev3q"></p>
 <div class="theme-admonition theme-admonition-tip admonition_xJq3 alert alert--success"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 12 16"><path fill-rule="evenodd" d="M6.5 0C3.48 0 1 2.19 1 5c0 .92.55 2.25 1 3 1.34 2.25 1.78 2.78 2 4v1h5v-1c.22-1.22.66-1.75 2-4 .45-.75 1-2.08 1-3 0-2.81-2.48-5-5.5-5zm3.64 7.48c-.25.44-.47.8-.67 1.11-.86 1.41-1.25 2.06-1.45 3.23-.02.05-.02.11-.02.17H5c0-.06 0-.13-.02-.17-.2-1.17-.59-1.83-1.45-3.23-.2-.31-.42-.67-.67-1.11C2.44 6.78 2 5.65 2 5c0-2.2 2.02-4 4.5-4 1.22 0 2.36.42 3.22 1.19C10.55 2.94 11 3.94 11 5c0 .66-.44 1.78-.86 2.48zM4 14h5c-.23 1.14-1.3 2-2.5 2s-2.27-.86-2.5-2z"></path></svg></span><strong>Dica para a prova 🎯</strong></div><div class="admonitionContent_BuS1"><ul>
-<li>Se a questão mencionar <strong>baixa latência</strong> para usuários em <strong>grandes centros urbanos</strong>, a resposta pode ser <strong>AWS Local Zones</strong>.</li>
-<li>Se precisar rodar <strong>cargas computacionais sensíveis à latência</strong> (como streaming, renderização de vídeos ou jogos online), essa pode ser a solução.
-<a href="https://aws.amazon.com/about-aws/global-infrastructure/localzones/" target="_blank" rel="noopener noreferrer">Saiba mais sobre AWS Local Zones</a></li>
+<li class="">Se a questão mencionar <strong>baixa latência</strong> para usuários em <strong>grandes centros urbanos</strong>, a resposta pode ser <strong>AWS Local Zones</strong>.</li>
+<li class="">Se precisar rodar <strong>cargas computacionais sensíveis à latência</strong> (como streaming, renderização de vídeos ou jogos online), essa pode ser a solução.
+<a href="https://aws.amazon.com/about-aws/global-infrastructure/localzones/" target="_blank" rel="noopener noreferrer" class="">Saiba mais sobre AWS Local Zones</a></li>
 </ul></div></div>
 <hr>
-<h2 class="anchor anchorWithStickyNavbar_LWe7" id="resumo-edge-e-infraestrutura-híbrida">Resumo: Edge e Infraestrutura Híbrida<a href="#resumo-edge-e-infraestrutura-híbrida" class="hash-link" aria-label="Link direto para Resumo: Edge e Infraestrutura Híbrida" title="Link direto para Resumo: Edge e Infraestrutura Híbrida">​</a></h2>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="resumo-edge-e-infraestrutura-híbrida">Resumo: Edge e Infraestrutura Híbrida<a href="#resumo-edge-e-infraestrutura-híbrida" class="hash-link" aria-label="Link direto para Resumo: Edge e Infraestrutura Híbrida" title="Link direto para Resumo: Edge e Infraestrutura Híbrida" translate="no">​</a></h2>
 <div class="wrapper_vprU"><button class="fullscreenBtn_C945" title="Tela cheia" aria-label="Abrir diagrama em tela cheia"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
 <table><thead><tr><th>Serviço</th><th>Localização</th><th>Gerenciado por</th><th>Latência</th><th>Caso de Uso</th></tr></thead><tbody><tr><td><strong>Região AWS</strong></td><td>Data centers AWS</td><td>AWS</td><td>Normal</td><td>Workloads padrão</td></tr><tr><td><strong>Outposts</strong></td><td>Seu data center</td><td>AWS + Cliente</td><td>Muito baixa</td><td>Compliance, híbrido</td></tr><tr><td><strong>Local Zones</strong></td><td>Grandes cidades</td><td>AWS</td><td>Baixa</td><td>Streaming, gaming</td></tr><tr><td><strong>Wavelength</strong></td><td>Operadora telecom</td><td>AWS</td><td>Ultra baixa</td><td>5G, IoT, AR/VR</td></tr></tbody></table>
-<h3 class="anchor anchorWithStickyNavbar_LWe7" id="resumo-geral-para-o-exame">Resumo Geral para o Exame<a href="#resumo-geral-para-o-exame" class="hash-link" aria-label="Link direto para Resumo Geral para o Exame" title="Link direto para Resumo Geral para o Exame">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="resumo-geral-para-o-exame">Resumo Geral para o Exame<a href="#resumo-geral-para-o-exame" class="hash-link" aria-label="Link direto para Resumo Geral para o Exame" title="Link direto para Resumo Geral para o Exame" translate="no">​</a></h3>
 <div class="wrapper_vprU"><button class="fullscreenBtn_C945" title="Tela cheia" aria-label="Abrir diagrama em tela cheia"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-maximize2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
 <table><thead><tr><th>Limite Importante</th><th>Valor</th></tr></thead><tbody><tr><td>Lambda timeout</td><td>15 minutos</td></tr><tr><td>Lambda memória</td><td>128MB - 10GB</td></tr><tr><td>API Gateway timeout</td><td>29 segundos</td></tr><tr><td>API Gateway payload</td><td>10 MB</td></tr><tr><td>Spread placement group</td><td>7 instâncias/AZ</td></tr><tr><td>EKS custo base</td><td>$75/mês por cluster</td></tr><tr><td>Health check Route 53</td><td>15 localizações</td></tr></tbody></table>
-<hr></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"><a href="https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/docs/cloud-notes/01-aws/03-aws-cloud-architect-professional/03_compute_load_balance.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Editar essa página</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="pagination-nav docusaurus-mt-lg" aria-label="Páginas de documentação"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/seguranca"><div class="pagination-nav__sublabel">Anterior</div><div class="pagination-nav__label">Segurança</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/storage"><div class="pagination-nav__sublabel">Próxima</div><div class="pagination-nav__label">Armazenamento</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#ec2---elastic-compute-cloud" class="table-of-contents__link toc-highlight">EC2 - Elastic Compute Cloud</a></li><li><a href="#ecs---elastic-container-service" class="table-of-contents__link toc-highlight">ECS - Elastic Container Service</a></li><li><a href="#eks---elastic-kubernetes-service" class="table-of-contents__link toc-highlight">EKS - Elastic Kubernetes Service</a></li><li><a href="#ecr---elastic-container-registry" class="table-of-contents__link toc-highlight">ECR - Elastic Container Registry</a></li><li><a href="#aws-lambda" class="table-of-contents__link toc-highlight">AWS Lambda</a></li><li><a href="#aws-app-runner" class="table-of-contents__link toc-highlight">AWS App Runner</a></li><li><a href="#elastic-load-balancing" class="table-of-contents__link toc-highlight">Elastic Load Balancing</a></li><li><a href="#amazon-api-gateway" class="table-of-contents__link toc-highlight">Amazon API Gateway</a></li><li><a href="#aws-appsync" class="table-of-contents__link toc-highlight">AWS AppSync</a></li><li><a href="#amazon-route-53" class="table-of-contents__link toc-highlight">Amazon Route 53</a></li><li><a href="#aws-global-accelerator" class="table-of-contents__link toc-highlight">AWS Global Accelerator</a></li><li><a href="#aws-outposts" class="table-of-contents__link toc-highlight">AWS Outposts</a></li><li><a href="#aws-wavelength" class="table-of-contents__link toc-highlight">AWS Wavelength</a></li><li><a href="#aws-local-zones" class="table-of-contents__link toc-highlight">AWS Local Zones</a></li><li><a href="#resumo-edge-e-infraestrutura-híbrida" class="table-of-contents__link toc-highlight">Resumo: Edge e Infraestrutura Híbrida</a><ul><li><a href="#resumo-geral-para-o-exame" class="table-of-contents__link toc-highlight">Resumo Geral para o Exame</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Uniii .</div></div></div></footer></div>
+<hr></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-tags-row"><div class="col"><b>Etiquetas:</b><ul class="tags_jXut padding--none margin-left--sm"><li class="tag_QGVx"><a rel="tag" class="tag_zVej tagRegular_sFm0" href="/docs/tags/aws">aws</a></li><li class="tag_QGVx"><a rel="tag" class="tag_zVej tagRegular_sFm0" href="/docs/tags/compute">compute</a></li></ul></div></div><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/docs/cloud-notes/01-aws/03-aws-cloud-architect-professional/03_compute_load_balance.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Editar esta página</a></div><div class="col lastUpdated_JAkA"></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Páginas de documento"><a class="pagination-nav__link pagination-nav__link--prev" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/seguranca"><div class="pagination-nav__sublabel">Anterior</div><div class="pagination-nav__label">Segurança</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/docs/cloud-notes/aws/aws-cloud-architect-professional/storage"><div class="pagination-nav__sublabel">Próxima</div><div class="pagination-nav__label">Armazenamento</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#ec2---elastic-compute-cloud" class="table-of-contents__link toc-highlight">EC2 - Elastic Compute Cloud</a></li><li><a href="#ecs---elastic-container-service" class="table-of-contents__link toc-highlight">ECS - Elastic Container Service</a></li><li><a href="#eks---elastic-kubernetes-service" class="table-of-contents__link toc-highlight">EKS - Elastic Kubernetes Service</a></li><li><a href="#ecr---elastic-container-registry" class="table-of-contents__link toc-highlight">ECR - Elastic Container Registry</a></li><li><a href="#aws-lambda" class="table-of-contents__link toc-highlight">AWS Lambda</a></li><li><a href="#aws-app-runner" class="table-of-contents__link toc-highlight">AWS App Runner</a></li><li><a href="#elastic-load-balancing" class="table-of-contents__link toc-highlight">Elastic Load Balancing</a></li><li><a href="#amazon-api-gateway" class="table-of-contents__link toc-highlight">Amazon API Gateway</a></li><li><a href="#aws-appsync" class="table-of-contents__link toc-highlight">AWS AppSync</a></li><li><a href="#amazon-route-53" class="table-of-contents__link toc-highlight">Amazon Route 53</a></li><li><a href="#aws-global-accelerator" class="table-of-contents__link toc-highlight">AWS Global Accelerator</a></li><li><a href="#aws-outposts" class="table-of-contents__link toc-highlight">AWS Outposts</a></li><li><a href="#aws-wavelength" class="table-of-contents__link toc-highlight">AWS Wavelength</a></li><li><a href="#aws-local-zones" class="table-of-contents__link toc-highlight">AWS Local Zones</a></li><li><a href="#resumo-edge-e-infraestrutura-híbrida" class="table-of-contents__link toc-highlight">Resumo: Edge e Infraestrutura Híbrida</a><ul><li><a href="#resumo-geral-para-o-exame" class="table-of-contents__link toc-highlight">Resumo Geral para o Exame</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 Uniii .</div></div></div></footer></div>
 </body>
 </html>
