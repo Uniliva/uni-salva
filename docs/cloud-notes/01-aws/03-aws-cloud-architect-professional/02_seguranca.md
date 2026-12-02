@@ -1,6 +1,8 @@
 ---
 title: "Segurança"
 sidebar_position: 2
+description: "CloudTrail, KMS, Parameter Store, Secrets Manager, SSL/SNI, ACM e proteção contra DDoS (Shield, WAF, Firewall Manager)."
+tags: [aws, seguranca]
 ---
 
 ## AWS CloudTrail

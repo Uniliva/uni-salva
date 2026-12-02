@@ -1,6 +1,8 @@
 ---
 title: "Architect Associate"
-
+sidebar_position: 0
+description: "Anotações para a prova AWS Certified Solutions Architect Associate: conceitos, análise de dados e mais."
+tags: [aws, certificacao]
 ---
 
 

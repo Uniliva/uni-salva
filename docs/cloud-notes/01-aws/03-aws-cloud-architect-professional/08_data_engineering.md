@@ -1,6 +1,8 @@
 ---
 title: "Engenharia de dados"
 sidebar_position: 8
+description: "Kinesis, MSK, Batch, EMR, Glue, Redshift, Timestream, Athena e QuickSight para engenharia de dados."
+tags: [aws, dados]
 ---
 
 ```mermaid

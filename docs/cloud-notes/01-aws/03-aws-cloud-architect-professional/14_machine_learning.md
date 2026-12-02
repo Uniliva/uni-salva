@@ -1,6 +1,8 @@
 ---
 title: "Machine Learning"
 sidebar_position: 14
+description: "Serviços de machine learning da AWS cobrados na prova SAP-C02."
+tags: [aws, machine-learning]
 ---
 
 ```mermaid

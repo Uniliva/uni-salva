@@ -1,9 +1,10 @@
 ---
 title: "Resumo Completo - AWS SAP-C02"
 sidebar_position: 18
+description: "Resumo completo dos serviços e conceitos para a prova AWS SAP-C02."
+tags: [aws, certificacao, resumo]
 ---
 
-# Resumo Completo - AWS Solutions Architect Professional (SAP-C02)
 
 ---
 

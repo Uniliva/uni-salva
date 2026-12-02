@@ -1,6 +1,8 @@
 ---
 title: "Certificação"
 sidebar_position: 0
+description: "Anotações para a prova AWS Certified Developer Associate: serviços, exemplos de CLI, SAM, CDK e mais."
+tags: [aws, certificacao]
 ---
 
 :::tip
@@ -137,7 +139,7 @@ Tempos os seguintes serviços AWS usados para integração de aplicações:
 
  :::tip
 > Contextualização:
- - O que é [AppSync](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#appsync)
+ - O que é [AppSync](../03-aws-cloud-architect-professional/03_compute_load_balance.md#aws-appsync)
 :::
 
 ---
@@ -146,7 +148,7 @@ Tempos os seguintes serviços AWS usados para integração de aplicações:
 
 :::tip
 > Contextualização:
- - O que é [SQS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#amazon-sqs)
+ - O que é [SQS](../03-aws-cloud-architect-professional/07_service_communication.md#aws-sqs)
  :::
 
 #### Visão extra - desenvolvedor
@@ -202,7 +204,7 @@ Tempos os seguintes serviços AWS usados para integração de aplicações:
 
 :::tip
 > Contextualização:
- - O que é [SNS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#amazon-sns)
+ - O que é [SNS](../03-aws-cloud-architect-professional/07_service_communication.md#aws-sns)
  :::
 
 #### Visão extra - desenvolvedor
@@ -233,7 +235,7 @@ Tempos os seguintes serviços AWS usados para integração de aplicações:
 :::tip
 > Contextualização:
 
- - O que é [Kinesis](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-kinesis)
+ - O que é [Kinesis](../03-aws-cloud-architect-professional/08_data_engineering.md#aws-kinesis)
  :::
 
 #### Visão extra - desenvolvedor
@@ -293,7 +295,7 @@ Tempos os seguintes serviços AWS usados para integração de aplicações:
 :::tip
 > Contextualização:
 
- - O que é [MSK](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#msk)
+ - O que é [MSK](../03-aws-cloud-architect-professional/08_data_engineering.md#aws-msk)
 :::
 
 ---
@@ -302,7 +304,7 @@ Tempos os seguintes serviços AWS usados para integração de aplicações:
 :::tip
 > Contextualização:
 
- - O que é [Step Functions](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-step-functions)
+ - O que é [Step Functions](../03-aws-cloud-architect-professional/07_service_communication.md#aws-step-functions)
  :::
 
 - Escrito em json.
@@ -352,7 +354,7 @@ Tempos os seguintes serviços AWS usados para integração de aplicações:
 ### AWS Budget
 
  :::tip
-Veja aqui tudo que se precisa saber sobre [Budgets](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-budget)
+Veja aqui tudo que se precisa saber sobre [Budgets](../03-aws-cloud-architect-professional/11_cost_control.md#aws-budget)
 :::
 
 
@@ -363,8 +365,8 @@ Veja aqui tudo que se precisa saber sobre [Budgets](https://docs.uniii.com.br/02
 
 :::tip
 > Contextualização:
- - O que é [EC2](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#ec2)
- - O que é [Security Group](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#security-group)
+ - O que é [EC2](../03-aws-cloud-architect-professional/03_compute_load_balance.md#ec2---elastic-compute-cloud)
+ - O que é [Security Group](../03-aws-cloud-architect-professional/13_vpc.md#security-group)
  :::
 
  - Key pair
@@ -429,8 +431,8 @@ echo “Hello World from $(hostname -f)” > /var/www/html/index.html
 
  :::tip
 > Contextualização:
- - O que é [ELB](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#elastic-load-balancing)
- - O que é um [ALG](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#auto-scaling-group-alg)
+ - O que é [ELB](../03-aws-cloud-architect-professional/03_compute_load_balance.md#elastic-load-balancing)
+ - O que é um [ALG](../03-aws-cloud-architect-professional/03_compute_load_balance.md#ec2---elastic-compute-cloud)
  :::
 
 
@@ -539,7 +541,7 @@ echo “Hello World from $(hostname -f)” > /var/www/html/index.html
 
  :::tip
 > Contextualização:
- - O que é [Lambda](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-lambda)
+ - O que é [Lambda](../03-aws-cloud-architect-professional/03_compute_load_balance.md#aws-lambda)
  :::
 
 #### Visão extra - desenvolvedor
@@ -732,7 +734,7 @@ echo “Hello World from $(hostname -f)” > /var/www/html/index.html
 
  :::tip
 > Contextualização:
- - [SAM](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#sam---serveless-aplication-model)
+ - [SAM](../03-aws-cloud-architect-professional/10_deployment.md#aws-sam---serverless-application-model)
 :::
 
 #### Visão extra - desenvolvedor
@@ -812,7 +814,7 @@ sam deploy --guided
 
  :::tip
 > Contextualização:
- - O que é [ECS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#amazon-ecs)
+ - O que é [ECS](../03-aws-cloud-architect-professional/03_compute_load_balance.md#ecs---elastic-container-service)
    :::
 
 
@@ -932,7 +934,7 @@ Tasks definitions
 
  :::tip
 > Contextualização:
- - O que é [EKS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#amazon-eks)
+ - O que é [EKS](../03-aws-cloud-architect-professional/03_compute_load_balance.md#eks---elastic-kubernetes-service)
    :::
 
 
@@ -940,7 +942,7 @@ Tasks definitions
 
  :::tip
 > Contextualização:
- - O que é [ECR](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-ecr)
+ - O que é [ECR](../03-aws-cloud-architect-professional/03_compute_load_balance.md#ecr---elastic-container-registry)
    :::
 
 
@@ -953,12 +955,12 @@ Tasks definitions
 
  :::tip
 > Contextualização:
- - O que é [RDS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#rds)
+ - O que é [RDS](../03-aws-cloud-architect-professional/06_database.md#aws-rds)
 
 - Veja também:
-  - [Backups](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#backups)
-  - [Replicas de leituras](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#read-replicas)
-   - [Multi AZ disastre recover](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#multi-az-disastre-recover)
+  - [Backups](../03-aws-cloud-architect-professional/06_database.md#aws-rds)
+  - [Replicas de leituras](../03-aws-cloud-architect-professional/06_database.md#aws-rds)
+   - [Multi AZ disastre recover](../03-aws-cloud-architect-professional/06_database.md#aws-rds)
    :::
 
 - Para converte um instância do **RDS** de Sigle AZ para **Multi AZ**, só é necessario alterar o banco e mudar nas configurações. E isso não gera disponibilidade.
@@ -969,7 +971,7 @@ Tasks definitions
 
  :::tip
 > Contextualização:
- - O que é [Aurora](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aurora)
+ - O que é [Aurora](../03-aws-cloud-architect-professional/06_database.md#aurora)
  :::
 
 ---
@@ -978,7 +980,7 @@ Tasks definitions
 
  :::tip
 > Contextualização:
- - O que é [DynamoDB](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#dynamodb)
+ - O que é [DynamoDB](../03-aws-cloud-architect-professional/06_database.md#dynamodb)
  :::
 
 #### Visão extra - desenvolvedor
@@ -1056,7 +1058,7 @@ Tasks definitions
 
  :::tip
 > Contextualização:
- - O que é [ElastiCache](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#elasticache)
+ - O que é [ElastiCache](../03-aws-cloud-architect-professional/05_caching.md#elasticache)
  :::
  - Estrategias de cache
    - **Lazy loading / Cache aside / Lazy population**
@@ -1156,7 +1158,7 @@ Tasks definitions
 
  :::tip
 > Contextualização:
- - entenda o [CodeDeploy](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#code-deploy)
+ - entenda o [CodeDeploy](../03-aws-cloud-architect-professional/10_deployment.md#aws-codedeploy)
 :::
 
 - Precisa de uma IAM Role para acessar os recursos EC2/ Lambda/ S3.
@@ -1238,7 +1240,7 @@ Tasks definitions
 
  :::tip
 > Contextualização:
- - Armazenamento [CodeGuru](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#codeguru)
+ - Armazenamento [CodeGuru](../03-aws-cloud-architect-professional/15_outros_servicos.md)
 :::
 
 - Suporta Java e Python.
@@ -1332,7 +1334,7 @@ Tasks definitions
 :::tip
 > Contextualização:
 
- - O que é [CloudFormation](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-cloudformation)
+ - O que é [CloudFormation](../03-aws-cloud-architect-professional/10_deployment.md#aws-cloudformation)
 :::
 
 #### Extra
@@ -1422,7 +1424,7 @@ Tasks definitions
   - Permite criar stack usando outras stack (stack aninhadas).
   - Usado quando se que aproveitar uma stack já pronta. 
   - Exemplo a stack que cria ALB, pode ser usada em vários lugares, só alterando os parâmetros. Ela pode usar uma stack que cria o Security Groups.
-  ![](assets/cfn-console-nested-stacks.png)
+  ![Nested stacks no console do CloudFormation](assets/cfn-console-nested-stacks.png)
   - Qual a diferença entre **cross** e **Nested Stacks**
     - Cross Stack
       - Usada para stack com diferente ciclos de vida.
@@ -1442,7 +1444,7 @@ Tasks definitions
 :::tip
 > Contextualização:
 
- - O que é [CloudTrail](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-cloudtrail)
+ - O que é [CloudTrail](../03-aws-cloud-architect-professional/02_seguranca.md#aws-cloudtrail)
 :::
 
 
@@ -1460,7 +1462,7 @@ Tasks definitions
 
 :::tip
 > Contextualização:
- - O que é [CDK](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#cdk)
+ - O que é [CDK](../03-aws-cloud-architect-professional/10_deployment.md#aws-cdk-cloud-development-kit)
 :::
 - Permite definir a infra estrutura em uma linguagem de programação.
   - Em: Java | Python | JavaScript / TypScript | .Net.
@@ -1487,7 +1489,7 @@ Tasks definitions
 
 :::tip
 > Contextualização:
- - O que é [CloudWatch](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-cloudwatch)
+ - O que é [CloudWatch](../03-aws-cloud-architect-professional/09_monitoring.md#aws-cloudwatch)
  :::
 
 #### Visão extra - desenvolvedor
@@ -1607,7 +1609,7 @@ Descreve a sequência que se usa para recuperar os acessos ao recursos da AWS.
 :::tip
 > Contextualização:
 
- - O que é [Systems Manager](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-systems-manager)
+ - O que é [Systems Manager](../03-aws-cloud-architect-professional/10_deployment.md#aws-systems-manager)
 :::
 
 ---
@@ -1619,7 +1621,7 @@ Descreve a sequência que se usa para recuperar os acessos ao recursos da AWS.
 :::tip
 > Contextualização:
 
- - O que é [API Gateway](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#amazon-api-gateway)
+ - O que é [API Gateway](../03-aws-cloud-architect-professional/03_compute_load_balance.md#amazon-api-gateway)
 :::
 
 #### Visão extra - desenvolvedor
@@ -1684,7 +1686,7 @@ Descreve a sequência que se usa para recuperar os acessos ao recursos da AWS.
 :::tip
 > Contextualização:
 
- - O que é [CloudFront](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#amazon-cloudfront)
+ - O que é [CloudFront](../03-aws-cloud-architect-professional/05_caching.md#amazon-cloudfront)
 :::
 Para que o CloudFront possa armazenar o cache ele gera a **cache key** que:
 - Por default é formada o hostname + path do recurso.
@@ -1712,7 +1714,7 @@ Para que o CloudFront possa armazenar o cache ele gera a **cache key** que:
 :::tip
 > Contextualização:
 
- - O que é [Route 53](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#amazon-route-53)
+ - O que é [Route 53](../03-aws-cloud-architect-professional/03_compute_load_balance.md#amazon-route-53)
    :::
 
 
@@ -1734,7 +1736,7 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 
 > Leitura recomendada:
 
- - [VPC para arquitetos](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-vpc)
+ - [VPC para arquitetos](../03-aws-cloud-architect-professional/13_vpc.md#aws-vpc)
    :::
 
 
@@ -1743,10 +1745,10 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 
 :::tip
 > Leitura recomendada:
- - [RDS Security](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#rds-security)
+ - [RDS Security](../03-aws-cloud-architect-professional/02_seguranca.md#rds-security)
 
 
- - [SSL encryptation, SNI e MITM](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#ssl-encryptation-sni-e-mitm)
+ - [SSL encryptation, SNI e MITM](../03-aws-cloud-architect-professional/02_seguranca.md#ssl-encryption-sni-e-mitm)
 :::
 
 ---
@@ -1756,7 +1758,7 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 :::tip
 > Contextualização:
 
- - O que é [AWS Certificate Manager](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-certificate-manager)
+ - O que é [AWS Certificate Manager](../03-aws-cloud-architect-professional/02_seguranca.md#aws-certificate-manager-acm)
 :::
 
 ---
@@ -1766,7 +1768,7 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 :::tip
 > Contextualização:
 
- - leiaa sobre [Identity Federation & Congnito](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#identity-federation--congnito)
+ - leiaa sobre [Identity Federation & Congnito](../03-aws-cloud-architect-professional/01_identidade_federacao.md#identity-federation--cognito)
 :::
 - Permite que usuários de fora da AWS possa ter acesso a recurso da AWS.
 - Ha dois produtos disponiveis:
@@ -1834,13 +1836,13 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
   - **identity provider (idp)** - Permite customizado acesso provider de terceiros e liberara acesso via token de acesso do STS.
 - **IAM Conditions**
   - Permite adicionar condições nas políticas de acessos AWS.
-    [![conditions](https://docs.uniii.com.br/02-cloud-notes/01-aws/01-aws-cloud-architect-associate/assets/image-20210907124841446.png)](https://docs.uniii.com.br/02-cloud-notes/01-aws/01-aws-cloud-architect-associate.html#image-167ee62909f74073da7853a674734374)
+    ![conditions](../01-aws-cloud-architect-associate/assets/image-20210907124841446.png)
 - **IAM Permission Boundaries** (limite de permissões)
   - Quando se criar usuário ou **Roles** e possível dar **permissão genéricas,** tipo de administrador , e setar um **limite** para essas permissões, exemplo o cara é administrado apenas nos recursos do S3.
   - SCP (Service control policies ).
-    [![limite](https://docs.uniii.com.br/02-cloud-notes/01-aws/01-aws-cloud-architect-associate/assets/image-20210907130021397.png)](https://docs.uniii.com.br/02-cloud-notes/01-aws/01-aws-cloud-architect-associate.html#image-de03a6f085724008f9923afa31e24703)
+    ![limite](../01-aws-cloud-architect-associate/assets/image-20210907130021397.png)
 - **Lógica da avaliação de política**
-[![Lógica da avaliação de política - AWS Identity and Access Management](https://docs.uniii.com.br/02-cloud-notes/01-aws/01-aws-cloud-architect-associate/assets/PolicyEvaluationHorizontal.png)](https://docs.uniii.com.br/02-cloud-notes/01-aws/01-aws-cloud-architect-associate.html#image-bb88ec8672b017a01d1b1d9da984a184)
+![Lógica da avaliação de política - AWS Identity and Access Management](../01-aws-cloud-architect-associate/assets/PolicyEvaluationHorizontal.png)
 
 #### MFA (multi factory atutenticator)
 
@@ -1869,7 +1871,7 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 :::tip
 > Contextualização:
 
- - O que é [KMS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-kms)
+ - O que é [KMS](../03-aws-cloud-architect-professional/02_seguranca.md#aws-kms)
 :::
 
 #### Visão extra - desenvolvedor
@@ -1916,7 +1918,7 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 :::tip
 > Contextualização:
 
- - O que é [STS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#sts)
+ - O que é [STS](../03-aws-cloud-architect-professional/01_identidade_federacao.md#sts)
 :::
 
 - Permite acesso temporário aos recursos de 15 minutos a até 1 hora.
@@ -1934,7 +1936,7 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 :::tip
 > Contextualização:
 
- - O que é [AWS SSM Parameter Store](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-ssm-parameter-store)
+ - O que é [AWS SSM Parameter Store](../03-aws-cloud-architect-professional/02_seguranca.md#aws-ssm-parameter-store)
 :::
 
 - Apis
@@ -1951,7 +1953,7 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 :::tip
 > Contextualização:
 
- - O que é [Secrets Manager](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-secrets-manager)
+ - O que é [Secrets Manager](../03-aws-cloud-architect-professional/02_seguranca.md#aws-secrets-manager)
 :::
 
 - Quando criar banco de dados RDS e Aurora via CloudFormation pode se usar a opção **ManageMasterUserPasseorg** que vai criar os segregos do banco automaticamente com até esquema de rotação.
@@ -1971,12 +1973,12 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 
  :::tip
 > Contextualização:
- - Armazenamento [guia completo AWS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#storage)
+ - Armazenamento [guia completo AWS](../03-aws-cloud-architect-professional/04_storage.md)
 
  Veja direto o que é:
- - [EBS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#ebs---elastic-block-storage)
- - [Instance store](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#instance-store)
- - [EFS](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#efs---elastic-file-system)
+ - [EBS](../03-aws-cloud-architect-professional/04_storage.md#ebs---elastic-block-storage)
+ - [Instance store](../03-aws-cloud-architect-professional/04_storage.md#instance-store)
+ - [EFS](../03-aws-cloud-architect-professional/04_storage.md#efs---elastic-file-system)
 :::
 
 
@@ -1988,7 +1990,7 @@ Não cai muitas coisas sobre isso na prova da certificação develop, mas é imp
 
  :::tip
 > Contextualização:
- - [S3](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#amazon-s3)
+ - [S3](../03-aws-cloud-architect-professional/04_storage.md#amazon-s3)
 
 Uma questão comum quanto ao S3 é como melhorar o tempo de busca de arquivos, a arquitetura que melhora resolve esse problema seria criar um index no DynamoDB com os metadados e tags do arquivos e realizar as busca no DynamoDB e apenas recuperar os arquivos no S3.
 :::
@@ -2020,7 +2022,7 @@ Uma questão comum quanto ao S3 é como melhorar o tempo de busca de arquivos, a
 :::tip
 > Contextualização:
 
- - O que é [Macie](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#macie)
+ - O que é [Macie](../03-aws-cloud-architect-professional/15_outros_servicos.md)
 :::
 
 ---
@@ -2030,7 +2032,7 @@ Uma questão comum quanto ao S3 é como melhorar o tempo de busca de arquivos, a
 :::tip
 > Contextualização:
 
- - O que é [SES](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#ses)
+ - O que é [SES](../03-aws-cloud-architect-professional/15_outros_servicos.md)
 :::
 
 ---

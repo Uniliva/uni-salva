@@ -1,0 +1,8 @@
+{
+  "label": "📚 Conhecimento externo",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "RAG e as alternativas para dar conhecimento ao modelo."
+  }
+}

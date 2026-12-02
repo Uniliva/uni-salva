@@ -1,0 +1,8 @@
+{
+  "label": "🧱 Fundamentos",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "O que é um LLM e como ele é treinado."
+  }
+}

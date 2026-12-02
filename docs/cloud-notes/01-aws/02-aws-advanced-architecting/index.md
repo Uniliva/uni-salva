@@ -1,6 +1,8 @@
 ---
 title: "Advanced Architecting on AWS"
 sidebar_position: 1
+description: "Anotações do curso Advanced Architecting on AWS: contas múltiplas, redes, contêineres, CI/CD, dados e custos."
+tags: [aws, curso]
 ---
 
 
@@ -44,7 +46,7 @@ ec2 - nitro, usado quando se quer não virtualizar certo componentes, tipo a pla
 ---
 
 
-## 3 - Hybrid connectivityAccounts
+## 3 - Hybrid connectivity
 
 - VPN 
   - site-to- site vpn - liga-se direto no datacenter onprimese
@@ -71,7 +73,7 @@ Overlap de IPs só é permitidi com private link junto com o transit gateway.
 ---
 
 
-## 4 - Specialized InfrastructureAccounts
+## 4 - Specialized Infrastructure
 
 ![image-20211013160715474](assets/image-20211013160715474.png)
 ![image-20211013161337118](assets/image-20211013161337118.png)
@@ -113,7 +115,7 @@ Overlap de IPs só é permitidi com private link junto com o transit gateway.
 ---
 
 
-## 5 - Connecting NetworksAccounts
+## 5 - Connecting Networks
 
 ### VPC peering
   - permite ligar duas VPC
@@ -151,7 +153,7 @@ tgw-07b424246b676ba8b
 ---
 
 
-## 6 - ContainersAccounts
+## 6 - Containers
 
 
 ### Container hosting AWS
@@ -214,14 +216,14 @@ eksctl create nodegroup --cluster=<clusterName> [--name=<nodegroupName>]
 ---
 
 
-## 7 - CI/CD Accounts
+## 7 - CI/CD
 
 ![image-20211014155834148](assets/image-20211014155834148.png)
 
 ---
 
 
-## 8 - High Availability and DDosAccounts
+## 8 - High Availability and DDos
 
 
 ### AWS WAF
@@ -249,7 +251,7 @@ AWS Firewal manager
 ## 
 
 
-## 9 - Securing DataAccounts
+## 9 - Securing Data
 
 - AWS KMS
   - envelopamento (data key e master key)
@@ -278,7 +280,7 @@ AWS Firewal manager
 ---
 
 
-## 10 - Large-Scale Data StoresAccounts
+## 10 - Large-Scale Data Stores
 
 
 ### S3 Data management
@@ -300,7 +302,7 @@ AWS Cloud9
 ---
 
 
-## 11 - Migrating WorkloadsAccounts
+## 11 - Migrating Workloads
 
 ![image-20211015144301428](assets/image-20211015144301428.png)
 ![image-20211015145125798](assets/image-20211015145125798.png)
@@ -308,7 +310,7 @@ AWS Cloud9
 ---
 
 
-## 12 - Optimizing CostsAccounts
+## 12 - Optimizing Costs
 
 ![image-20211015160317310](assets/image-20211015160317310.png)
 ![image-20211015161022544](assets/image-20211015161022544.png)

@@ -1,7 +1,9 @@
 ---
 title: "Comunicação entre serviço"
 sidebar_position: 7
----  
+description: "Step Functions, SQS, MQ e SNS: como os serviços da AWS se comunicam e se desacoplam."
+tags: [aws, mensageria]
+---
 
 ## AWS Step Functions
 

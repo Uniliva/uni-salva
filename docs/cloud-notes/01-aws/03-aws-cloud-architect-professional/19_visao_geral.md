@@ -1,9 +1,10 @@
 ---
-title: "Visao Geral - Respostas aos Temas da Prova"
+title: "Visão geral - Respostas aos temas da prova"
 sidebar_position: 19
+description: "Respostas objetivas para cada tema listado em O que cai na prova da SAP-C02."
+tags: [aws, certificacao, resumo]
 ---
 
-# Visao Geral - Respostas aos Temas da Prova SAP-C02
 
 Este documento responde diretamente a cada topico listado no arquivo "O que cai na prova", com explicacoes objetivas e praticas para revisao.
 
@@ -436,7 +437,7 @@ Este documento responde diretamente a cada topico listado no arquivo "O que cai 
 
 ### Pipeline CI/CD
 
-```
+```text
 CodeCommit (ou GitHub) -> CodeBuild (CI) -> CodeDeploy (CD)
               |                                    |
               +------------ CodePipeline ----------+
@@ -601,7 +602,7 @@ CodeCommit (ou GitHub) -> CodeBuild (CI) -> CodeDeploy (CD)
 ### Analisar dados de datalakes e streams
 
 **Arquitetura tipica de analytics**:
-```
+```text
 Fontes -> Ingestao -> Armazenamento -> Processamento -> Visualizacao
 ```
 
@@ -715,7 +716,7 @@ Fontes -> Ingestao -> Armazenamento -> Processamento -> Visualizacao
 
 ### Defesa em profundidade
 
-```
+```text
 Internet -> CloudFront (WAF + Geo Restriction + Shield)
          -> ALB (WAF + Security Groups + SSL)
          -> NACL (Subnet level - DENY IPs)
@@ -878,7 +879,7 @@ Internet -> CloudFront (WAF + Geo Restriction + Shield)
 - **IoT SiteWise**: dados industriais (fabricas, minas)
 
 **Caso de uso tipico**:
-```
+```text
 Dispositivos -> IoT Core (MQTT) -> Rules Engine -> Lambda/DynamoDB/S3
                     |                    |
               Device Shadow          Kinesis -> Analytics -> QuickSight

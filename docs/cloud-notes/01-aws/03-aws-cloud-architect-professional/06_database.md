@@ -1,7 +1,9 @@
 ---
 title: "Bancos de dados"
 sidebar_position: 6
----  
+description: "DynamoDB, OpenSearch, RDS e DocumentDB: características e quando escolher cada banco."
+tags: [aws, banco-de-dados]
+---
 
 ## DynamoDB
 

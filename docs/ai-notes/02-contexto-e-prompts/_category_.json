@@ -1,0 +1,8 @@
+{
+  "label": "🪟 Contexto e prompts",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "O que o modelo enxerga e como instruí-lo."
+  }
+}

@@ -1,6 +1,8 @@
 ---
 title: "Computação & Balanceador de carga"
 sidebar_position: 3
+description: "EC2, contêineres (ECS, EKS, ECR), Lambda, balanceadores de carga, API Gateway, Route 53 e Global Accelerator."
+tags: [aws, compute]
 ---
 
 ![image-20230212210211474](assets/image-20230212210211474.png)
@@ -149,8 +151,8 @@ flowchart TB
 
 **Importante**
 
-- Acesse pra mais [detalhes do EC2](https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-associate#ec2)
-- Veja também [HPC - Alta performance](https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-associate#alta-performance-computacional-hpc)
+- Acesse pra mais [detalhes do EC2](../01-aws-cloud-architect-associate/index.md#ec2)
+- Veja também [HPC - Alta performance](../01-aws-cloud-architect-associate/index.md#alta-performance-computacional-hpc)
 
 Para informações detalhadas sobre tipos de instâncias, acesse:
 - [AWS EC2 Instance Types](https://aws.amazon.com/pt/ec2/instance-types/)
@@ -356,7 +358,7 @@ As limitações de execução e deploy do AWS Lambda são frequentemente cobrada
 
 > CloudFront Functions
 
-- Saiba mais em [Edge Functions](https://docs.uniii.com.br/docs/cloud-notes/aws/aws-cloud-architect-professional/caching#edge-function).
+- Saiba mais em [Edge Functions](./05_caching.md#edge-function).
 
 ---
 

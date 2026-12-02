@@ -1,6 +1,8 @@
 ---
 title: "Migração para a AWS"
 sidebar_position: 12
+description: "Estratégias e serviços de migração para a AWS, com links de referência."
+tags: [aws, migracao]
 ---
 
 ## Migration

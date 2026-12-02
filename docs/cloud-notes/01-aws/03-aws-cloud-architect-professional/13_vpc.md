@@ -1,6 +1,8 @@
 ---
 title: "Networking"
 sidebar_position: 13
+description: "VPC, gateways e roteamento, segurança, conectividade interna e híbrida na AWS."
+tags: [aws, rede, vpc]
 ---
 
 ## AWS VPC

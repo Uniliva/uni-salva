@@ -1,6 +1,8 @@
 ---
 title: "Provisionamento de recursos"
 sidebar_position: 10
+description: "Elastic Beanstalk, CodeDeploy, CloudFormation, SAM, CDK, Service Catalog, Systems Manager e Cloud Map."
+tags: [aws, deploy, iac]
 ---
 
 ```mermaid

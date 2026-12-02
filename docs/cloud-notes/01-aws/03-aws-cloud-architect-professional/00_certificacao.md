@@ -1,6 +1,8 @@
 ---
 title: "Certificação"
 sidebar_position: 0
+description: "Domínios, serviços cobrados e visão geral da prova AWS Certified Solutions Architect Professional (SAP-C02)."
+tags: [aws, certificacao]
 ---
 
 ---

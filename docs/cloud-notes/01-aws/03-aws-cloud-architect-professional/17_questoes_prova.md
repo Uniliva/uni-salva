@@ -1,6 +1,8 @@
 ---
 title: "O que cai na prova"
-sidebar_position: 15
+sidebar_position: 17
+description: "Lista dos temas que caem na prova SAP-C02, por domínio."
+tags: [aws, certificacao]
 ---
 
 **Compute:**

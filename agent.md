@@ -15,6 +15,7 @@ docs/                     # TODO o conteúdo (Markdown/MDX)
   devops-notes/           # Kubernetes (com exemplos YAML em workspace/ e kind-workspace/),
                           # Istio, ArgoCD, Grafana, Prometheus (docker-compose em treinando/)
   cloud-notes/            # AWS (ainda quase vazio)
+  ai-notes/               # IA em trilha de estudo, em grupos (fundamentos, contexto e prompts, conhecimento externo, agentes e integrações)
 src/                      # css, pages e theme do site
 static/                   # imagens do site, CNAME, slides (.pptx do Kafka)
 docusaurus.config.ts      # configuração do site (navbar, tema, Mermaid habilitado)
@@ -22,7 +23,7 @@ sidebars.ts               # 3 sidebars autogeradas, uma por pasta de docs/
 .github/workflows/        # deploy.yml: build e publicação no GitHub Pages ao dar push na main
 ```
 
-Cada pasta de `docs/` vira uma aba no navbar: Developer Notes, Cloud Notes e DevOps Notes. A sidebar é **autogerada a partir das pastas**, então a organização em disco é a organização do site.
+Cada pasta de `docs/` vira uma aba no navbar: Developer Notes, Cloud Notes, DevOps Notes e AI Notes. A sidebar é **autogerada a partir das pastas**, então a organização em disco é a organização do site.
 
 Convenções observadas:
 - Pastas e arquivos com prefixo numérico (`01-linux`, `02-servidores-de-aplicacoes`) para ordenar; a numeração nem sempre é consistente.

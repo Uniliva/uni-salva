@@ -1,6 +1,8 @@
 ---
 title: "Armazenamento"
 sidebar_position: 4
+description: "EBS, Instance Store, EFS, FSx, S3, DataSync e Transfer Family, com comparativo de preços."
+tags: [aws, storage]
 ---
 
 

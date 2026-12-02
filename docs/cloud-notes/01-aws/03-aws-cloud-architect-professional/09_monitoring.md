@@ -1,6 +1,8 @@
 ---
 title: "Monitoramento"
 sidebar_position: 9
+description: "CloudWatch, Synthetics Canary, EventBridge, X-Ray e Personal Health Dashboard."
+tags: [aws, monitoramento]
 ---
 
 ```mermaid

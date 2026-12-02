@@ -83,6 +83,11 @@ const config: Config = {
           sidebarId: 'devopsNotesSidebar',
           position: 'left',
           label: 'DevOps Notes',
+        },{
+          type: 'docSidebar',
+          sidebarId: 'aiNotesSidebar',
+          position: 'left',
+          label: 'AI Notes',
         },
         {
           href: 'https://www.linkedin.com/in/uniliva',

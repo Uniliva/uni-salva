@@ -1,6 +1,8 @@
 ---
 title: "Outros Serviços"
 sidebar_position: 15
+description: "Serviços variados da prova: Code Suite, CloudSearch, CodeGuru, WorkSpaces, Macie, SES, IoT e outros."
+tags: [aws]
 ---
 
 ```mermaid
@@ -35,7 +37,6 @@ flowchart TB
     style WorkSpaces fill:#32CD32,color:#fff
 ```
 
-# Outros Serviços 🔧
 
 Esta seção cobre uma variedade de serviços úteis e recorrentes na prova de certificação **AWS Certified Solutions Architect – Professional (SAP-C02)**. São ferramentas diversas que complementam arquiteturas e operações na nuvem. 🧠☁️
 

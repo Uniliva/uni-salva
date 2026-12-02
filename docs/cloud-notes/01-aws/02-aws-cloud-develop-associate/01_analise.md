@@ -1,7 +1,8 @@
 ---
-title: "Analise de dados"
+title: "Análise de dados"
 sidebar_position: 1
-
+description: "Serviços da AWS usados para análise de dados (Athena e OpenSearch)."
+tags: [aws, dados]
 ---
 
 
@@ -14,7 +15,7 @@ sidebar_position: 1
 :::tip
 > Contextualização:
 
- - O que é [AWS Athena](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-athena)
+ - O que é [AWS Athena](../03-aws-cloud-architect-professional/08_data_engineering.md#aws-athena)
 :::
 
 
@@ -25,7 +26,7 @@ sidebar_position: 1
 :::tip
 > Contextualização:
 
- - O que é [OpenSearch](https://docs.uniii.com.br/02-cloud-notes/01-aws/03-aws-cloud-architect-professional/02-conteudo.html#aws-opensearch)
+ - O que é [OpenSearch](../03-aws-cloud-architect-professional/06_database.md#aws-opensearch)
 :::
 
 ---

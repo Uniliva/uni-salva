@@ -1,6 +1,8 @@
 ---
 title: "Controle de custos"
 sidebar_position: 11
+description: "Tags, calculadora de preços, Trusted Advisor, Service Quotas, Savings Plans, classes do S3 e Budgets."
+tags: [aws, custos]
 ---
 
 ```mermaid

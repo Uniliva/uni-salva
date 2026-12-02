@@ -1,6 +1,8 @@
 ---
 title: "Identidade e Federação"
 sidebar_position: 1
+description: "IAM, STS, federação de identidades, Cognito, Organizations, IAM Identity Center, Control Tower e RAM."
+tags: [aws, iam, seguranca]
 ---
 
 
@@ -49,12 +51,12 @@ sidebar_position: 1
 - **IAM Policy Conditions**
   - Permitem adicionar condições nas políticas de acesso da AWS.
   - Operações que podem ser usadas nas condições:
-    ![](assets/2023-01-27-06-34-18-image.png)
+    ![Diagrama: IAM](assets/2023-01-27-06-34-18-image.png)
 - **IAM Permission Boundaries** (limite de permissões)
   - Ao criar usuários ou **roles**, é possível conceder permissões genéricas (por exemplo, administrador) e definir um **limite** para essas permissões. Exemplo: um usuário pode ser administrador apenas em recursos do S3.
   - Suportado apenas por usuários e roles (não por grupos).
   - **SCP (Service Control Policies)**.
-    ![](assets/2023-01-27-06-09-29-image.png)
+    ![Diagrama: IAM](assets/2023-01-27-06-09-29-image.png)
     **Lógica da avaliação de política:**
     ![image-20230131195843146](assets/image-20230131195843146.png)
 
@@ -70,7 +72,7 @@ sidebar_position: 1
 
 ### Recomendações básicas
 
-![](assets/2023-01-27-06-10-24-image.png)
+![Diagrama: Recomendações básicas](assets/2023-01-27-06-10-24-image.png)
 
 :::tip Dica para a prova
 
@@ -295,7 +297,7 @@ sequenceDiagram
 
 Forma de usar o **Active Directory** na AWS.
 
-![](assets/2023-01-31-05-52-47-image.png)
+![Diagrama: AWS Directory Service](assets/2023-01-31-05-52-47-image.png)
 
 ---
 
@@ -310,7 +312,7 @@ Forma de usar o **Active Directory** na AWS.
 - Permite adicionar outros **Domain Controllers (DCs)** para escalabilidade.
 - Possui **backups automáticos**.
 
-![](assets/2023-01-31-06-02-26-image.png)
+![Diagrama: AWS Directory Service](assets/2023-01-31-06-02-26-image.png)
 
 ---
 
@@ -326,28 +328,28 @@ Forma de usar o **Active Directory** na AWS.
 - A relação de confiança **não envolve sincronização**. Ela apenas indica que o AD remoto é válido e confiável.
 - **Replicação não é suportada.**
 
-![](assets/2023-01-31-06-09-43-image.png)
+![Diagrama: AWS Directory Service](assets/2023-01-31-06-09-43-image.png)
 
 **Criando um Processo de Replicação na Nuvem**
 - Para criar um **processo de replicação** do AD na nuvem, deve-se:
   - Instalar uma **réplica do AD em uma instância EC2**.
   - Criar a **relação de confiança com o AWS Managed AD**.
 
-![](assets/2023-01-31-06-12-50-image.png)
+![Diagrama: AWS Directory Service](assets/2023-01-31-06-12-50-image.png)
 
 ---
 
 **AD Connector**
 - Permite criar um **gateway para o AD no On-Premise**.
 
-![](assets/2023-01-31-06-14-36-image.png)
+![Diagrama: AWS Directory Service](assets/2023-01-31-06-14-36-image.png)
 
 ---
 
 **Simple AD**
 - Serviço básico de Active Directory oferecido pela AWS.
 
-![](assets/2023-01-31-06-17-06-image.png)
+![Diagrama: AWS Directory Service](assets/2023-01-31-06-17-06-image.png)
 
 #### Diagrama: Comparação Directory Services
 
@@ -401,7 +403,7 @@ graph TB
 
 ## AWS Organizations
 
-![](assets/2023-01-31-06-18-39-image.png)
+![Diagrama: AWS Organizations](assets/2023-01-31-06-18-39-image.png)
 
 ### Principais Recursos
 - Consolida **múltiplas contas** em uma única estrutura organizacional.
@@ -435,7 +437,7 @@ graph TB
 2. **Envie um convite** para a nova organização.
 3. **Aceite o convite** na conta migrada.
 
-![](assets/2023-01-31-06-44-23-image.png)
+![Diagrama: Principais Recursos](assets/2023-01-31-06-44-23-image.png)
 
 ---
 
@@ -451,13 +453,13 @@ graph TB
 **Casos de Uso**
 - **Restringir acesso a serviços em uma conta ou OU.**  
   - Exemplo: bloquear o uso do **EMR**.  
-  ![](assets/image-20230131195742445.png)
+  ![Diagrama: Service Control Policies (SCP)](assets/image-20230131195742445.png)
 
 - **Exigir que os usuários adicionem tags nos recursos.**
   - **Exemplo:** Restringir o uso de certas tags por usuários.
-    ![](assets/image-20230131200305779.png)
+    ![Diagrama: Service Control Policies (SCP)](assets/image-20230131200305779.png)
   - **Obrigar o uso de tags para criar recursos** (sem tags, a criação será bloqueada).
-    ![](assets/image-20230131200756847.png)
+    ![Diagrama: Service Control Policies (SCP)](assets/image-20230131200756847.png)
 
 #### Diagrama: Hierarquia de SCPs
 

@@ -1,6 +1,8 @@
 ---
 title: "Caching"
 sidebar_position: 5
+description: "CloudFront, Edge Functions e ElastiCache, e quando usar cada um para cache."
+tags: [aws, cache]
 ---
 
 ## Amazon CloudFront
