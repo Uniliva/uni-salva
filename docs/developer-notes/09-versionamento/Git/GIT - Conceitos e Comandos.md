@@ -1,430 +1,163 @@
 ---
-
-title: GIT - Conceitos e Comandos
-updated: 2022-02-04 01:05:33Z
-created: 2018-01-11 13:29:45Z
-source: https://git-scm.com/book/pt-br/v1/Ferramentas-do-Git-Subm%C3%B3dulos
-author: Uniliva Alves Pereira
+title: "Git: comandos essenciais"
+description: "Colinha de Git: configuração, commits, histórico, desfazer, branches, merge, rebase, stash, remotos e submódulos."
+sidebar_position: 1
+tags: [git, versionamento]
+created: 2018-01-11
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+**Git** é um sistema de versionamento de código distribuído. Esta é a colinha dos comandos que mais uso, agrupados por tarefa.
+:::
 
-
-
-[[toc]]
-
-----
-
-Git é um versionador de codigo
-
-## Configurando
-
----
-
-### Configurando o git
-
-```shell
-git config --global user.name "Uniliva Alves"
-git config --global user.email "uniliva@hotmail.com"
+```mermaid
+flowchart LR
+    W[Working directory] -->|git add| S[Staging area]
+    S -->|git commit| L[Repositório local]
+    L -->|git push| R[Repositório remoto]
+    R -->|git fetch| L
+    L -->|git checkout / switch| W
+    R -->|git pull = fetch + merge| W
 ```
 
----
-###  Desconectar do git
+## Configurar
 
-```shell
+```shell title="identidade global"
+git config --global user.name "<seu-nome>"
+git config --global user.email "<seu-email>"
+
+# remover
 git config --global --unset user.name
 git config --global --unset user.email
-ou
-git config --global --unset-all
 ```
 
----
-## Criando um repositório local
+### Conectar ao GitHub por SSH
 
-```shell
+```shell title="gerar a chave e copiar a pública"
+ssh-keygen -t ed25519 -C "<seu-email>"
+cat ~/.ssh/id_ed25519.pub
+```
+
+Cole a chave pública em **GitHub → Settings → SSH and GPG keys**.
+
+## Repositório local
+
+```shell title="criar e ignorar arquivos"
 git init
+tree .git      # opcional: ver o que há dentro de .git (precisa do tree instalado)
 ```
 
-- Verificando os arquivos dentro de .git
+Para não commitar certos arquivos, crie um `.gitignore` com um arquivo ou pasta por linha.
 
-```
-tree .git
-```
-Para isso e necessário que a ferramenta tree esteja instalada
+## Dia a dia
 
-----
-### Ignorar arquivos, que não serão commitados
-
-- Crie um arquivo com o nome .**gitignore**
-- coloque os arquivos ou pasta, um por linha
-
----
-### Conectando o github ao pc
-
-1 - Criar um par de chave sshe com   **ssh-keygen** não prencha nada
-
-2 - Entre na pasta onde a chave foi criada abra o arquivo   **id_rsa.pub** copie a chave
-
-3 - va ate o github em ssh-key e insira a chave e um nome para ela
-
----
-
-## Trabalhando com arquivos
-
----
-### Adicionado na stage área
-
-```shell
-git add .  //adiciona tudo
-git add *.txt //Adiciona todos os arquivos txt
-git add <nome_do_arquivo> //adiciona apenas o arquivo
-```
-
----
-### Vendo o status dos arquivos
-
-```shell
+```shell title="adicionar, ver status e commitar"
+git add .                  # tudo
+git add "*.txt"            # só os .txt
+git add <arquivo>
 git status
+git commit -m "<mensagem>"
 ```
 
----
-### Commitando arquivos
-
-```shell
-git commit -m <Mensagem do commit>
+```shell title="ver alterações"
+git diff                   # antes do git add
+git diff --staged          # depois do git add
 ```
----
-### Ver Alterações e Histórico
 
-#### Ver o que foi alterando antes de adicionar a stage area
-
-```shell
-git diff
-```
-----
-#### Depois que esta na stage area
-
-```shell
-git diff --staged
-```
----
-#### Ver o histórico do commit
-
-```shell
+```shell title="histórico"
 git log
-git log --oneline //mostra commit em uma só linha, facilitando a visualização
-
-git log --oneline  --decorate  //mostra commit em uma só linha, mostrando o branch e o head do checkout atual
-
-git log --oneline  --decorate  --all //mostra commit em uma só linha, mostrando o branch e o head de todos
-
-git log --oneline  --decorate  --all   --graph //mostra commit em uma só linha, mostrando as branchs estilo gráfico, mostrando a ramificação
-
-git log -p  //ver histórico do commit com detalhes do que foi alterado
+git log --oneline                           # uma linha por commit
+git log --oneline --decorate --all --graph  # com branches e ramificações em grafo
+git log -p                                  # com o que mudou em cada commit
+gitk                                        # interface gráfica
 ```
 
----
-#### Ver histórico pela interface
+## Desfazer
 
-```shell
-gitk
+```shell title="descartar e tirar do stage"
+git restore <arquivo>                # descarta alterações locais (antigo: git checkout <arquivo>)
+git restore --staged <arquivo>       # tira do stage (antigo: git reset HEAD <arquivo>)
 ```
 
----
-## Reset de arquivo local
-
----
-
-### Limpa arquivo modified para situação antes da alteração local:
-
-```shell
-git checkout <diretório ou arquivo>
+```shell title="desfazer commit local"
+git reset --soft <hash-anterior>     # mantém as alterações no stage
+git reset --mixed <hash-anterior>    # mantém as alterações como modified (padrão)
+git reset --hard <hash-anterior>     # apaga o commit e as alterações
 ```
 
-### Retirar arquivo do staging:
+:::danger reset --hard
+`git reset --hard` descarta alterações sem volta. Se o commit já foi enviado ao remoto, prefira `git revert <hash>`.
+:::
 
-```shell
-git reset HEAD <diretório ou arquivo>
+## Branches
+
+```shell title="criar, trocar, apagar"
+git branch                          # lista
+git branch <nome>                   # cria
+git checkout -b <nome>              # cria e já troca (ou: git switch -c <nome>)
+git checkout <nome>                 # troca (ou: git switch <nome>)
+git branch -d <nome>                # apaga local
+git push origin --delete <nome>     # apaga no remoto
+git cherry-pick <hash>              # aplica um commit específico na branch atual
 ```
 
-### Desfazer commit local, mantém alterações e arquivos ficam como staged:
+## Merge e rebase
 
-```shell
-git reset --soft <hash do commit anterior>
+```shell title="juntar branches"
+git merge <branch-com-as-novidades>     # aplica os commits da outra branch por cima
+git rebase <branch-base>                # reaplica os seus commits, um a um, sobre a outra branch
+git mergetool -t meld                   # resolver conflitos com o meld
 ```
 
-### Desfazer commit local, mantém alterações e arquivos ficam como modified:
+:::warning Rebase
+Não faça rebase de commits que já foram enviados para o remoto e que outras pessoas usam.
+:::
 
-```shell
-git reset --mixed
-```
+## Stash
 
-### Desfaz o commit local e as alterações realizadas nos arquivos:
-
-```shell
-git reset --hard
-```
-
----
----
-
-## Criando Ramificaçôes
-
----
-
-### Verificar as branchs
-
-```shell
-git branch
-```
-
----
-###  Criando nova branch
-
-```shell
-git branch <Nome_da_nova_branch>
-
-git branch -b <nome_da_nova_branch>  //cria um branch a partir da branch que você esta
-```
-
----
-### Mudando da branch
-
-```shell
-git checkout <nome_da_branch>
-```
----
-### Deletando uma branch
-
-```shell
-git branch -d <nome_da_branch>
-```
-
----
-### Para apagar o branch remotamente:
-
-```shell
-git push <nome do origin> <nome do branch> --delete
-ou
-git branch -dr origin/nome-do-branch       -> -dr  : d- de delete r- de remote
-```
-
----
-### Pega um commit expecifico e aplica numa branch
-
-```shell
-git cherry-pick <id do commit>
-```
-
-----
----
-## Merge
-
-```shell
-git merge <nome_da_branch_que_voce_deseja_os_dados>
-```
-
-No Merge, os commits do outro branch são aplicados por cima dos commits do branch atual.
-
-Conflitos, caso esteja usando o ambiente da amil use:
-
-```shell
-git mergetool -t meld
-```
-
----
-## Rebase
-
-```shell
-git rebase <nome_da_branch_que_voce_deseja_os_dados>
-```
-
-No Rebase, os seus commits (acima da base) são temporariamente apagados, o branch atual fica exatamente igual ao outro branch e seus commits são aplicados um a um no branch atual.
-
----
----
-## stash -> esconderijo
-
----
-### Salvar arquivos no stash
-
-```shell
-git stash save "texto indentificador"
-```
-
----
-### Listar arquivos do stash
-
-```shell
+```shell title="guardar alterações temporariamente"
+git stash save "<descrição>"
 git stash list
+git stash apply stash@{<n>}      # recupera e mantém no stash
+git stash pop                    # recupera e remove do stash
+git stash drop stash@{<n>}       # apaga
+git stash branch <nova-branch>   # cria uma branch a partir do stash
 ```
 
----
-### Recuperando arquivo stash
+## Remotos
 
-```shell
-git stash apply stash@{<referencia_do_arquivo>}  //recupera a referencia do arquivo porem não a apaga do stash
-
-git stash pop   //recupera e arquivo e apaga do stash
+```shell title="clonar e configurar o remoto"
+git clone <url> [<pasta>]
+git remote -v
+git remote add origin <url>
 ```
 
----
-### Apagar do stash
-
-o comando anterior recupera arquivos do stash porem não apaga eles, caso for necessário use
-
-```shell
-git stash drop stash@{<referencia_do _arquivo>}
+```shell title="enviar e receber"
+git push -u origin <branch>
+git pull origin <branch>      # fetch + merge automático: atenção
+git fetch origin <branch>     # só baixa; depois faça o merge/rebase
 ```
 
----
-### Criar uma branch a partir de um stash
+## Submódulos
 
-```shell
-git stash branch <nome_da_nova_branch>
+```shell title="submódulos"
+git submodule add <repositorio.git> <pasta>
+git submodule update --init --recursive
 ```
 
----
----
-## Repositório remotos
+## Limpar branches locais já apagadas no remoto
 
----
-### Clonando repositório remoto
-
-```shell
-git clone <endereço_do_repositorio_remoto> [nome da pasta caso queira, e opcional]
-```
-
----
-### Adicionando um repositório remoto a um repositório local
-
-```shell
-git remote -v  //Lista os repositório remotos
-
-git remote add <nome_do_repositorio_remoto><endereço_do_repositorio_remoto>  /Adiciona um novo repositório
-
-
-ex:  git remote add origin https://github.com/Uniliva/typescript.git
-```
-
----
-### Salvando e atualizar projeto no repositório remoto
-
-```shell
-git push -u <nome_do_repositorio_remoto_salvo><Branch>
-
-ex: git push -u origin master
-```
-
-- **Atualizar repositório local com as mudanças do repositório remoto (****realiza merge ****automático**** - ATENÇÂO****)**
-
-```shell
-git pull-u <nome_do_repositorio_remoto_salvo><Branch>
-git pull  origin master
-```
-
-- **Atualizar dados alterado no remoto e atualizar o repositorio local num branch diferente (evitar o merge automatico) **
-
-```shell
-git fetch <nome_do_repositorio_remoto_salvo> branch <nome do branch>
-git fetch origin branch <nome do branch>
-```
-
-o fetch apenas traz as atualização e necessário que você faça um merge para juntar os dados do local com o do remoto.
-
-**Submodulos**
-
----
-
-- **Criando Submobulos**
-
-```shell
-git submodule add <repositorio.git> <nome-da-pasta>
-```
-
-- **Atualizar submodulos**
-
-```shell
-git submodule update
-```
-
-**Remove arquivos do historico**
-
----
-
-- **Exclusão de arquivo localmente**
-
-```shell
-git filter-branch --force --index-filter "git rm --cached --ignore-unmatch caminho/do/arquivo/arquivo.extensao" --prune-empty --tag-name-filter cat -- --all
-```
-
--
-
-    - Detalhamento das opções utilizadas:
-
-        - **filter-branch**: permite reescrever histórico das branches do git
-        - **--force**: força o filter-branch a ser executado
-        - **--index-filter**: opção de filtro para reescrita do índice. Normalmente é utilizado em conjunto com "git rm --cached --ignore-unmatch ...". Serve para apagar o histórico de um arquivo, independente de quando ele surgiu
-        - **--prune-empty**: o filtro pode acabar gerando commits sem alteração, caso somente esse arquivo tenha sido alterado. Essa opção faz com esses commits sejam apagado também
-        - **--tag-name-filter cat**: atualiza também as tags
-        - **-- --all**: repo de branches a serem reescritas. No caso de --all, todas as branches serão consideradas e necessita do -- antes como separação dos parâmetros do filter-branch
-        - **caminho/do/arquivo/arquivo.extensao**: caminho completo até o arquivo que deseja excluir (inclusive o nome e extensão). Caso queira excluir completamente o arquivo, é necessário executar o mesmo comando para qualquer outro caminho onde ele tenha existido (rename, mudança de diretório, etc).
-
-- **Exclusão de diretório localmente**
-
-```shell
-git filter-branch --force --index-filter "git rm -r --cached --ignore-unmatch caminho/do/diretorio" --prune-empty --tag-name-filter cat -- --all
-
-```
-
--
-
-    - Detalhamento das opções utilizadas:
-
-        - **-r**: exclui recursivamente
-        - **caminho/do/diretorio**: caminho completo até o diretório que deseja excluir. Caso queira excluir completamente o diretório, é necessário executar o mesmo comando para qualquer outro caminho onde ele tenha existido (rename, mudança de diretório, etc).
-
-- **Envio das alterações para todas as branches**
-
-```shell
-git push origin --force –all
-```
-
--
-
-    - Detalhamento das opções utilizadas:
-
-        - **--force**: força o push
-        - **--all**: realizado em todas as branches
-
-- **Envio das alterações para todas as tags**
-
-```shell
-git push origin --force –tags
-```
-
--
-
-    - Detalhamento das opções utilizadas:
-
-        - **--force**: força o push
-        - **--all**: realizado em todas as branches
-
-- **Atualização do repositório após a remoção**
-
-```shell
-git pull –rebase
-```
-
--
-
-    - Detalhamento das opções utilizadas:
-
-        - **--rebase**: realiza o rebase ao invés do merge. Necessário para não apresentar os arquivos como untracked novamente
-- List item
-
-## Remover branch deletada da origim no repositorio local
-
-```shell
+```shell title="remove branches marcadas como gone"
 git fetch --all -p; git branch -vv | grep ": gone]" | awk '{ print $1 }' | xargs -n 1 git branch -d
 ```
+
+## Outras notas
+
+- [Criar alias](./GIT%20-%20Criando%20alias.md)
+- [Remover arquivo ou pasta do histórico](./GIT%20-%20Excluir%20do%20git%20um%20arquivo_diretório%20do%20histó.md)
+- [Remover arquivos grandes](./GIT%20-%20Remover%20arquivos%20grandes.md)
+
+## Referências
+
+- [Pro Git (pt-br)](https://git-scm.com/book/pt-br/v2)

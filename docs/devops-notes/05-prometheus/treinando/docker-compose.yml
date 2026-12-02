@@ -1,4 +1,4 @@
-version: '3.8'
+# o campo "version" é obsoleto no Docker Compose v2, por isso foi removido
 
 networks:
   monitoring:
@@ -50,7 +50,7 @@ services:
     restart: unless-stopped
     environment:
       - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=grafana
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:?defina GRAFANA_ADMIN_PASSWORD}
     volumes:
       - ./grafana:/etc/grafana/provisioning/datasources
     ports:

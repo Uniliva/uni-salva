@@ -1,22 +1,29 @@
 ---
-
-title: GIT - Criando alias
-updated: 2020-06-08 11:53:41Z
-created: 2019-06-12 17:53:39Z
-author: Uniliva Alves Pereira
+title: "Git: criando alias"
+description: "Atalhos de comandos do Git no arquivo .gitconfig."
+sidebar_position: 2
+tags: [git, alias]
+created: 2019-06-12
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+Alias são atalhos para comandos do Git, definidos na seção `[alias]` do `~/.gitconfig`.
+:::
 
-
-
-Para criar alias edite o arquivo .gitconfig que esta na pasta do Usuário /home/uniliva
-
+```ini title="~/.gitconfig"
 [user]
-	name = Uniliva Alves
-	email = uniliva@hotmail.com
+    name = <seu-nome>
+    email = <seu-email>
 [alias]
-        st = status
-        co = checkout
-        br = branch
-        diffc = diff --cached
+    st = status
+    co = checkout
+    br = branch
+    diffc = diff --cached
+```
+
+Também dá para criar pelo terminal:
+
+```shell title="alias via git config"
+git config --global alias.st status
+```

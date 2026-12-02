@@ -1,28 +1,22 @@
 ---
-
-title: 03 - Padrao de chaves
-updated: 2020-12-02 00:43:07Z
-created: 2020-12-02 00:41:28Z
+title: "Redis: padrão de chaves"
+description: "Convenção tipo:identificador:campo para nomear chaves e facilitar as buscas."
+sidebar_position: 3
+tags: [redis, boas-praticas]
+created: 2020-12-02
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+Use um padrão fixo de nome de chave, separado por `:`, para facilitar buscas com `KEYS`/`SCAN`.
+:::
 
-
-
-[[toc]]
-
----
-
-## Definindo um padrão
-
-Definir um padrão pode ser muito utils quando se for realizar buscas
-
-ex:
-
-```
+```text
 tipo:identificador:campo
 ```
 
-- tipo do objeto: no caso, é do tipo "resultado";
-- identificador: no caso, é a data, aquilo que o faz diferente dos outros objetos;
-- campo do identificador: onde o objeto, com seu tipo e já identificado, é armazenado. No caso, "megasena".
+Exemplo: `resultado:24-05-2015:megasena`
+
+- **tipo**: o tipo do objeto (`resultado`).
+- **identificador**: o que o diferencia dos outros (a data).
+- **campo**: onde o objeto é guardado (`megasena`).

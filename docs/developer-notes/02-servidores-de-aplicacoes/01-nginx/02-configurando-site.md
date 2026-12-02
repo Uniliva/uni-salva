@@ -1,121 +1,63 @@
 ---
-title: "Instalando novo site"
-
+title: "Nginx: publicar um site (virtual host)"
+description: "Criar um virtual host no Nginx para servir um site estático, com logs próprios."
+sidebar_position: 2
+tags: [nginx, linux]
+updated: 2026-12-02
 ---
 
- 
+:::info Resumo
+Passo a passo para servir um site estático em `<nome-site>` com **virtual host** (`sites-available` e `sites-enabled`, estilo Debian/Ubuntu).
+:::
 
-- 1º Passo - Crie um novo diretório
-
-```shell
-## Do site estatico
-# mkdir -p /var/www/<nome-site>/public_html
-mkdir -p /var/www/unisite.com/public_html
+```shell title="1. diretórios do site e dos logs"
+sudo mkdir -p /var/www/<nome-site>/public_html
+sudo mkdir -p /var/log/nginx/<nome-site>
 ```
 
-- 2º Crie as pastas de logs
-
-```shell
-# mkdir /var/log/nginx/<nome-site>/
-mkdir /var/log/nginx/unisite.com/
+```shell title="2. permissão e cópia dos arquivos"
+sudo chown -R www-data:www-data /var/www/<nome-site>/public_html
+sudo chmod 755 /var/www          # todos precisam conseguir ler
+sudo cp -r <pasta-do-site>/* /var/www/<nome-site>/public_html
 ```
 
-- 3º Concenda premissão
-
-```shell
-# sudo chown -R www-data:www-data /var/www/<nome-site>/public_html
-sudo chown -R www-data:www-data /var/www/unisite.com/public_html
-
-# todos estejam aptos a ler seus arquivos. Para isso, utilize o comando abaixo:
-# sudo chmod 755 /var/www
+```shell title="3. criar o virtual host a partir do default"
+sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/<nome-site>
+sudo nano /etc/nginx/sites-available/<nome-site>
 ```
 
-- 4º Passo - mova o site pra pasta
+```nginx title="/etc/nginx/sites-available/<nome-site>"
+server {
+    listen 80;
+    # listen [::]:80;   # IPv6
 
-```shell
-# cp -r /<path-do-site>/* /var/www/<nome-site>/public_html
-```
+    root /var/www/<nome-site>/public_html;
+    index index.html index.htm;
 
-- 5º Passo - Crie um novo arquivo de Host Virtual
+    access_log /var/log/nginx/<nome-site>/access.log;
+    error_log  /var/log/nginx/<nome-site>/error.log;
 
-```shell
-# sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/<nome-site>
-sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/unisite.com
-```
-
-- 6º Passo - Configurando Virtual Hosts
-
-```shell
-# code /etc/nginx/sites-available/<nome-site>
-#  sudo nano /etc/nginx/sites-available/<nome-site>
-code /etc/nginx/sites-available/unisite.com
-
-
-
-# Add os itens abaixo
-
- server {
-        listen   80; ## listen for ipv4; this line is default and implied
-        #listen   [::]:80 default ipv6only=on; ## listen for ipv6
-
-        # root /var/www/<nome-site>/public_html;
-        root /var/www/unisite.com/public_html;
-        index index.html index.htm;
-
-
-       # access_log   /var/log/nginx/<nome-site>/access.log;
-        access_log   /var/log/nginx/ unisite.com/access.log;
-       # error_log    /var/log/nginx/<nome-site>/error.log;
-        error_log    /var/log/nginx/ unisite.com/error.log;
-
-        # Make site accessible from http://localhost/
-        # server_name <nome-site>;
-        server_name unisite.com;
+    server_name <nome-site>;
 }
 ```
 
-- 7º Cronfigure o site com enable
-
-```shell
-# sudo ln -s /etc/nginx/sites-available/<nome-site> /etc/nginx/sites-enabled/<nome-site>
-sudo ln -s /etc/nginx/sites-available/unisite.com /etc/nginx/sites-enabled/ unisite.com
-
-
-# Desabilite o Default Virtual Host
-sudo unlink /etc/nginx/sites-enabled/default
+```shell title="4. ativar o site, validar e reiniciar"
+sudo ln -s /etc/nginx/sites-available/<nome-site> /etc/nginx/sites-enabled/<nome-site>
+sudo unlink /etc/nginx/sites-enabled/default      # desativa o site padrão
+sudo nginx -t
+sudo systemctl restart nginx
 ```
 
-- 8º Reinicie o serviço
-
-```shell
-systemctl restart nginx
-# ou
-sudo service nginx restart
+```text title="/etc/hosts (para testar localmente)"
+127.0.0.1    <nome-site>
 ```
 
-- 9º Configurando hosts locais
-
-```shell
-nano /etc/hosts 
-
-
-#Virtual Hosts 
-localhost    www.example.com 
+```shell title="ver logs"
+tail -f /var/log/nginx/<nome-site>/access.log
+tail -f /var/log/nginx/<nome-site>/error.log
+# logs padrão: /var/log/nginx/access.log e error.log
 ```
 
-- 10º Vendo logs
-
-```shell
-# Logs de acesso default
-tail /var/log/nginx/access.log -f
-# personalizado
-# tail /var/log/nginx/<nome-site>/access.log -f
-tail /var/log/nginx/unisite.com/access.log -f
-
-
-# Erros default
-tail /var/log/nginx/error.log
-# personalizado
-# tail /var/log/nginx/<nome-site>/error.log
-tail /var/log/nginx/unisite.com/error.log
-```
+:::tip Erro 403/404
+Quase sempre é permissão (`chown`/`chmod` acima) ou `root` apontando para a pasta errada.
+:::

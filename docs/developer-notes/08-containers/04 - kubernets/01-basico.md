@@ -1,203 +1,138 @@
 ---
-
-title: 01-basico
-updated: 2021-11-18 23:53:08Z
-created: 2021-10-18 22:50:20Z
+title: "Kubernetes: básico"
+description: "Conceitos de cluster, pods e services, instalação do Minikube e comandos kubectl essenciais."
+sidebar_position: 1
+tags: [kubernetes, kubectl, minikube]
+created: 2021-10-18
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+**Kubernetes** orquestra containers em um **cluster**. Aqui: conceitos mínimos (cluster, pod, service), Minikube para estudar localmente e os comandos `kubectl` do dia a dia.
+:::
 
+## Cluster
 
+![Visão geral de um cluster Kubernetes](./_resources/80984159c15768c5ae04d3eb600aa343.png)
 
-# kubernets
+O nó **master** (plano de controle) gerencia o cluster:
 
-## Cluster 
+- **Scheduler**: decide em qual nó cada pod sobe.
+- **API Server**: ponto de comunicação entre os nós e o master.
+- **Node Controller**: mantém o estado desejado do cluster.
+- **Cluster store (etcd)**: guarda os dados do cluster.
 
-![](./_resources/80984159c15768c5ae04d3eb600aa343.png)
+![Componentes do master e dos nodes](./_resources/11b144a2991a13199dd0b549f0b8257d.png)
 
-- master 
-	- plano de controle - gerencia os serviços dentro do host.
-	- scheduler - Resp. por subir e os serviços.
-	- API Server - resp pela comunicação ente nós e master.
-	- Node Controller - Resp. por manter o estado dentro do cluster store.
-	- Cluster store (etcd) - Armazenamentos do dados do cluster.
+![Exemplo de um cluster](./_resources/dc3919f55e2e17994ce81a83230919d3.png)
 
-![](./_resources/11b144a2991a13199dd0b549f0b8257d.png)
+![Master e nodes](./_resources/c74a8474a715978331643966700d8627.png)
 
-- Exemplo de um Cluster
+![Estrutura do cluster](./_resources/3f5ae4e08a1027ac0218471e61177bf0.png)
 
-![](./_resources/dc3919f55e2e17994ce81a83230919d3.png)
+### API e kubectl
 
+Todo recurso (criar pod, apagar ReplicaSet, criar volume...) é manipulado pela API, e usamos o `kubectl` para falar com ela.
 
-- Master e nodes
+![kubectl falando com a API do cluster](./_resources/f7efb0daeea89e7838bec29a11f64691.png)
 
-![](./_resources/c74a8474a715978331643966700d8627.png)
+## Pods
 
-- Estrutura
+- Cápsula com 1 ou mais containers.
+- Cada pod recebe **um IP**; por isso dois containers do mesmo pod não podem usar a mesma porta.
+- Se o pod falhar (todos os containers caírem), o Kubernetes o remove e cria outro, e **o IP novo não é controlável**.
 
-![](./_resources/3f5ae4e08a1027ac0218471e61177bf0.png)
+![Pod com containers compartilhando o mesmo IP](./_resources/779a102bbf98855fee9ba035d55d67c6.png)
 
-### API
-- Gerencia os recursos do cluster (criar pod, deletera Replica Set, criar volume ..)
-- Para usar manipular os recusos do kuberntes, sempre vamos usar a api
-- Para usar a api usamos o kubctl.
+### Criar um pod de forma declarativa
 
-![](./_resources/f7efb0daeea89e7838bec29a11f64691.png)
-
-
-### Pods
-
-- Capsula que pode conter 1 ou mais containers
-- Sempre que se cria um pod temos ume endereço ip para aquele pod, e como um pode pode ter varios container
-- nesse caso não podemos ter mais dois container com a mesma porta dentro de um pod
-
-![](./_resources/779a102bbf98855fee9ba035d55d67c6.png)
-
-- Caso um pode falhe (ou seja todos os container estejam falahados), o kubernetes vai matalo e substituilo por outro, e não temos controle que qual ip sera atribuido a esse novo pod.
-
-
-
-#### Criando pods usando forma declarativa
-
-- Crie um arquivo usando a extenção .yaml
-	- Semelhante o abaixo
-
-````yaml
-apiVersion: v1  # define a versão da api do kubernetes
-kind: pod       # define o tipo de recurso criado 
-metadata:       # Meta dados que podesm ser adicionado ao pod
-  name: uni-pod  # nome do pod
-spec:               # epecificação do pod
-  containers:       # containers que compoe o pod
-    - name: uni-nginx-container   # nome do container
-      image: nginx:latest         # imagem usada para criar o container
+```yaml title="pod.yaml"
+apiVersion: v1          # versão da API
+kind: Pod               # tipo do recurso (com P maiúsculo)
+metadata:
+  name: uni-pod         # nome do pod
+spec:
+  containers:           # containers do pod
+    - name: uni-nginx-container
+      image: nginx:latest
     - name: uni-http-container
       image: httpd:alpine
-````
+```
 
-- Comandos
+```shell title="aplicar e remover pelo arquivo"
+kubectl apply -f pod.yaml
+kubectl delete -f pod.yaml
+```
 
-````shell
-# criado container
-kubectl apply -f <nome-doa-arquivo>.yaml
+## Services (svc)
 
-# delete com arquivo deployment
-kubctl delete -f <file>
-````
+Abstrações para expor aplicações que rodam em um ou mais pods: dão **IP fixo**, **DNS** e fazem **balanceamento de carga**.
 
----
----
-### SVC
+![O que é um Service](./_resources/b263d888c3a260de0c146424fbbcc044.png)
 
-![](./_resources/b263d888c3a260de0c146424fbbcc044.png)
+Tipos: `ClusterIP`, `NodePort` e `LoadBalancer`.
 
+![Tipos de Service](./_resources/66e138ccd2e6aa95ef17341ff13f19be.png)
 
-Podem ser dos tipos 
+### ClusterIP
 
-![](./_resources/66e138ccd2e6aa95ef17341ff13f19be.png)
+Comunicação **interna** entre pods do mesmo cluster. Usa *labels* para direcionar o tráfego aos pods.
 
+![Funcionamento do ClusterIP](./_resources/ada1a40e7cf896c9af3ceeff5735c9ad.png)
 
-#### Cluster de ips
+```yaml title="svc-clusterip.yaml (exemplo)"
+apiVersion: v1
+kind: Service
+metadata:
+  name: uni-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: uni-pod      # label dos pods que recebem o tráfego
+  ports:
+    - port: 80        # porta do service
+      targetPort: 80  # porta do container
+```
 
-> Serve para fazer a cominucação entre diferentes pods dentro de um mesmo cluster. Usa labels para redirecionar o tafrico para os pods.
+:::note Complemento
+A nota original deixava a criação do service via arquivo em branco; o exemplo acima é um modelo padrão. *Confirmar* os labels no seu pod (`metadata.labels`).
+:::
 
-![](./_resources/ada1a40e7cf896c9af3ceeff5735c9ad.png)
+## Instalar o Minikube (Linux)
 
-
-##### Criando servico de ips via arquivo
-
----
----
-
-## Instalação no Linux
-
-```shell
-
-## Minikube
-## link: https://minikube.sigs.k8s.io/docs/start/
-
-### Install
+```shell title="instalar e iniciar"
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
 sudo install minikube-linux-amd64 /usr/local/bin/minikube
 
-### Start
 minikube start
-
-### Use
 minikube kubectl -- get nodes
-
-### Crieate alias dentro do bashrc
-alias kubectl="minikube kubectl --"
-
-### Dasboard
-minikube dashboard
-
+minikube dashboard      # painel web
 ```
 
----
----
+```shell title="alias para usar kubectl (~/.bashrc)"
+alias kubectl="minikube kubectl --"
+```
+
+Mais em [minikube.sigs.k8s.io/docs/start](https://minikube.sigs.k8s.io/docs/start/).
+
 ## Comandos
 
-```shell
-# Recuperas os nodes criados
+```shell title="nodes e pods"
 kubectl get nodes
-
-# Listar pods 
 kubectl get pods
+kubectl get pods -o wide          # com mais detalhes
+kubectl get pods --watch          # acompanhar o status
 
-# listar pods com detalhes
-kubctl get pods -o wide
-
-# Acompanhar status pod 
-kubectl get pods --watch
-
-
-# Criar novo pod
-kubectl run <nome-pode> --image=<imagem>:<versão>
-# - ex:
-kubectl run nginx-pod --image=nginx:latest
-
-# Descrever informações do pod
-kubectl describe <nome-pode>
-# - ex
-kubectl describe pod nginx-pod
-
-# Editar pod
-kubectl edit pod <nome-pod>
+kubectl run nginx-pod --image=nginx:latest      # criar um pod
+kubectl describe pod nginx-pod                  # detalhes
 kubectl edit pod nginx-pod
+kubectl delete pod nginx-pod
 
-# deletar pod
-kubectl delete pod <noime-pod>
-kubectl delete pod  nginx-pod
-
-# Entra no container com o modo interativo
-kubctl exec -it <pod> -- bash
-
-# Para sair do container use
-crtl + D
-
-
-
------------
-# Services
-
-# Criando um novo servide
-kubectl apply -f <file-do-svc>
-
-# listando services criados
-kubectl get services 
-# ou
-kubectl get svc
-
-# ver os detalhes dos services
-kubectl describe service <nome-do-svc>
-# ou
-kubectl describe svc <nome-do-serviço>
-
+kubectl exec -it <pod> -- bash    # shell no container; sair com Ctrl+D
 ```
 
----
-##  ClusterIP
-
-> Serviço que permite a cominicação interna entre pods
-
+```shell title="services"
+kubectl apply -f <arquivo-do-svc>.yaml
+kubectl get services              # ou: kubectl get svc
+kubectl describe service <nome>   # ou: kubectl describe svc <nome>
+```

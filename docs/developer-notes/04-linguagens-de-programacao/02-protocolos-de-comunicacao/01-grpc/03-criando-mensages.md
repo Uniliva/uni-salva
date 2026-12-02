@@ -1,39 +1,43 @@
 ---
-title: "Criando mensagens"
-
+title: "gRPC: criando mensagens (proto3)"
+description: "Sintaxe de mensagens, enums, reserved, tipos aninhados e imports em proto3."
+sidebar_position: 2
+tags: [grpc, protobuf, proto3]
+updated: 2026-12-02
 ---
 
----
+:::info Resumo
+Mensagens são definidas em `.proto` (sintaxe **proto3**). Cada campo tem um número único que identifica o campo na serialização binária. Referência: [guia proto3](https://protobuf.dev/programming-guides/proto3/).
+:::
 
-link: https://developers.google.com/protocol-buffers/docs/proto3
+```protobuf title="exemplo.proto"
+syntax = "proto3";
 
-## Exemplo
-
-```java
 message SearchRequest {
   string query = 1;
-  int32 page_number = 2;  // Which page number do we want?
-  int32 result_per_page = 3;  // Number of results to return per page.
+  int32 page_number = 2;      // qual página?
+  int32 result_per_page = 3;  // quantos resultados por página
 }
 ```
 
-- os numero servem para definir a ordem dos dado na serialização para binario
-- Caso remova um campo, e recomendado não usar o numero que ele pertecia, pois isso pode dar conflito no futuro, para garantir que isso o mesmo não seja usado vc pode marcalos como reserved (reservados / excluidos)
+## Campos removidos: `reserved`
 
-```java
+Ao remover um campo, não reutilize o número (nem o nome). Marque como reservado para o compilador barrar o reuso.
+
+```protobuf
 message Foo {
   reserved 2, 15, 9 to 11;
-  reserved "foo", "bar";
+  reserved "foo", "bar";   // não misture nomes e números no mesmo reserved
 }
 ```
 
-### Enums
+## Enums
 
-```java
+O primeiro valor deve ser `0`.
+
+```protobuf
 message SearchRequest {
   string query = 1;
-  int32 page_number = 2;
-  int32 result_per_page = 3;
   enum Corpus {
     UNIVERSAL = 0;
     WEB = 1;
@@ -45,33 +49,26 @@ message SearchRequest {
   }
   Corpus corpus = 4;
 }
-// Usando alias para representar a mesma coisa 
-
-message MyMessage1 {
-  enum EnumAllowingAlias {
-    option allow_alias = true;  // necessario deixar essa opção como true, senão vai dar erro, como abaixo
-    UNKNOWN = 0;
-    STARTED = 1;
-    RUNNING = 1;
-  }
-}
-
-message MyMessage2 {
-  enum EnumNotAllowingAlias {
-    UNKNOWN = 0;
-    STARTED = 1;
-    // RUNNING = 1;  // Uncommenting this line will cause a compile error inside Google and a warning message outside.
-  }
-}
-
-//Observe que você não pode misturar nomes de campo e valores numéricos na mesma reservedinstrução.
 ```
 
-### Tipos de Mensagem personalizados
+Para dois nomes com o mesmo número (alias), é preciso `allow_alias`:
 
-```java
+```protobuf
+enum EnumAllowingAlias {
+  option allow_alias = true;   // sem isso, repetir o número dá erro de compilação
+  UNKNOWN = 0;
+  STARTED = 1;
+  RUNNING = 1;
+}
+```
+
+## Tipos de mensagem
+
+`repeated` indica uma lista de itens.
+
+```protobuf
 message SearchResponse {
-  repeated Result results = 1; //o repeat dis que pode ser repetido os itens, semelhate a uma lista
+  repeated Result results = 1;
 }
 
 message Result {
@@ -79,9 +76,11 @@ message Result {
   string title = 2;
   repeated string snippets = 3;
 }
+```
 
-// Tipo aninhado
+Tipo aninhado e como referenciá-lo de fora:
 
+```protobuf
 message SearchResponse {
   message Result {
     string url = 1;
@@ -91,36 +90,13 @@ message SearchResponse {
   repeated Result results = 1;
 }
 
-// chamdando tipo aninhado
-
 message SomeOtherMessage {
   SearchResponse.Result result = 1;
 }
-
-// Exemplo de message aninhada
-
-message Outer {                  // Level 0
-  message MiddleAA {  // Level 1
-    message Inner {   // Level 2
-      int64 ival = 1;
-      bool  booly = 2;
-    }
-  }
-  message MiddleBB {  // Level 1
-    message Inner {   // Level 2
-      int32 ival = 1;
-      bool  booly = 2;
-    }
-  }
-}
 ```
 
-caso a mensagem que queira colocar dentro da mensagem esteja em outro proto, vc pode importa-lo
+## Importando outro `.proto`
 
-### Importando
-
-```java
+```protobuf
 import "myproject/other_protos.proto";
 ```
-
-

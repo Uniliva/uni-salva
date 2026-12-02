@@ -1,3 +1,8 @@
 {
-  "label": "🚢 Kubernetes"
+  "label": "🚢 Kubernetes",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "Conceitos, recursos e comandos do Kubernetes, mais cluster local com Minikube e Kind."
+  }
 }

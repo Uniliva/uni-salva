@@ -1,48 +1,36 @@
 ---
-
-title: 11 - Docker logs
-updated: 2020-02-18 09:38:27Z
-created: 2020-02-18 09:08:40Z
+title: "Docker: logs"
+description: "Níveis de log do daemon do Docker e como ver os logs de um container."
+sidebar_position: 13
+tags: [docker, logs]
+created: 2020-02-18
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+Há dois tipos de log: os do **daemon** (`dockerd`) e os de cada **container** (`docker logs`).
+:::
 
+## Logs do container
 
-
-[[toc]]
-
-----
-
-## Logs do docker daemon
-
-### Niveis de logs 
-
-O docker fornece os niveis de logs abaixo.
-
-![](./_resources/ed94e949a4bc78603a5f9ad7405ce066.png)
-
-Para vê-los use:
-
-```shellscipt
-# inicia o daemon do docker e deixa o teminal livre
-dockerd -l debug &
-dockerd -l info &
-dockerd -l warm &
-dockerd -l error &
-dockerd -l fatal &
-
-## Para para o docker quando iniciado assim use
-kill <PID_do_docker>
+```shell title="seguir os logs"
+# -f segue, -n limita às últimas linhas
+docker logs -fn 300 <container>
 ```
 
-----
+## Logs do daemon
 
+Níveis disponíveis: `debug`, `info`, `warn`, `error` e `fatal`.
 
-## Log do container
+![Níveis de log do daemon do Docker](./_resources/ed94e949a4bc78603a5f9ad7405ce066.png)
 
-```shellscript
-docker logs <options> <container>
+```shell title="subir o daemon em um nível (em segundo plano)"
+sudo dockerd -l debug &
 
-#ex:
-docker logs -fn 300 uniserver
+# para parar um daemon iniciado assim
+sudo kill <pid-do-dockerd>
 ```
+
+:::tip Com systemd
+Quando o Docker roda como serviço, veja o log do daemon com `journalctl -u docker -f`.
+:::

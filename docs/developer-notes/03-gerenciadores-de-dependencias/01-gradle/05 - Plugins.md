@@ -1,163 +1,90 @@
 ---
-
-title: 05 - Plugins
+title: "Gradle: plugins"
+description: "Como aplicar plugins no Gradle com o bloco plugins, pluginManagement e buildscript."
+sidebar_position: 4
+tags: [gradle, plugins]
+updated: 2026-12-02
 ---
 
+:::info Resumo
+Plugins adicionam tasks e convenções ao build. Prefira o bloco `plugins {}`; `buildscript {}` + `apply plugin` é o jeito legado.
+:::
 
-# Principais plugins
+## Aplicar plugins
 
--> https://docs.gradle.org/current/userguide/plugin_reference.html#plugin_reference
-
-## Plugins
-
-Link: https://docs.gradle.org/current/userguide/plugins.html#sec:plugins_block
-
-Os plugins em Gradle adicionam comportamento (tarefas, convenções, configurações) aos builds. Existem duas abordagens principais para aplicar plugins:
-
-- `plugins {}` block (recomendado, suporta resolução via Plugin Portal e declara versões)
-- `buildscript {}` + `apply plugin:` (legado, usa classpath do build)
-
-## Sintaxe básica (Groovy DSL)
-
-```groovy
+```groovy title="build.gradle"
 plugins {
-        id 'java'                             // plugins incorporados ou do Plugin Portal
-        id 'org.jetbrains.kotlin.jvm' version '1.9.0' // plugin de terceiros com versão
-        id 'com.github.johnrengelman.shadow' version '8.1.1' apply false // não aplicar imediatamente
+    id 'java'                                       // plugin embutido
+    id 'org.jetbrains.kotlin.jvm' version '1.9.0'   // de terceiros, com versão
+    id 'com.github.johnrengelman.shadow' version '8.1.1' apply false  // declara sem aplicar
 }
 ```
 
-Kotlin DSL equivalente (build.gradle.kts):
-
-```kotlin
+```kotlin title="build.gradle.kts"
 plugins {
-        java
-        id("org.jetbrains.kotlin.jvm") version "1.9.0"
-        id("com.github.johnrengelman.shadow") version "8.1.1" apply false
+    java
+    id("org.jetbrains.kotlin.jvm") version "1.9.0"
+    id("com.github.johnrengelman.shadow") version "8.1.1" apply false
 }
 ```
 
-Quando usar `apply false`: declara o plugin (para que sua versão seja resolvida) sem aplicá-lo no projeto atual — útil em builds multi-projeto onde o plugin será aplicado apenas em subprojetos.
+`apply false` resolve a versão sem aplicar no projeto atual; útil no *root* de um multi-projeto, aplicando só nos subprojetos.
 
-## `pluginManagement` (settings.gradle(.kts))
+## Repositórios de plugins (`settings.gradle`)
 
-Use `pluginManagement` para controlar repositórios e versões em nível de build (bom para corporativo):
-
-```groovy
-// settings.gradle
+```groovy title="settings.gradle"
 pluginManagement {
     repositories {
         gradlePluginPortal()
         mavenCentral()
-        maven { url 'https://my.company.repo/repository/maven-public/' }
+        maven { url 'https://<repositorio-da-empresa>/repository/maven-public/' }
     }
 }
 ```
 
-No Kotlin DSL:
+## Legado: `buildscript`
 
-```kotlin
-// settings.gradle.kts
-pluginManagement {
-    repositories {
-        gradlePluginPortal()
-        mavenCentral()
-    }
-}
-```
+Só para plugins antigos que exigem classpath do build.
 
-Define versões comuns em `settings.gradle` ou num arquivo compartilhado para evitar duplicação.
-
-## Quando usar `buildscript` (legacy)
-
-Algumas bibliotecas/plug-ins antigos exigem que você adicione a dependência ao classpath do build:
-
-```groovy
+```groovy title="build.gradle"
 buildscript {
-        repositories { mavenCentral() }
-        dependencies { classpath 'com.some:old-plugin:1.2.3' }
+    repositories { mavenCentral() }
+    dependencies { classpath 'com.some:old-plugin:1.2.3' }
 }
-
 apply plugin: 'com.some.old-plugin'
 ```
 
-Prefira `plugins {}` quando possível — é mais declarativo e dá suporte melhor a verificação de compatibilidade e resolução.
+## Exemplos
 
-## Exemplos práticos
-
-- Java simples:
-
-```groovy
-plugins {
-    id 'java'
-}
-
-repositories { mavenCentral() }
-
-dependencies {
-    testImplementation 'junit:junit:4.13.2'
-}
-```
-
-- Aplicação (application plugin):
-
-```groovy
+```groovy title="aplicação executável"
 plugins { id 'application' }
-
-application {
-    mainClass = 'com.example.Main'
-}
+application { mainClass = 'com.example.Main' }
 ```
 
-- Kotlin JVM (Kotlin plugin):
-
-```groovy
-plugins {
-    id 'org.jetbrains.kotlin.jvm' version '1.9.0'
-}
-dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib"
-}
+```groovy title="fat jar com Shadow"
+plugins { id 'com.github.johnrengelman.shadow' version '8.1.1' }
+// depois: gradle shadowJar
 ```
 
-- Shadow (criar fat jar):
+:::warning Shadow
+O plugin `com.github.johnrengelman.shadow` foi descontinuado; o fork ativo é `com.gradleup.shadow`. *Confirmar* a versão atual no Plugin Portal.
+:::
 
-```groovy
-plugins {
-    id 'com.github.johnrengelman.shadow' version '8.1.1'
-}
+## Comandos úteis
 
-// depois use: gradle shadowJar
+```shell title="descobrir tasks"
+./gradlew tasks --all                 # tasks adicionadas pelos plugins
+./gradlew help --task compileJava     # detalhes de uma task
 ```
 
-## Como descobrir o plugin id / versões
+## Dicas e armadilhas
 
-- Plugin Portal: https://plugins.gradle.org/
-- Documentação do plugin no GitHub (README normalmente mostra `id` e `version`)
-
-## Boas práticas
-
-- Declare versões explicitamente para reproduzibilidade.
-- Prefira `plugins {}` para novos projetos.
-- Use `apply false` no root quando quiser controlar aplicação em subprojetos.
-- Centralize repositórios e políticas via `pluginManagement`.
-- Evite misturar `plugins {}` e `buildscript {}` para o mesmo plugin.
-
-## Debug e informações úteis
-
-- Ver tarefas adicionadas por um plugin:
-
-```shell
-./gradlew tasks --all
-```
-
-- Ver a versão do plugin aplicável e informações de build:
-
-```shell
-./gradlew help --task compileJava
-```
+- Declare versões explícitas para builds reproduzíveis.
+- Não misture `plugins {}` e `buildscript {}` para o mesmo plugin.
+- Procure ids e versões no [Plugin Portal](https://plugins.gradle.org/).
 
 ## Referências
 
-- https://docs.gradle.org/current/userguide/plugins.html
-- https://docs.gradle.org/current/userguide/plugin_management.html
+- [Plugins (Gradle)](https://docs.gradle.org/current/userguide/plugins.html)
+- [Plugin management](https://docs.gradle.org/current/userguide/plugin_management.html)
+- [Plugins principais](https://docs.gradle.org/current/userguide/plugin_reference.html)

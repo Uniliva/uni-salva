@@ -1,48 +1,35 @@
 ---
-
-title: 13 - Dockerizando app java
-updated: 2020-02-29 15:54:28Z
-created: 2020-02-19 00:00:05Z
+title: "Dockerizando uma app Java (Spring Boot)"
+description: "Dockerfile e docker-compose para uma app Spring Boot com MySQL, e publicação da imagem pelo Travis CI."
+sidebar_position: 15
+tags: [docker, java, spring, compose]
+created: 2020-02-19
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+Empacota uma app **Spring Boot** em imagem Docker, sobe app e MySQL com Compose e publica a imagem no Docker Hub por CI. Baseado no curso [DockerFromZeroToMastery](https://github.com/leandrocgsi/DockerFromZeroToMastery-SpingBootAndJava).
+:::
 
+## 1. Dockerfile da aplicação
 
-
-[[toc]]
-
----
-
-### Curso 
-
-github: https://github.com/leandrocgsi/DockerFromZeroToMastery-SpingBootAndJava
-
----
-
-### Criando o Dockifile
-
-Dentro do projeto crie o arquivo do dockerfile, para gerar a imagem do docker, com o nome Dockerfile.
-
-```yml
+```dockerfile title="app/Dockerfile"
 FROM openjdk:11-jdk-slim
 VOLUME /tmp
+# jar gerado pelo maven
 ADD app/target/docker-from-zero-to-mastery-0.0.1-SNAPSHOT.jar app.jar
 EXPOSE 8080
 RUN bash -c 'touch /app.jar'
 ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "/app.jar"]
 ```
 
-Assim apos dar o comando **mvn clean install**, será gerado um jar que serar usando para montar a imagem atraves do docker file.
+O jar é gerado antes pelo Maven (`mvn clean package`) e depois copiado para a imagem.
 
-----
+## 2. docker-compose (app + MySQL)
 
-### Criando o docker compose
+Crie o arquivo na pasta acima da pasta do projeto.
 
-Na pasta anterios a pasta do projeto crie o arquivo do docker compose:
-
-Criando um container com Mysql para o projeto que usa mysql
-
-```yml
+```yaml title="docker-compose.yml"
 version: '3.4'
 services:
   db:
@@ -51,96 +38,64 @@ services:
     restart: always
     environment:
       TZ: America/Sao_Paulo
-      MYSQL_ROOT_PASSWORD: docker
-      MYSQL_USER: docker
-      MYSQL_PASSWORD: docker
+      MYSQL_ROOT_PASSWORD: <senha-root>
+      MYSQL_USER: <usuario>
+      MYSQL_PASSWORD: <senha>
       MYSQL_DATABASE: docker_from_zero_to_mastery_java
     ports:
       - "3308:3306"
     networks:
       - udemy-network
+
   docker-from-zero-to-mastery-java:
     image: docker-from-zero-to-mastery-java
     restart: always
-    # Serve para gerar a imagem a partir de um docker file
     build:
-      context: .  # serve para definir onde e o contexto onde se deve buscar o docker file
-      dockerfile: app/Dockerfile  # dockerfile para buildar a imagem
-    working_dir: /app  
+      context: .                    # onde buscar os arquivos do build
+      dockerfile: app/Dockerfile    # Dockerfile usado
+    working_dir: /app
     environment:
       TZ: America/Sao_Paulo
     ports:
-      - "8080:8080" 
-    command: mvn spring-boot:run
+      - "8080:8080"
+    command: mvn spring-boot:run    # confirmar: com ENTRYPOINT no Dockerfile isto vira argumento do java
     depends_on:
       - db
     networks:
       - udemy-network
+
 networks:
-    udemy-network:
-        driver: bridge
+  udemy-network:
+    driver: bridge
 ```
 
-----
+## 3. Ajustar a conexão com o banco
 
-### Ajustando conexões do projeto
+Dentro do Compose o host do banco é o **nome do serviço** (`db`), não `localhost`.
 
-Como estamos dockerizando a aplicação, é necessario trocar a string de conexão do projeto.
-substituindo
-
-```yml
-#Ex
+```properties title="application.properties"
+# antes
 spring.datasource.url=jdbc:mysql://localhost:3306/docker_from_zero_to_mastery_java?useTimezone=true&serverTimezone=UTC
-
-#para db conforme o nome que definimos para o banco de dados
+# depois
 spring.datasource.url=jdbc:mysql://db:3306/docker_from_zero_to_mastery_java?useTimezone=true&serverTimezone=UTC
 ```
----
-### Estrutura do projeto
 
-![](./_resources/108776a8c6e5e6cadaa4e2740ceaf035.png)
+Estrutura do projeto:
 
----
-### Criando os container
+![Estrutura de pastas do projeto com app, Dockerfile e docker-compose](./_resources/108776a8c6e5e6cadaa4e2740ceaf035.png)
 
+## 4. Subir
 
-Nesse projeto temos:
-- Um containe com o banco de dados
-- Um container com a aplicação
-
-1. Gere o build do projeto
-
-Acesse a pasta e execute
-
-```shell
-mvn clean package
+```shell title="build do jar e containers"
+cd app && mvn clean package && cd ..
+docker-compose up -d       # sobe o MySQL e a aplicação
 ```
 
-2. Volte uma pasta e execute o docker compose para gerar as imagens
+## 5. Publicar com Travis CI
 
-```shell
-docker-compose up -d
-```
+No Travis, crie as variáveis `DOCKER_USERNAME` e `DOCKER_PASSWORD` (usuário e senha/token do Docker Hub) e adicione o arquivo na raiz do repositório. A cada push, o Travis builda e atualiza a imagem no Docker Hub.
 
-Isso vai gerar dois container um cm o banco mysql e outro com a aplicação java
-
----
-
-### Intregrando com travis ci
-
-### Criando variaveis no travis
-
-No travis, dentro do projeto crie a variavies
-
-- DOCKER_PASSWORD  - Com a senha do seu docker hub
-- DOCKER_USERNAME  - Com o usuario do docker hub
-
-
-#### Adicionando travis ao projeto no github
-
-Crei um arquivo com o nome .travus.yml e cole
-
-```yml
+```yaml title=".travis.yml"
 language: java
 jdk:
   - oraclejdk11
@@ -150,7 +105,6 @@ before_install:
   - echo "Let's start Maven Package!!!"
   - mvn clean package
   - cd ..
-  - echo "We are in root dir"
 script:
   - docker-compose build
 before_deploy:
@@ -163,60 +117,25 @@ deploy:
     docker push $DOCKER_USERNAME/docker-from-zero-to-mastery-java:$TRAVIS_JOB_ID;
     docker push $DOCKER_USERNAME/docker-from-zero-to-mastery-java:latest;
   on:
-    brach: master
+    branch: master
 notifications:
   email: false
 ```
 
-Assim quando der um push no projeto ele automaticamente vai vai acionar o travis ci que realizarar o build do projeto e vai atualizar o docker hub
+:::note Correção
+O original tinha `brach: master` (typo) e o arquivo `.travus.yml`; o nome correto é `.travis.yml` e a chave é `branch`. O Travis CI mudou de plano e domínio; *confirmar* se ainda usa.
+:::
 
+## 6. Rodar em outra máquina
 
----
+Copie só o `docker-compose.yml` e troque o `build` por uma imagem do Docker Hub:
 
-### Executando o projeto em outra maquina
-
-Assim para executar o projeto em outra maquina sera necessario apenas compiar o arquivo do docker-compose, criado anteriomente e ajustar para não fazer o build
-
-```yml
-version: '3.4'
-services:
-  db:
-    image: mysql:5.7.22
-    command: mysqld --default-authentication-plugin=mysql_native_password
-    restart: always
-    environment:
-      TZ: America/Sao_Paulo
-      MYSQL_ROOT_PASSWORD: docker
-      MYSQL_USER: docker
-      MYSQL_PASSWORD: docker
-      MYSQL_DATABASE: docker_from_zero_to_mastery_java
-    ports:
-      - "3308:3306"
-    networks:
-      - udemy-network
+```yaml title="docker-compose.yml (trecho do serviço da app)"
   docker-from-zero-to-mastery-java:
-    # Ajustando para baixar imagem do docker hub
-    image: leandrocgsi/docker-from-zero-to-mastery-java
-    restart: always
-    working_dir: /app
-    environment:
-      TZ: America/Sao_Paulo
-    ports:
-      - "8080:8080" 
-    command: mvn spring-boot:run
-    depends_on:
-      - db
-    networks:
-      - udemy-network
-networks:
-    udemy-network:
-        driver: bridge
+    image: <usuario-dockerhub>/docker-from-zero-to-mastery-java
+    # ... demais campos iguais, sem a seção build
 ```
 
-Apos isso é so dar o comando abaixo
-
-```shelll
+```shell title="subir"
 docker-compose up -d
 ```
-
-e pronto já esta implantado

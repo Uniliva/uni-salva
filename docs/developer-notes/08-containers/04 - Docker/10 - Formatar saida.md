@@ -1,12 +1,20 @@
 ---
-
-title: 10 - Formatar saida
-updated: 2019-12-09 09:56:53Z
-created: 2019-08-26 13:31:55Z
+title: "Docker: formatar a saída"
+description: "Usar --format e --filter para escolher as colunas do docker ps."
+sidebar_position: 12
+tags: [docker, shell]
+created: 2019-08-26
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+`--format` escolhe as colunas da saída e `--filter` limita as linhas.
+:::
 
+```shell title="ID, nome e status só dos containers em execução"
+docker ps --all --format "table {{.ID}}\t{{.Names}}\t{{.Status}}" --filter=status=running
+```
 
+## Referências
 
-link: https://docs.docker.com/engine/reference/commandline/ps/
+- [docker ps (Docker Docs)](https://docs.docker.com/reference/cli/docker/container/ls/)

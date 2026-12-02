@@ -1,114 +1,139 @@
 ---
 title: "Conheça o Kubernetes"
+description: "Conceitos e recursos do Kubernetes (Pod, Service, ConfigMap, Deployment, volumes, probes, HPA) e uma introdução ao Helm."
 sidebar_position: 1
+tags: [kubernetes, minikube, helm]
+updated: 2026-12-02
 ---
 
----
+:::info Resumo
+**Kubernetes** (*k8s*) orquestra containers em um cluster: sobe, escala, recupera e expõe aplicações a partir de manifestos YAML. Esta nota junta os conceitos, os recursos que mais usei (com exemplos prontos) e os comandos do dia a dia. Os arquivos de exemplo estão em `workspace/` (projetos *basico* e *avançado*).
+:::
 
-## Entendendo
+## Quando usar
 
-![image-20211118205347741](assets/image-20211118205347741.png)
+- Consulta rápida de um comando ou de um modelo de manifesto (Pod, Service, Deployment, PVC, HPA...).
+- Lembrar como funciona cada tipo de Service, de volume e de probe.
+
+## Pré-requisitos
+
+- Docker e `kubectl` instalados.
+- Um cluster local: Minikube (abaixo) ou [Kind](./kind.md).
+
+## Conceitos-chave
+
+![Visão geral do Kubernetes: cluster com plano de controle e nós](assets/image-20211118205347741.png)
 
 ### Cluster
 
-> Um cluster é composto por:
+Um cluster é composto por:
 
-- plano de controle - gerencia os serviços dentro do host.
-- scheduler - Resp. por subir e os serviços.
-- API Server - responsável pela comunicação ente nós e master.
-- Node Controller - Resp. por manter o estado dentro do cluster store.
-- Cluster store (etcd) - Armazenamentos do dados do cluster.
+- **Plano de controle** (*control plane*, o antigo *master*): gerencia os serviços dentro do cluster.
+- **Scheduler**: decide em qual nó cada pod vai rodar.
+- **API Server**: porta de entrada do cluster; é por ele que os nós e o `kubectl` se comunicam com o plano de controle.
+- **Controllers** (*controller manager*, inclui o *node controller*): trabalham para manter o estado desejado do cluster.
+- **Cluster store (etcd)**: armazena os dados e o estado do cluster.
+- Em cada nó (*worker*) rodam também o **kubelet**, o **kube-proxy** e o *container runtime* (complemento; *confirmar*).
 
-![image-20211118205620779](assets/image-20211118205620779.png)
+![Componentes do cluster: plano de controle e nós](assets/image-20211118205620779.png)
 
-- Exemplo de um Cluster
+```mermaid
+flowchart LR
+    U[kubectl] --> API[API Server]
+    subgraph CP[Plano de controle]
+      API --> ETCD[(etcd)]
+      API --> SCH[Scheduler]
+      API --> CM[Controllers]
+    end
+    API --> N1[Nó 1: kubelet + pods]
+    API --> N2[Nó 2: kubelet + pods]
+```
 
-![image-20211118205700816](assets/image-20211118205700816.png)
+Exemplo de um cluster:
 
-- Master e nodes
+![Exemplo de um cluster Kubernetes](assets/image-20211118205700816.png)
 
-![image-20211118205722849](assets/image-20211118205722849.png)
+Master e nodes:
 
-- Estrutura
+![Master e nodes do cluster](assets/image-20211118205722849.png)
 
-![image-20211118205740206](assets/image-20211118205740206.png)
+Estrutura:
+
+![Estrutura interna do cluster](assets/image-20211118205740206.png)
 
 ### API
 
-- Gerencia os recursos do cluster (criar pod, deletará Replica Set, criar volume ..)
-- Para usar manipular os recuses do Kubernetes, sempre vamos usar a api
-- Para usar a api usamos o kubctl.
+- Gerencia os recursos do cluster (criar pod, deletar ReplicaSet, criar volume...).
+- Para manipular os recursos do Kubernetes sempre usamos a API.
+- Para usar a API usamos o `kubectl`.
 
-![image-20211118205810711](assets/image-20211118205810711.png)
+![kubectl conversando com a API do Kubernetes](assets/image-20211118205810711.png)
 
 ### Pods
 
-- Capsula que pode conter 1 ou mais containers.
-- Sempre que se cria um pod temos um endereço ip para aquele pod, e como um pod pode ter varios container.
-- Nesse caso não podemos ter mais dois container com a mesma porta dentro de um pod.
+- Cápsula que pode conter 1 ou mais containers.
+- Todo pod recebe um endereço IP; como um pod pode ter vários containers, **não pode haver dois containers usando a mesma porta no mesmo pod**.
 
-![image-20211118210009141](assets/image-20211118210009141.png)
+![Pod com containers que compartilham o mesmo IP](assets/image-20211118210009141.png)
 
-- Caso um pode falhe (ou seja todos os container estejam falhados), o kubernetes vai matá-lo e substituí-lo por outro, e não temos controle que qual ip sera atribuido a esse novo pod.
+- Se um pod falha (todos os containers falham), o Kubernetes o mata e o substitui por outro, e não temos controle de qual IP será atribuído ao novo pod.
 
----
+:::note Só quando há um controlador
+Um pod "solto" (criado com `kubectl run` ou um Pod simples) não é recriado se for apagado. A recriação automática vem de um ReplicaSet/Deployment (veja mais abaixo). *Confirmar* o comportamento exato na sua versão.
+:::
 
-## Rolando kubernets local
+## Como fazer
 
-> Para rodar o kubernets localmente, usamos o minikube, para baixa-lo acesse:
-> 
-> link: https://minikube.sigs.k8s.io/docs/start/
+### 1. Rodar o Kubernetes local (Minikube)
 
-### Instalação no Linux
+Para rodar localmente uso o **Minikube** ([download](https://minikube.sigs.k8s.io/docs/start/)). Ele cria um cluster de um nó dentro de um container Docker.
 
-```shell
-## Arquivo de configuração
-
-
-
-## Minikube
-## link: https://minikube.sigs.k8s.io/docs/start/
-
-### Install minikube
+```shell title="instalar e iniciar o minikube (Linux)"
+# Instala
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
 sudo install minikube-linux-amd64 /usr/local/bin/minikube
 
-### Start
+# Inicia
 minikube start
 
-### Use
+# Usa o kubectl embutido
 minikube kubectl -- get nodes
 
-### Create alias dentro do .bashrc
+# Atalho para o .bashrc
 alias kubectl="minikube kubectl --"
 
-#-----------------------------------------------------------------------------------------------
-## há a opç
+# Dashboard web
+minikube dashboard
+```
 
+Contextos (qual cluster o `kubectl` está usando):
 
-#-----------------------------------------------------------------------------------------------
-# Listando contextos possiveis
-cat ~/.kube/config 
-kubcetl config get-cluster
+```shell title="contextos e namespace padrão"
+# Listando contextos possíveis
+cat ~/.kube/config
+kubectl config get-clusters
 
-# setar um contexto
+# Setar um contexto
 kubectl cluster-info --context <contexto>
-kubcetl config use-context <contexto>
+kubectl config use-context <contexto>
 
-# Setando o Kind como cluster padrão no kubctl
+# Kind como cluster padrão no kubectl
 kubectl cluster-info --context kind-kind
-kubcetl config use-context kind-kind
+kubectl config use-context kind-kind
 
-# Setando o minikube como cluster padrão no kubctl
-kubectl cluster-info --context  minikube
+# Minikube como cluster padrão no kubectl
+kubectl cluster-info --context minikube
 
-# Setar namespace padrão
+# Namespace padrão
 kubectl config set-context --current --namespace=<namespace>
 kubectl config set-context --current --namespace=ucontas-app
+```
 
+### 2. Aliases úteis
 
-#-----------------------------------------------------------------------------------------------
-### KUBERNETES (KUBECTL)
+Colocados no `~/.bashrc` (ou `~/.zshrc`) economizam muita digitação.
+
+```shell title="~/.bashrc: aliases de Kubernetes"
 alias k="kubectl"
 alias ka="kubectl apply -f"
 alias kl="kubectl logs"
@@ -123,8 +148,9 @@ alias krrd="kubectl rollout restart deployment"
 alias kdad="kubectl delete --all deployments"
 alias kdap="kubectl delete --all pods"
 alias kdas="kubectl delete --all services"
+```
 
-### DOCKER
+```shell title="~/.bashrc: aliases de Docker"
 alias d="docker"
 alias dc="docker compose"
 alias di="docker images"
@@ -133,104 +159,37 @@ alias db="docker build -t"
 alias dps="docker ps"
 alias dcu="docker compose up"
 alias dcc="docker compose config"
-alias drc="docker rm $(docker ps -a -q)"
-alias dsa="docker kill $(docker ps -q)"
-alias dsp="docker system prune -a --volumes"
 alias dcps="docker compose ps"
 alias dcenv="docker compose --env-file"
+alias dsp="docker system prune -a --volumes"
 alias usedd="docker context use docker-desktop"
 alias usede="docker context use default"
-
-### Dasboard
-minikube dashboard
+# Aspas simples: o $(...) só pode rodar quando o alias for usado
+alias drc='docker rm $(docker ps -a -q)'
+alias dsa='docker kill $(docker ps -q)'
 ```
 
----
+:::danger Cuidado com os aliases de apagar
+`kdad`, `kdap`, `kdas`, `drc`, `dsa` e `dsp` apagam tudo do namespace atual ou do Docker (`dsp` remove também volumes). Confira o contexto antes de usar.
+:::
 
-### Comandos uteis
+:::warning Correção
+Nos aliases `drc` e `dsa` eu tinha usado aspas duplas; assim o `$(...)` rodava ao carregar o `.bashrc`, e não ao usar o alias. Agora estão com aspas simples.
+:::
 
-> Segue alguns comandos uteis usados 
+### 3. Criar um pod de forma declarativa
 
-```shell
-# Recuperas os nodes criados
-kubectl get nodes
+Crie um arquivo `.yaml` descrevendo o pod e aplique com `kubectl apply`.
 
-# abre serviços
-minikube service <nome do serviço>
-
-# Listar pods 
-kubectl get pods
-
-# listar pods com detalhes
-kubctl get pods -o wide
-
-# Acompanhar status pod 
-kubectl get pods --watch
-
-
-# Criar novo pod
-kubectl run <nome-pode> --image=<imagem>:<versão>
-# - ex:
-kubectl run nginx-pod --image=nginx:latest
-
-# Descrever informações do pod
-kubectl describe <nome-pode>
-# - ex
-kubectl describe pod nginx-pod
-
-# Editar pod
-kubectl edit pod <nome-pod>
-kubectl edit pod nginx-pod
-
-# deletar pod
-kubectl delete pod <noime-pod>
-kubectl delete pod  nginx-pod
-# deletar todos os pods
-kubectl delete pods --all
-
-
-# Entra no container com o modo interativo
-kubectl exec -it <pod> -- bash
-
-# Entra no container caso tenha mais de um no pod
-kubectl exec -it <pod> --container <container-name> -- bash
-
-# Para sair do container em uso
-crtl + D
-
-# Acessando api do kubenetes
-kubectl proxy --porta=8085
-
-# acesse no browser na porta definida
-localhost:8085/apis
-
-
-## Logs
-kubectl logs -f --selector <label-key-value>  -n <namespace>
-#kubectl logs --selector app=ucontas-api  -n ucontas-app
-```
-
----
-
-## Criando recurso de forma declarativa
-
----
-
-### Criando pods
-
->  Para criar pods de forma declarativa, primerio crie um arquivo usando a extenção .yaml
-
-- Semelhante o abaixo
-
-```yaml
-apiVersion: v1  # define a versão da api do kubernetes
-kind: pod       # define o tipo de recurso criado 
-metadata:       # Meta dados que podesm ser adicionado ao pod
-  name: uni-pod  # nome do pod
+```yaml title="pod.yaml"
+apiVersion: v1      # versão da API do Kubernetes
+kind: Pod           # tipo de recurso criado
+metadata:           # metadados do pod
+  name: uni-pod     # nome do pod
   labels:
     app: segundo-pod
-spec:               # epecificação do pod
-  containers:       # containers que compoe o pod
+spec:               # especificação do pod
+  containers:       # containers que compõem o pod
     - name: uni-nginx-container   # nome do container
       image: nginx:latest         # imagem usada para criar o container
     - name: uni-http-container
@@ -239,68 +198,65 @@ spec:               # epecificação do pod
       image: aluracursos/mysql-db:1
       env:
         - name: "MYSQL_ROOT_PASSWORD"
-          value: "root"
+          value: "<senha-root>"
         - name: "MYSQL_DATABASE"
           value: "test_db"
         - name: "MYSQL_USER"
           value: "user"
-       ports: 
-         - containerPort: 3306
+      ports:
+        - containerPort: 3306
 ```
 
-- Comandos
+:::warning Atenção
+Neste exemplo `nginx` e `httpd` escutam a porta 80 no mesmo pod: um deles vai falhar (veja a regra de portas acima). Para testar, deixe só um deles. Também corrigi o `kind` (`Pod`, com P maiúsculo) e a indentação do `ports`, que estavam erradas.
+:::
 
-```shell
-# criado container
-kubectl apply -f <nome-doa-arquivo>.yaml
+```shell title="criar e apagar pelo arquivo"
+# Cria
+kubectl apply -f <nome-do-arquivo>.yaml
 
-# delete com arquivo deployment
-kubctl delete -f <file>
+# Apaga usando o mesmo arquivo
+kubectl delete -f <arquivo>
 ```
 
----
+### 4. Criar um Service (svc)
 
-### Criando seviços (svc)
+Service é uma abstração para expor aplicações que rodam em um ou mais pods: oferece IP fixo para comunicação, DNS e balanceamento de carga. Os tipos são **ClusterIP**, **NodePort** e **LoadBalancer**.
 
-> São abstrações para expor aplicações executando em um ou mais pods, que podem prover ips's fixos para comunicação, alem de DNS e balanciamento de carga.
+```mermaid
+flowchart LR
+    E[Cliente externo] -- NodePort / LoadBalancer --> S[Service]
+    I[Outro pod] -- ClusterIP --> S
+    S --> P1[Pod app=x]
+    S --> P2[Pod app=x]
+```
 
-Podem ser dos tipos:
-
-- ClusterIP
-- NodePort
-- LoadBalancer
-
-### Comandos
-
-```shell
-# Criando um novo servide
+```shell title="comandos de service"
+# Criando um novo service
 kubectl apply -f <file-do-svc>
 
-# listando services criados
-kubectl get services 
+# Listando os services criados
+kubectl get services
 # ou
 kubectl get svc
 
-# ver os detalhes dos services
+# Detalhes
 kubectl describe service <nome-do-svc>
-# ou
-kubectl describe svc <nome-do-serviço>
+kubectl describe svc <nome-do-svc>
 
-# Deletar serviços
-kubectl delete svc <service--name>
-# deletar todos os pods
+# Deletar
+kubectl delete svc <nome-do-svc>
+# Deletar todos os services
 kubectl delete svc --all
 ```
 
-### Cluster de ips
+#### ClusterIP
 
-> Serve para fazer a cominucação entre diferentes pods dentro de um mesmo cluster. Usa labels para redirecionar o tafrico para os pods.
+Serve para a comunicação entre pods **dentro** do cluster. Usa *labels* para direcionar o tráfego aos pods.
 
-![Kubernetes - Cluster IP vs Node-Port - GeeksforGeeks](https://media.geeksforgeeks.org/wp-content/uploads/20220104122834/41.PNG)
+<img src="https://media.geeksforgeeks.org/wp-content/uploads/20220104122834/41.PNG" alt="Comparação entre ClusterIP e NodePort (GeeksforGeeks)" />
 
-**ex:**
-
-```yml
+```yaml title="svc-pod-2.yml"
 apiVersion: v1
 kind: Service
 metadata:
@@ -308,37 +264,30 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app: segundo-pod # seletor de pod
+    app: segundo-pod     # seletor (label) dos pods
   ports:
   - name: svc-pod-io
-    port: 80  # portra entrada - service
-    targetPort: 80 # porta do container / caso seja igual a port, não precisa informar
+    port: 80             # porta de entrada do service
+    targetPort: 80       # porta do container (se igual a port, não precisa informar)
     protocol: TCP
 ```
 
-> Neste exemplo, cria um cluster ip que gerar um ip fixo para o pod com a seletor (label) **app: segundo-po**
+Neste exemplo é criado um IP fixo (ClusterIP) para os pods com o seletor `app: segundo-pod`.
 
-- Para ver detalhes do service use:
-
-```
-# ver os detalhes dos services
+```shell title="ver os detalhes"
 kubectl get service <nome-do-svc>
 kubectl describe service <nome-do-svc>
 ```
 
-ex:
+![Saída do kubectl get service com o ClusterIP](assets/image-20211120085314918.png)
 
-![image-20211120085314918](assets/image-20211120085314918.png)
+![Saída do kubectl describe service com os endpoints](assets/image-20211120085353313.png)
 
-![image-20211120085353313](assets/image-20211120085353313.png)
+#### NodePort
 
----
+Permite a comunicação com o mundo externo, abrindo uma porta em cada nó.
 
-### NodePort
-
-> Usado para permitir a comunicação com o mundo externo
-
-```yaml
+```yaml title="svc-pod-1.yml"
 apiVersion: v1
 kind: Service
 metadata:
@@ -348,62 +297,44 @@ spec:
   selector:
     app: primeiro-pod
   ports:
-  - port: 80 # porta do meu service
-    targetPort: 80 # porta do container / caso seja igual a port, não precisa informar
-    nodePort: 30001 # porta de acesso externo tem que esta no range 30000 a 32767
+  - port: 80          # porta do service
+    targetPort: 80    # porta do container (se igual a port, não precisa informar)
+    nodePort: 30001   # porta de acesso externo; deve estar entre 30000 e 32767
 ```
 
-- Para ver o ip para acesso dentro do node dê o comando:
-
-```shell
-# Mostra as configurações de forma extendida
-kubeclt get svc -o wide
+```shell title="ver o IP do service"
+# Mostra as configurações de forma estendida
+kubectl get svc -o wide
 ```
 
-ex:
+![Saída do kubectl get svc -o wide com o NodePort](assets/image-20211120094110671.png)
 
-![image-20211120094110671](assets/image-20211120094110671.png)
+Para acessar o service **dentro do cluster**, use o IP do service: `curl 10.106.182.107:80` (o IP aparece na coluna `CLUSTER-IP`).
 
-- Para acessar o pod usando o nodePort dentro do cluster use: 
-  
-  >  curl 10.106.182.107:80
+Para acessar **de fora**:
 
-- Para acessa externamente - linux
-  
-  - Se tiver no linux, para recuperar o ip mapeado para o cluster
-    
-    ```shell
-    kubectl get node -o wide
-    ```
-    
-    ex:
-    
-    ![image-20211120093342399](assets/image-20211120093342399.png)
-    
-    - Depois é so acessar http://192.168.49.2:30001/
-    
-    ![image-20211120094146342](assets/image-20211120094146342.png)
+- **Linux**: descubra o IP do nó e acesse `http://<ip-do-nó>:30001/` (no Minikube, algo como `http://192.168.49.2:30001/`).
 
-- Para acessa externamente - windows
-  
-  > Use localhost:30001
+  ```shell title="IP do nó"
+  kubectl get node -o wide
+  ```
 
----
+  ![Saída do kubectl get node com o IP interno do nó](assets/image-20211120093342399.png)
 
-### Loadbalance
+  ![Página da aplicação aberta no navegador pela porta do NodePort](assets/image-20211120094146342.png)
 
-> Nada mais é do que um NodePort que permite a distribuição do trafico entres os pods de um container.
-> 
-> Ele é entregado com o serviço de Kuberbetes das nuvens, nele voce criar um arquivo e diz quais são os seletores e a partir dai o serviços de kubernets do provedor da nuvem gera um a instraestrutura de um loadbalance para que possamos acessa-los via web.
-> 
-> - Por serem um Load Balancer, também são um NodePort e ClusterIP ao mesmo tempo.
-> - Utilizam automaticamente os balanceadores de carga de cloud providers.
+- **Windows** (Docker Desktop): use `localhost:30001`.
 
-![image-20211120094541264](assets/image-20211120094541264.png)
+#### LoadBalancer
 
-- Exemplo de arquivo
+É um NodePort que distribui o tráfego entre os pods. Vem com o Kubernetes das nuvens: você cria o arquivo com os seletores e o provedor monta a infraestrutura do balanceador para acessarmos pela web.
 
-```yaml
+- Por ser LoadBalancer, também é NodePort e ClusterIP ao mesmo tempo.
+- Usa automaticamente os balanceadores de carga dos *cloud providers*.
+
+![Esquema do LoadBalancer na frente dos pods](assets/image-20211120094541264.png)
+
+```yaml title="svc-lb-pod-1.yml"
 apiVersion: v1
 kind: Service
 metadata:
@@ -413,83 +344,59 @@ spec:
   selector:
     app: primeiro-pod
   ports:
-  - port: 20
+  - port: 20          # porta do service (veio assim do curso; confirmar se queria 80)
     targetPort: 80
 ```
 
-- Dentro do provedor para executar a use:
-
-```shell
+```shell title="aplicar e ver o status"
 kubectl apply -f <nome-arquivo>
+
+kubectl get svc -o wide
+# ou
+kubectl describe svc <svc-name>
 ```
 
-- Para ver o status use:
+![Service LoadBalancer com EXTERNAL-IP pendente](assets/image-20211120095457188.png)
 
-```
- kubectl get svc -o wide
- # ou
-  kubectl describe svc <svc-name>
-```
+Repare que o `EXTERNAL-IP` ficou vazio porque executei localmente; em um provedor de nuvem ele seria preenchido com um IP de acesso web. Também foi gerada uma porta de acesso externo dentro da rede do cluster, como no NodePort. (No Minikube, `minikube tunnel` simula o LoadBalancer; *confirmar*.)
 
-![image-20211120095457188](assets/image-20211120095457188.png)
+### 5. ConfigMap
 
-> Repare que o EXTERNAL-IP esta vazio, pois executamos localmente, se fosse num provedor, seria preenchiado com um ip para acesso web, repare também que foi gerado uma porta para acesso externo dentro da rede onde o cluster esta, semelhante ao NodePort.
+Extrai as configurações específicas para tornar o pod genérico e reutilizável: uma mesma configuração pode servir a vários pods.
 
-----
-
-### ConfigMap
-
-> Permite extrair as configuração especificas para tornar um pod genérico e reutilizável, com ele é possível reutilizar configurações e varios pods
-
-```yaml
+```yaml title="db-configmap.yaml"
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: db-config-map
 data:
-  MYSQL_ROOT_PASSWORD: root
+  MYSQL_ROOT_PASSWORD: "<senha-root>"
   MYSQL_DATABASE: test_db
   MYSQL_USER: user
-  MYSQL_PASSWORD: pass    
+  MYSQL_PASSWORD: "<senha-do-banco>"
 ```
 
-- Para implantar use
+:::warning Senhas
+ConfigMap não é criptografado. Para senhas de verdade use um `Secret` (*confirmar* o uso, que ainda não anotei aqui).
+:::
 
-```shell
+```shell title="aplicar, listar e descrever"
 kubectl apply -f <nome-arquivo>
-```
 
-- Para listar o configmap use:
-
-```shel
 kubectl get configmap
+
+kubectl describe configmap <nome-config-map>
 ```
 
-ex:
+![Saída do kubectl get configmap](assets/image-20211120105736428.png)
 
-![image-20211120105736428](assets/image-20211120105736428.png)
+![Saída do kubectl describe configmap](assets/image-20211120110007635.png)
 
-- Para descrever o configmap use:
-  
-  ```shell
-  kubectl describe configmap <nome-config-map>
-  ```
+Há duas formas de importar o ConfigMap no pod.
 
-ex:
+**Por variáveis** (mais verboso; útil quando vários ConfigMaps são compartilhados):
 
-![image-20211120110007635](assets/image-20211120110007635.png)
-
----
-
-#### Importando o configMap  na definição de um pod
-
-Há duas dorma de se fazer a importação
-
-##### Por variaveis
-
-> Mais verboso, e util quando se tem varios configMaps compartilhado
-
-```yaml
+```yaml title="pod com configMapKeyRef"
 apiVersion: v1
 kind: Pod
 metadata:
@@ -506,17 +413,17 @@ spec:
           configMapKeyRef:
             name: db-config-map
             key: MYSQL_ROOT_PASSWORD
-      - name: "MYSQL_DATABASE"        
+      - name: "MYSQL_DATABASE"
         valueFrom:
           configMapKeyRef:
             name: db-config-map
             key: MYSQL_DATABASE
-      - name: "MYSQL_USER"        
+      - name: "MYSQL_USER"
         valueFrom:
           configMapKeyRef:
             name: db-config-map
             key: MYSQL_USER
-      - name: "MYSQL_PASSWORD"        
+      - name: "MYSQL_PASSWORD"
         valueFrom:
           configMapKeyRef:
             name: db-config-map
@@ -525,19 +432,15 @@ spec:
       limits:
         memory: "128Mi"
         cpu: "500m"
-    ports: 
-      - containerPort: 3306    
+    ports:
+      - containerPort: 3306
 ```
 
-ex:
+![Variáveis de ambiente importadas uma a uma do ConfigMap](assets/image-20211120110649603.png)
 
-![image-20211120110649603](assets/image-20211120110649603.png)
+**Pelo arquivo completo** (menos verboso; use quando o ConfigMap tem a maioria ou todas as variáveis do pod):
 
-##### Pelo arquivo completo
-
-> Menos verboso, usado quando o config map tem a maioria ou todas a variaveis (configurações) que o pod ira usar
-
-```yaml
+```yaml title="pod com envFrom"
 apiVersion: v1
 kind: Pod
 metadata:
@@ -550,60 +453,49 @@ spec:
     image: aluracursos/mysql-db:1
     envFrom:
       - configMapRef:
-          name: db-config-map            
+          name: db-config-map
     resources:
       limits:
         memory: "128Mi"
         cpu: "500m"
-    ports: 
+    ports:
       - containerPort: 3306
 ```
 
-ex: 
+![Variáveis de ambiente importadas de uma vez com envFrom](assets/image-20211120111517650.png)
 
-![image-20211120111517650](assets/image-20211120111517650.png)
+### 6. Recursos de disponibilidade: ReplicaSet e Deployment
 
----
+Exemplos nas pastas `workspace/projeto-avançado` (e `workspace/modo-declarativo-examples`). Os tipos de recurso que vêm a seguir:
 
-## Recursos do kubernetes
+- Disponibilidade: ReplicaSet e Deployment.
+- Armazenamento: Volumes, Persistent Volumes, Persistent Volume Claim e Storage Classes.
 
-> Arquivos de exemplo dentro da pasta workspace/projeto-avançado
+![Resumo: ReplicaSet e Deployment gerenciam pods](assets/1KtnpIx1twobr16FP7hvAUg.png)
 
-- Tipos de recuros que vamos ver:
-
-> - recursos de disponibilidade 
->   - ReplicasSets
->   - Deployments
-> - recursos de armazenamento
->   - Volumes
->   - Persistents Volumes
->   - Persistent Volume Claim
->   - Storage Classes
-
-----
-
-### Recursos de disponibilidade
-
----
-
-![img](assets/1KtnpIx1twobr16FP7hvAUg.png)
+```mermaid
+flowchart LR
+    D[Deployment] --> RS[ReplicaSet] --> P1[Pod]
+    RS --> P2[Pod]
+    RS --> P3[Pod]
+```
 
 #### ReplicaSet
 
-![image-20211122060546098](assets/image-20211122060546098.png)
+Encapsula um ou mais pods e mantém **alta disponibilidade**: se um pod cai, o ReplicaSet sobe outro automaticamente.
 
-> Estrutura que pode encapsular um ou mais pods, usada quando se quer manter alta disponibilidade, pois se um pod cair o replicaSet sobe outro automaticamente.
+![Esquema de um ReplicaSet com réplicas de pods](assets/image-20211122060546098.png)
 
-```yaml
+```yaml title="portal-noticias-replicaset.yaml"
 apiVersion: apps/v1
 kind: ReplicaSet
 metadata:
   name: portal-noticias-replicaset
 spec:
-  template: # template a ser usado pelo replicaset
+  template:                  # template usado pelo ReplicaSet
     metadata:
       name: portal-noticias
-      labels: 
+      labels:
         app: portal-noticias # label usada para identificar os pods
     spec:
       containers:
@@ -614,35 +506,33 @@ spec:
           envFrom:
             - configMapRef:
                 name: portal-configmap
-  replicas: 3 # numeros de replicas que deve existir
-  selector: # serve pra dizer o kubernetes que ele deve gerenciar os pods com essa label
+  replicas: 3                # número de réplicas que deve existir
+  selector:                  # diz ao Kubernetes quais pods gerenciar (por label)
     matchLabels:
-      app: portal-noticias 
+      app: portal-noticias
 ```
 
-- Como definidos tres replicas, ao se verificar os pods veremos:
+Com três réplicas, ao listar os pods veremos:
 
-![image-20211122055649330](assets/image-20211122055649330.png)
+![Três pods do ReplicaSet em execução](assets/image-20211122055649330.png)
 
-> caso delete algum pod do replicaSet ele automaticamente recriará um novo.
+Se algum pod do ReplicaSet for deletado, ele recria outro automaticamente.
 
-- Para ver os replicasSets criado os o comando:
-
-```shell
-kubectl get replicasset
+```shell title="ver ReplicaSets"
+kubectl get replicaset
 kubectl get rs
-# ou se quiser mais detalhes
+# com mais detalhes
 kubectl describe replicaset <nome>
 kubectl describe rs <nome>
 ```
 
----
+#### Deployment
 
-#### Deployments
+O Deployment cria e gerencia um ReplicaSet (e os pods) e permite atualizar versões e fazer *rollback*.
 
-![image-20211122060612288](assets/image-20211122060612288.png)
+![Esquema de um Deployment sobre ReplicaSet e pods](assets/image-20211122060612288.png)
 
-```yaml
+```yaml title="nginx-deployment.yml"
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -651,11 +541,11 @@ spec:
   replicas: 3
   selector:
     matchLabels:
-      app: nginx-pod  # deve ser igual ao labels do metadata do template
+      app: nginx-pod   # deve ser igual ao label do template
   template:
     metadata:
       labels:
-        app: nginx-pod 
+        app: nginx-pod
     spec:
       containers:
       - name: nginx-container
@@ -668,370 +558,334 @@ spec:
         - containerPort: 80
 ```
 
-- Ao executar, será criado um replicaset com tres pods, semelhante ao visto anteriores:
+Ao aplicar, é criado um ReplicaSet com três pods, como visto antes:
 
-```shell
-kubectl apply -f <nome-arquivo>    
+```shell title="aplicar"
+kubectl apply -f <nome-arquivo>
 ```
 
-ex:
+![Deployment, ReplicaSet e pods criados](assets/image-20211122061513408.png)
 
-![image-20211122061513408](assets/image-20211122061513408.png)
+A diferença do Deployment é que ele permite colocar outros recursos no mesmo arquivo e tem comandos de controle de versão.
 
-- Para listar e ver detalhes do deplyment use:
+```shell title="comandos de deployment"
+# Aplicar
+kubectl apply -f <nome-arquivo>
 
-```shell
-kubectl get deployments
-# ou, caso queira mais detalhes use
-kubectl describe deployments <nome>
-```
-
-> A diferencia que o deployment, permite adicionar outros recurso em um só arquivo, alem de ter uns comandos para controle de versionamento.
-
-##### Comandos
-
-```shell
-# Aplicar deployment
-kubectl apply -f <nome-arquivo>    
-
-# Deletar deployment (deleta todos o recursos atrelados)
-kubectl delete deployment <nome do deployment>
-kubectl delete -f <nome-arquivo->
-# ou 
+# Deletar (apaga todos os recursos atrelados)
+kubectl delete deployment <nome-do-deployment>
+kubectl delete -f <nome-arquivo>
 
 # Ver deployments
 kubectl get deployments
 
-# ou, caso queira mais detalhes use
+# Mais detalhes
 kubectl describe deployments <nome>
 
-# ver historico
+# Histórico
 kubectl rollout history deployment <nome-do-deployment>
 
-# voltar pra uma versão
+# Voltar para uma versão
 kubectl rollout undo deployment <nome-do-deploy> --to-revision=2
 ```
 
-> Dica linux - crie alias
-> 
-> ```shell
-> alias kubectl="minikube kubectl --"
-> alias k="minikube kubectl --"
-> funtion k-dploy-msg(){
->     echo "Adicionando ao deployment $1 a anotação : $2"
->     kubectl annotate deployment $1 kubernetes.io/change-cause=$2
-> }
-> 
-> alias k-hd="kubectl rollout history deployment "
-> ```
+**Histórico de versões.** O histórico mostra as alterações do Deployment:
 
-##### Historico de versões
+```shell title="histórico de alterações"
+kubectl rollout history deployment <nome-do-deployment>
+```
 
-> - Historico de alterações - mostra o historico de alerações
-> 
-> ```shell
-> kubectl rollout history deployment <nome-do-deployment>
-> ```
-> 
-> ![image-20211122063059510](assets/image-20211122063059510.png)
-> 
-> **obs:** Deve ser passadoa  flag --record no final do comando de **apply**
-> 
-> ```shell
-> kubectl apply -f <arquivo-deployment> --record
-> ```
-> 
-> ![image-20211122063130716](assets/image-20211122063130716.png)
-> 
-> - Altera mensagem de alteração
-> 
-> Quando fazemos o passo anterior, e vemos o historico, so vemos a linha do deplyment onde ouver a alteração, caso queiramos adicionar uma mensagem, mais amigavel, podemos após o **apply** dar o comando abaixo:
-> 
-> ```shell
-> kubectl annotate deployment <nome-do-deploy> kubernetes.io/change-cause="Messagem que queremos"
-> ```
-> 
+![Histórico de revisões do Deployment](assets/image-20211122063059510.png)
 
-![image-20211122063143936](assets/image-20211122063143936.png)
+Para guardar o comando usado em cada revisão, a anotação antiga era a flag `--record` no `apply`:
 
-##### Voltando uma versão (rollback)
+```shell title="flag --record (obsoleta)"
+kubectl apply -f <arquivo-deployment> --record
+```
 
-> Realizando o passo anterior podemos voltar versões, (fazer um rollback) com o comando:
-> 
-> ```shell
-> kubectl rollout undo deployment <nome-do-deploy> --to-revision=2
-> ```
+![Histórico mostrando o comando gravado com --record](assets/image-20211122063130716.png)
 
----
+:::warning --record está obsoleta
+A flag `--record` foi marcada como obsoleta; prefira anotar a mudança com `kubernetes.io/change-cause` (abaixo). *Confirmar* se ainda existe na versão do seu `kubectl`.
+:::
 
-### Recursos de armazenamentos
+Para uma mensagem mais amigável no histórico, logo após o `apply` anote o Deployment:
 
-link: https://kubernetes.io/docs/concepts/storage/volumes/
+```shell title="mensagem de alteração"
+kubectl annotate deployment <nome-do-deploy> kubernetes.io/change-cause="Mensagem que queremos"
+```
+
+![Histórico com a mensagem de change-cause](assets/image-20211122063143936.png)
+
+**Voltando uma versão (rollback)**, com o histórico acima:
+
+```shell title="rollback"
+kubectl rollout undo deployment <nome-do-deploy> --to-revision=2
+```
+
+:::tip Dica Linux: função para anotar o deploy
+```shell title="~/.bashrc"
+alias k="minikube kubectl --"
+alias k-hd="kubectl rollout history deployment "
+
+function k-deploy-msg() {
+    echo "Adicionando ao deployment $1 a anotação: $2"
+    kubectl annotate deployment "$1" kubernetes.io/change-cause="$2"
+}
+```
+:::
+
+### 7. Recursos de armazenamento
+
+Documentação: [Volumes](https://kubernetes.io/docs/concepts/storage/volumes/).
 
 #### Volumes
 
-> Semelhante aos volumes do docker, caso o container morrar os dados ficam armazenados no volume, a diferença aqui e que o ciclo de vida do volume no kubernetes dica atrelado a vida do pod, caso o pod tenha 2 container se um morrer, e for recriado, os dados ainda estaram lá, poré se o pod for distruido, os volumes serão perdidos.
+Semelhante aos volumes do Docker: se o container morre, os dados ficam no volume. A diferença é que o ciclo de vida do volume no Kubernetes está atrelado ao do **pod**: se um container do pod morre e é recriado, os dados continuam; se o pod é destruído, o volume é perdido.
 
-ex:
-
-```yaml
-apiVersion: apps/v1
+```yaml title="pod-volume.yml"
+apiVersion: v1
 kind: Pod
 metadata:
-    name: pod-volume
+  name: pod-volume
 spec:
-    containers:
-      - name: nginx-container
-        image: nginx:latest
-        volumeMounts:
-            - mountPath: /volume-dentro-do-container
-              name: segundo-volume
-      - name: jenkins
-        image: jenkins/jenkins:alpine
-        volumeMounts:
-          - mountPath: /volume-dentro-do-container
-            name: segundo-volume
-    volumes:
+  containers:
+    - name: nginx-container
+      image: nginx:latest
+      volumeMounts:
+        - mountPath: /volume-dentro-do-container
+          name: segundo-volume
+    - name: jenkins
+      image: jenkins/jenkins:alpine
+      volumeMounts:
+        - mountPath: /volume-dentro-do-container
+          name: segundo-volume
+  volumes:
     - name: segundo-volume
       hostPath:
         path: /tmp/bkp
         type: DirectoryOrCreate
 ```
 
-> o **type** do volume pode ser:
-> 
-> - Directory - Quando o diretorio já estiver criado.
-> - DirectoryOrCreate - Quando o diretorio não existir, o kubernets cria.
+O `type` do volume `hostPath` pode ser:
 
-> Para executar isso localmente no linux, você estará usando o minikube, que é um container docker que roda o kubernetes, por isso é necessario criar a pasta do mapeamento do volume  (caso esteja usando o **type** do volume como **directory**) dentro do minikube , NÃO em sua maquina, para isso use os comandos abaixo:
-> 
-> ```shell
-> # logar no minikube
-> minikube ssh
-> 
-> # criar a pasta
-> cd /tmp
-> mkdir bkp
-> 
-> # Sair do minikuve
-> crtl+d    
-> ```
+- `Directory`: o diretório já deve existir.
+- `DirectoryOrCreate`: se o diretório não existir, o Kubernetes cria.
 
----
+:::note Minikube
+No Linux o Minikube é um container Docker que roda o Kubernetes. Se usar `type: Directory`, a pasta precisa existir **dentro do Minikube**, não na sua máquina:
 
-#### Persistents Volumes
+```shell title="criar a pasta dentro do minikube"
+# Entra no minikube
+minikube ssh
 
-![image-20211123062417716](assets/image-20211123062417716.png)
+# Cria a pasta
+cd /tmp
+mkdir bkp
 
-> A ideia de PV (persistence volume) é usar o mesmo conceito anterior, porem na nuvem, onde se criaria um volume e se linkaria esse volume com o pod, para isso é necessario criar um pv, que vai armazenar a conexão do volume criado na nuvem para ser usado no kubernetes
-> 
-> - Um PV é uma instância de armazenamento virtual que é incluída como um volume no cluster. O PV aponta para um dispositivo de armazenamento físico em sua conta na nuvem e resume a API que é usada para se comunicar com o dispositivo de armazenamento. Para montar um PV em um app, deve-se ter um PVC correspondente. Os PVs montados aparecem como uma pasta dentro do sistema de arquivos do contêiner.
+# Sai do minikube (Ctrl+D)
+```
+:::
 
-##### Comandos
+#### Persistent Volumes (PV)
 
-```shell
-# listando storage class existentes
+![Esquema de PV, PVC e pod](assets/image-20211123062417716.png)
+
+A ideia do PV (*persistent volume*) é ter armazenamento que sobrevive ao pod, normalmente na nuvem: cria-se o volume lá e um PV guarda a conexão para ser usado no Kubernetes.
+
+> Um PV é uma instância de armazenamento virtual que é incluída como um volume no cluster. O PV aponta para um dispositivo de armazenamento físico em sua conta na nuvem e resume a API usada para se comunicar com o dispositivo. Para montar um PV em um app, deve-se ter um PVC correspondente. Os PVs montados aparecem como uma pasta dentro do sistema de arquivos do contêiner.
+
+```shell title="comandos de armazenamento"
+# Listar storage classes
 kubectl get storageclass
-#ou
 kubectl get sc
 
-# listar persistence volumes claim
+# Listar persistent volume claims
 kubectl get pvc
 
-#listar persistence volume
+# Listar persistent volumes
 kubectl get pv
 ```
 
-- Criando um PV no google cloud
+Criando um PV no Google Cloud:
 
-```yaml
+```yaml title="pv-1.yaml"
 apiVersion: v1
-kind: PersistVolume
+kind: PersistentVolume
 metadata:
-    name: pv-1
+  name: pv-1
 spec:
-    capacity:
-        storage: 10Gi
-    accessModes:
-        - ReadWriteOnce
-    gcePersistentDisk:
-        pdName: pv-disk
-    storageClassName: standard
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  gcePersistentDisk:
+    pdName: pv-disk
+  storageClassName: standard
 ```
 
-- Tipos de volumes persistentes.
+:::warning Atenção
+Corrigi o `kind` (era `PersistVolume`). Além disso, o plugin `gcePersistentDisk` é antigo (hoje se usa o driver CSI do provedor); *confirmar* o equivalente na versão do seu cluster.
+:::
 
-> Tipos de PersistentVolume são implementados como plugins. Atualmente o Kubernetes suporta os plugins abaixo:
-> 
-> - [`awsElasticBlockStore`](https://kubernetes.io/docs/concepts/storage/volumes/#awselasticblockstore) - AWS Elastic Block Store (EBS)
-> - [`azureDisk`](https://kubernetes.io/docs/concepts/storage/volumes/#azuredisk) - Azure Disk
-> - [`azureFile`](https://kubernetes.io/docs/concepts/storage/volumes/#azurefile) - Azure File
-> - [`cephfs`](https://kubernetes.io/docs/concepts/storage/volumes/#cephfs) - CephFS volume
-> - [`cinder`](https://kubernetes.io/docs/concepts/storage/volumes/#cinder) - Cinder (OpenStack block storage) (**depreciado**)
-> - [`csi`](https://kubernetes.io/docs/concepts/storage/volumes/#csi) - Container Storage Interface (CSI)
-> - [`fc`](https://kubernetes.io/docs/concepts/storage/volumes/#fc) - Fibre Channel (FC) storage
-> - [`flexVolume`](https://kubernetes.io/docs/concepts/storage/volumes/#flexVolume) - FlexVolume
-> - [`flocker`](https://kubernetes.io/docs/concepts/storage/volumes/#flocker) - Flocker storage
-> - [`gcePersistentDisk`](https://kubernetes.io/docs/concepts/storage/volumes/#gcepersistentdisk) - GCE Persistent Disk
-> - [`glusterfs`](https://kubernetes.io/docs/concepts/storage/volumes/#glusterfs) - Glusterfs volume
-> - [`hostPath`](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath) - HostPath volume (somente para teste de nó único; ISSO NÃO FUNCIONARÁ num cluster multi-nós; ao invés disso, considere a utilização de volume `local`.)
-> - [`iscsi`](https://kubernetes.io/docs/concepts/storage/volumes/#iscsi) - iSCSI (SCSI over IP) storage
-> - [`local`](https://kubernetes.io/docs/concepts/storage/volumes/#local) - storage local montados nos nós.
-> - [`nfs`](https://kubernetes.io/docs/concepts/storage/volumes/#nfs) - Network File System (NFS) storage
-> - `photonPersistentDisk` - Controlador Photon para disco persistente. (Esse tipo de volume não funciona mais desde a removação do provedor de cloud correspondente.)
-> - [`portworxVolume`](https://kubernetes.io/docs/concepts/storage/volumes/#portworxvolume) - Volume Portworx
-> - [`quobyte`](https://kubernetes.io/docs/concepts/storage/volumes/#quobyte) - Volume Quobyte
-> - [`rbd`](https://kubernetes.io/docs/concepts/storage/volumes/#rbd) - Volume Rados Block Device (RBD)
-> - [`scaleIO`](https://kubernetes.io/docs/concepts/storage/volumes/#scaleio) - Volume ScaleIO (**depreciado**)
-> - [`storageos`](https://kubernetes.io/docs/concepts/storage/volumes/#storageos) - Volume StorageOS
-> - [`vsphereVolume`](https://kubernetes.io/docs/concepts/storage/volumes/#vspherevolume) - Volume vSphere VMDK
+<details>
+<summary>Tipos de volumes persistentes (plugins)</summary>
 
-- Modos de acessos
+Tipos de PersistentVolume são implementados como plugins. Lista que anotei da documentação:
 
-> Os modos de acesso são:
-> 
-> - ReadWriteOnce -- o volume pode ser montado como leitura-escrita por um nó único
-> - ReadOnlyMany -- o volume pode ser montado como somente-leitura por vários nós
-> - ReadWriteMany -- o volume pode ser montado como leitura-escrita por vários nós
-> 
-> Na linha de comando, os modos de acesso ficam abreviados:
-> 
-> - RWO - ReadWriteOnce
-> - ROX - ReadOnlyMany
-> - RWX - ReadWriteMany
+- [`awsElasticBlockStore`](https://kubernetes.io/docs/concepts/storage/volumes/#awselasticblockstore): AWS Elastic Block Store (EBS)
+- [`azureDisk`](https://kubernetes.io/docs/concepts/storage/volumes/#azuredisk): Azure Disk
+- [`azureFile`](https://kubernetes.io/docs/concepts/storage/volumes/#azurefile): Azure File
+- [`cephfs`](https://kubernetes.io/docs/concepts/storage/volumes/#cephfs): CephFS volume
+- [`cinder`](https://kubernetes.io/docs/concepts/storage/volumes/#cinder): Cinder (OpenStack block storage) (**depreciado**)
+- [`csi`](https://kubernetes.io/docs/concepts/storage/volumes/#csi): Container Storage Interface (CSI)
+- [`fc`](https://kubernetes.io/docs/concepts/storage/volumes/#fc): Fibre Channel (FC) storage
+- [`flexVolume`](https://kubernetes.io/docs/concepts/storage/volumes/#flexVolume): FlexVolume
+- [`flocker`](https://kubernetes.io/docs/concepts/storage/volumes/#flocker): Flocker storage
+- [`gcePersistentDisk`](https://kubernetes.io/docs/concepts/storage/volumes/#gcepersistentdisk): GCE Persistent Disk
+- [`glusterfs`](https://kubernetes.io/docs/concepts/storage/volumes/#glusterfs): Glusterfs volume
+- [`hostPath`](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath): HostPath volume (somente para teste de nó único; **não funciona em cluster multi-nós**; nesse caso considere o volume `local`)
+- [`iscsi`](https://kubernetes.io/docs/concepts/storage/volumes/#iscsi): iSCSI (SCSI over IP) storage
+- [`local`](https://kubernetes.io/docs/concepts/storage/volumes/#local): storage local montado nos nós
+- [`nfs`](https://kubernetes.io/docs/concepts/storage/volumes/#nfs): Network File System (NFS) storage
+- `photonPersistentDisk`: Photon para disco persistente (não funciona mais desde a remoção do provedor de cloud correspondente)
+- [`portworxVolume`](https://kubernetes.io/docs/concepts/storage/volumes/#portworxvolume): Volume Portworx
+- [`quobyte`](https://kubernetes.io/docs/concepts/storage/volumes/#quobyte): Volume Quobyte
+- [`rbd`](https://kubernetes.io/docs/concepts/storage/volumes/#rbd): Rados Block Device (RBD)
+- [`scaleIO`](https://kubernetes.io/docs/concepts/storage/volumes/#scaleio): Volume ScaleIO (**depreciado**)
+- [`storageos`](https://kubernetes.io/docs/concepts/storage/volumes/#storageos): Volume StorageOS
+- [`vsphereVolume`](https://kubernetes.io/docs/concepts/storage/volumes/#vspherevolume): Volume vSphere VMDK
 
-- Para usar o PV é necessario configurar uma claim para dara acessos ao containers
+Vários desses plugins foram removidos nas versões recentes do Kubernetes (os drivers de nuvem migraram para o CSI). *Confirmar* a lista atual na documentação da sua versão.
 
-##### Persistent Volume Claim
+</details>
 
-![image-20211123063855580](assets/image-20211123063855580.png)
+**Modos de acesso** (abreviações usadas na linha de comando):
 
-> Uma PVC é a solicitação para provisionar armazenamento persistente com um tipo e configuração específicos. Para especificar o tipo de armazenamento persistente que você deseja
+| Modo | Sigla | Significado |
+| ---- | ----- | ----------- |
+| ReadWriteOnce | RWO | leitura e escrita por um único nó |
+| ReadOnlyMany | ROX | somente leitura por vários nós |
+| ReadWriteMany | RWX | leitura e escrita por vários nós |
 
-- Criando um PVC no google cloud
+Para usar o PV é preciso configurar uma *claim* (PVC) que dá acesso aos containers.
 
-```yaml
+#### Persistent Volume Claim (PVC)
+
+![Esquema do PVC ligando o pod ao PV](assets/image-20211123063855580.png)
+
+Um PVC é a solicitação para provisionar armazenamento persistente com um tipo e configuração específicos.
+
+```yaml title="pvc-1.yaml"
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-    name: pvc-1
+  name: pvc-1
 spec:
-    accessModes:
-        - ReadWriteOnde
-    resources:
-        requests:
-            storage: 10Gi
-    storageClassName: standard
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: standard
 ```
 
-> para linkar um **pvc** a **pv**, como **pvc** e uma "requisição de armazenamento" usa-se as especificações, ou seja, as especificações do volume contidos no **pvc** devem ser igual ao contido no **pv**.
+Para ligar um PVC a um PV, como o PVC é uma "requisição de armazenamento", as especificações do volume pedidas no PVC (modo de acesso, classe e tamanho) devem ser compatíveis com as do PV.
 
-- Criando um pod que aponta para um pvc
+Criando um pod que usa um PVC:
 
-```yaml
+```yaml title="pod-pv.yaml"
 apiVersion: v1
 kind: Pod
 metadata:
-    name: pod-pv
+  name: pod-pv
 spec:
-    containers:
-        - name: nginx-container
-            image: nginx-latest
-            volumeMounts:
-                - mountPath: /volume-dentro-do-container
-                name: primeiro-pv
-    volumes:
-        - name: primeiro-pv
-            hostPath:
-                persistentVolumeClaim:
-                    claimName: pvc-1
+  containers:
+    - name: nginx-container
+      image: nginx:latest
+      volumeMounts:
+        - mountPath: /volume-dentro-do-container
+          name: primeiro-pv
+  volumes:
+    - name: primeiro-pv
+      persistentVolumeClaim:
+        claimName: pvc-1
 ```
 
----
+:::warning Correções
+Neste exemplo corrigi `ReadWriteOnde` para `ReadWriteOnce`, a imagem `nginx-latest` para `nginx:latest`, a indentação e o bloco `hostPath` que estava envolvendo o `persistentVolumeClaim` (o PVC é uma opção alternativa ao `hostPath`, não um filho dele).
+:::
 
 #### Storage Classes
 
-![image-20211124053008318](assets/image-20211124053008318.png)
+![Esquema da StorageClass criando o PV automaticamente](assets/image-20211124053008318.png)
 
-> A diferença da item anteriror e que com um storage classes a criação do disco na nuvem e do persistente volume é feita automaticamente.
+Com uma Storage Class (SC), o disco na nuvem e o PV são criados **automaticamente** quando o PVC é feito.
 
-- Criando um storage class (sc) no google cloud
+```mermaid
+flowchart LR
+    POD[Pod] --> PVC[PVC] --> SC[StorageClass] -- provisiona --> PV[PV] --> DISK[(Disco na nuvem)]
+```
 
-```yaml
+Criando uma Storage Class no Google Cloud:
+
+```yaml title="storageclass.yaml"
 apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
-    name: nome-sc
-provisioner: kubernetes.io/gce-pd
+  name: nome-sc
+provisioner: kubernetes.io/gce-pd   # provisionador antigo; hoje: pd.csi.storage.gke.io (confirmar)
 parameters:
-    type: pd-standard
-    fstype: ext4
-    replication-type: none
+  type: pd-standard
+  fstype: ext4
+  replication-type: none
 ```
 
-- Atrelando um storage class no PVC
+Atrelando a Storage Class ao PVC:
 
-```yaml
+```yaml title="pvc-2.yaml"
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-    name: pvc-2
+  name: pvc-2
 spec:
-    accessModes:
-        - ReadWriteOnde
-    resources:
-        requests:
-            storage: 10Gi
-    storageClassName: nome-sc
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: nome-sc
 ```
 
-- Criando um pod
+E o pod que usa o PVC:
 
-```yaml
+```yaml title="pod-pv.yaml (com pvc-2)"
 apiVersion: v1
 kind: Pod
 metadata:
-    name: pod-pv
+  name: pod-pv
 spec:
-    containers:
-        - name: nginx-container
-            image: nginx-latest
-            volumeMounts:
-                - mountPath: /volume-dentro-do-container
-                name: primeiro-pv
-    volumes:
-        - name: primeiro-pv
-            hostPath:
-                persistentVolumeClaim:
-                    claimName: pvc-2
+  containers:
+    - name: nginx-container
+      image: nginx:latest
+      volumeMounts:
+        - mountPath: /volume-dentro-do-container
+          name: primeiro-pv
+  volumes:
+    - name: primeiro-pv
+      persistentVolumeClaim:
+        claimName: pvc-2
 ```
 
-##### Comandos
+Os comandos para listar SC, PVC e PV são os mesmos mostrados na seção de PV.
 
-```shell
-# listando storage class existentes
-kubectl get storageclass
-#ou
-kubectl get sc
+#### StatefulSet
 
-# listar persistence volumes claim
-kubectl get pvc
+![Esquema de um StatefulSet com volumes por pod](assets/statefulset.png)
 
-#listar persistence volume
-kubectl get pv
-```
+Bem parecido com um Deployment, mas voltado para aplicações que precisam **manter o estado** (*stateful*). Quando um pod do StatefulSet reinicia ou falha e volta, os dados são mantidos.
 
----
-
-#### Statefull Set
-
-![StatefulSet | Kubernetes Engine Documentation | Google Cloud](assets/statefulset.png)
-
-> Bem similar a um Deployment, mas, ele é voltado para aplicações a Pods que devem manter o seu estado que eles são Stateful. Isso significa que quando um Pod reinicia ou falha por algum motivo dentro de um Stateful Set e volta a execução, o arquivo é mantido.
-
-- Criando pods usando o statefull set ao invéz de deployments
-
-```yaml
+```yaml title="sistema-noticias-statefullset.yml"
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -1074,16 +928,9 @@ spec:
             claimName: sessao-pvc
 ```
 
-> vai criar a estrutura e vai manter os dados salvos no volumes atachados, use os comandos:
-> 
-> ```shell
-> # Para aplicar
-> kubectl apply -f <nome-file>
-> ```
+Antes é preciso criar os PVCs usados:
 
-- Lembrando que para isso antes é necessario criar os pvc (volumes que serão usados)
-
-```yaml
+```yaml title="imagem-pvc.yml e sessao-pvc.yml"
 # imagem-pvc.yml
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -1096,7 +943,7 @@ spec:
   volumeMode: Filesystem
   accessModes:
     - ReadWriteOnce
-
+---
 # sessao-pvc.yml
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -1111,107 +958,105 @@ spec:
     - ReadWriteOnce
 ```
 
-> Salve em arquivos com os determinados nomes e de o comando abaixo
+Salve nos arquivos com esses nomes e aplique:
 
-```shell
-# para aplicar
+```shell title="aplicar e conferir"
+# Aplicar
 kubectl apply -f <nome>
 
-# para ver os pvcs criados
+# Ver os PVCs criados
 kubectl get pvc
 
-# para ver os pvs criados
+# Ver os PVs criados
 kubectl get pv
 
-# para ver o storage classe existente
+# Ver as storage classes existentes
 kubectl get sc
 ```
 
----
+:::warning Confirmar
+Nesse exemplo as 2 réplicas apontam para os **mesmos** PVCs. Para cada réplica ter seu próprio volume, o normal é usar `volumeClaimTemplates` no StatefulSet. O `serviceName` também deve apontar para um Service *headless* (`clusterIP: None`). *Confirmar* antes de usar em algo real.
+:::
 
-### Recurso para healthcheck
-
-> o kubernetes consegue gerenciar por si proprio o pod, porem os container dentro ("a aplicação") ele precisa de ajuda pra gerenciar se esta vivo, par isso ele utiliza o **liveness e o readiness**.
-> 
-> - O Kubernetes nem sempre tem como saber se a aplicação está saudável
-> - Podemos criar critérios para definir se a aplicação está saudável através de probes
-> - Como criar LivenessProbes com o campo `livenessProbe`
-> - LivenessProbes podem fazer a verificação em diferentes intervalos de tempo via HTTP
-> - Como criar ReadinessProbes com o campo `readinessProbe`
-> - ReadinessProbes podem fazer a verificação em diferentes intervalos de tempo via HTTP
-> - LivenessProbes são para saber se a aplicação está saudável e/ou se deve ser reiniciada, enquanto ReadinessProbes são para saber se a aplicação já está pronta para receber requisições depois de iniciar
-> - Além do HTTP, também podemos fazer verificações via TCP
-
-link: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
-
-#### Liveness Prob
-
-> Entenda como forma de checagem se o contanier tem uma boa saude, declaramos junto a declaração co container.
-
-```yaml
-livenessProbe:
- httpGet:  # metodo que vamos usar
-  path: /  # path aonde vamos bater com a requisição
-  port: 80 # porta do container
- periodSeconds: 10 # de quanto em quanto tempo vamos validar em segundos
- failureThreshold: 3 # quandos erros vamos aceitar antes de reiniciar o container    
- initialDelaySeconds: 20 # Delay inicial para que o container possa subir
-```
-
-ex:
-
-![image-20211126060259581](assets/image-20211126060259581.png)
-
-----
-
-#### Readiness Probes
-
-> Entenda como a prova de que um container pode receber requisições, que que ele esta "Ready" (pronto) para começar a receber requisições.
-
-```yaml
-readinessProbe:
-  httpGet:  # metodo que vamos usar para validar se o caontainer esta pronto
-    path: /  # path aonde vamos bater com a requisição
-    port: 80 # porta do container
-  periodSeconds: 10 # de quanto em quanto tempo vamos validar em segundos
-  failureThreshold: 5 # quanto erros são tentativas são toleraveis aonte de começar a madar requisição para o container
-  initialDelaySeconds: 3 # Delay inicial após o container subir, para iniciar as validações se o container esta pronto
-```
-
-EX:
-
-![image-20211126061230975](assets/image-20211126061230975.png)
-
-----
-
-### Recurso de escalabilidade
-
-> Permite escalara os pods deacordo com a demanda
-> 
-> - HPA - Horizontal pod autpscale
-
-#### HPA - Horizontal Pod AutoScale
-
-- Basea-se no uso de cpu para realizar o scalonamento. por isso precisamos informar em nossos **deployments** os definições de cpus usadas por aquele pod.
-
-```yaml
+```yaml title="trecho: volumeClaimTemplates"
+spec:
+  # ...
+  volumeClaimTemplates:
+    - metadata:
+        name: vl-imagem
+      spec:
+        accessModes: ["ReadWriteOnce"]
         resources:
-          limits:
-            memory: 128Mi
-            cpu: 500m
           requests:
-            cpu: 10m # mili core cpu
-            memory: 128Mi
+            storage: 1Gi
 ```
 
-ex:
+### 8. Health check: liveness e readiness probes
 
-![image-20211128085641444](assets/image-20211128085641444.png)
+O Kubernetes gerencia o pod sozinho, mas nem sempre sabe se a aplicação **dentro** do container está saudável. Para isso existem as *probes*:
 
-- Criando um arquivo de configuração de HPA
+- Podemos definir critérios de saúde com **probes**.
+- **livenessProbe**: a aplicação está saudável? Se não, o container é reiniciado.
+- **readinessProbe**: a aplicação já está pronta para receber requisições depois de iniciar?
+- As verificações rodam em intervalos configuráveis, via HTTP (ou também via TCP).
 
-```yaml
-apiVersion: autoscaling/v2beta2
+```mermaid
+flowchart LR
+    S[Container inicia] --> R{readinessProbe OK?}
+    R -- não --> W[Fora do Service]
+    R -- sim --> T[Recebe tráfego]
+    T --> L{livenessProbe OK?}
+    L -- não, passou do limite --> X[Container reiniciado]
+```
+
+Documentação: [Configure Liveness, Readiness and Startup Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/).
+
+**Liveness probe**: checagem de que o container tem boa saúde. Fica junto da declaração do container.
+
+```yaml title="livenessProbe"
+livenessProbe:
+  httpGet:               # método usado
+    path: /              # caminho que recebe a requisição
+    port: 80             # porta do container
+  periodSeconds: 10      # de quanto em quanto tempo validar (s)
+  failureThreshold: 3    # quantas falhas aceitar antes de reiniciar o container
+  initialDelaySeconds: 20 # espera inicial para o container subir
+```
+
+![Pod com livenessProbe reiniciando o container](assets/image-20211126060259581.png)
+
+**Readiness probe**: prova de que o container está *Ready*, pronto para receber requisições.
+
+```yaml title="readinessProbe"
+readinessProbe:
+  httpGet:               # método usado para validar se o container está pronto
+    path: /
+    port: 80
+  periodSeconds: 10      # de quanto em quanto tempo validar (s)
+  failureThreshold: 5    # quantas falhas tolerar antes de parar de mandar requisições
+  initialDelaySeconds: 3 # espera após o container subir antes de validar
+```
+
+![Pod aguardando a readinessProbe antes de ficar Ready](assets/image-20211126061230975.png)
+
+### 9. Escalabilidade: HPA
+
+O **HPA** (*Horizontal Pod Autoscaler*) escala o número de pods conforme a demanda. Ele se baseia no uso de CPU, por isso os Deployments precisam informar `resources` (requests e limits) de CPU:
+
+```yaml title="resources do container"
+resources:
+  limits:
+    memory: 128Mi
+    cpu: 500m
+  requests:
+    cpu: 10m        # mili core de CPU
+    memory: 128Mi
+```
+
+![Resources de CPU e memória definidos no deployment](assets/image-20211128085641444.png)
+
+```yaml title="portal-noticias-hpa.yml"
+apiVersion: autoscaling/v2   # era v2beta2, removida nas versões novas
 kind: HorizontalPodAutoscaler
 metadata:
   name: primeiro-hpa
@@ -1228,198 +1073,282 @@ spec:
         name: cpu
         target:
           type: Utilization
-          averageUtilization: 20
+          averageUtilization: 20   # % da CPU "requested"
 ```
 
-#### Comandos
-
-```yaml
-# listar configurações de HPA
+```shell title="comandos de HPA"
+# Listar HPAs
 kubectl get hpa
+
+# Acompanhar
+kubectl get hpa --watch
+
+# Uso atual de CPU e memória (precisa do metrics-server)
+kubectl top pods
 ```
 
-> **Obs:** Apenas isso não sera necessario pra que funcione, é  necessario configurar um servidor de metricas vai garadar as metricas de consumo. para isso usamos o arquivo abaixo:
-> 
-> - links: https://github.com/kubernetes-sigs/metrics-server
-> 
-> ```yaml
-> ---
-> apiVersion: rbac.authorization.k8s.io/v1
-> kind: ClusterRole
-> metadata:
->   name: system:aggregated-metrics-reader
->   labels:
->     rbac.authorization.k8s.io/aggregate-to-view: "true"
->     rbac.authorization.k8s.io/aggregate-to-edit: "true"
->     rbac.authorization.k8s.io/aggregate-to-admin: "true"
-> rules:
-> - apiGroups: ["metrics.k8s.io"]
->   resources: ["pods", "nodes"]
->   verbs: ["get", "list", "watch"]
-> ---
-> apiVersion: rbac.authorization.k8s.io/v1
-> kind: ClusterRoleBinding
-> metadata:
->   name: metrics-server:system:auth-delegator
-> roleRef:
->   apiGroup: rbac.authorization.k8s.io
->   kind: ClusterRole
->   name: system:auth-delegator
-> subjects:
-> - kind: ServiceAccount
->   name: metrics-server
->   namespace: kube-system
-> ---
-> apiVersion: rbac.authorization.k8s.io/v1
-> kind: RoleBinding
-> metadata:
->   name: metrics-server-auth-reader
->   namespace: kube-system
-> roleRef:
->   apiGroup: rbac.authorization.k8s.io
->   kind: Role
->   name: extension-apiserver-authentication-reader
-> subjects:
-> - kind: ServiceAccount
->   name: metrics-server
->   namespace: kube-system
-> ---
-> apiVersion: apiregistration.k8s.io/v1beta1
-> kind: APIService
-> metadata:
->   name: v1beta1.metrics.k8s.io
-> spec:
->   service:
->     name: metrics-server
->     namespace: kube-system
->   group: metrics.k8s.io
->   version: v1beta1
->   insecureSkipTLSVerify: true
->   groupPriorityMinimum: 100
->   versionPriority: 100
-> ---
-> apiVersion: v1
-> kind: ServiceAccount
-> metadata:
->   name: metrics-server
->   namespace: kube-system
-> ---
-> apiVersion: apps/v1
-> kind: Deployment
-> metadata:
->   name: metrics-server
->   namespace: kube-system
->   labels:
->     k8s-app: metrics-server
-> spec:
->   selector:
->     matchLabels:
->       k8s-app: metrics-server
->   template:
->     metadata:
->       name: metrics-server
->       labels:
->         k8s-app: metrics-server
->     spec:
->       serviceAccountName: metrics-server
->       volumes:
->       # mount in tmp so we can safely use from-scratch images and/or read-only containers
->       - name: tmp-dir
->         emptyDir: {}
->       containers:
->       - name: metrics-server
->         image: k8s.gcr.io/metrics-server/metrics-server:v0.3.7
->         imagePullPolicy: IfNotPresent
->         args:
->           - --cert-dir=/tmp
->           - --secure-port=4443
->         ports:
->         - name: main-port
->           containerPort: 4443
->           protocol: TCP
->         securityContext:
->           readOnlyRootFilesystem: true
->           runAsNonRoot: true
->           runAsUser: 1000
->         volumeMounts:
->         - name: tmp-dir
->           mountPath: /tmp
->       nodeSelector:
->         kubernetes.io/os: linux
-> ---
-> apiVersion: v1
-> kind: Service
-> metadata:
->   name: metrics-server
->   namespace: kube-system
->   labels:
->     kubernetes.io/name: "Metrics-server"
->     kubernetes.io/cluster-service: "true"
-> spec:
->   selector:
->     k8s-app: metrics-server
->   ports:
->   - port: 443
->     protocol: TCP
->     targetPort: main-port
-> ---
-> apiVersion: rbac.authorization.k8s.io/v1
-> kind: ClusterRole
-> metadata:
->   name: system:metrics-server
-> rules:
-> - apiGroups:
->   - ""
->   resources:
->   - pods
->   - nodes
->   - nodes/stats
->   - namespaces
->   - configmaps
->   verbs:
->   - get
->   - list
->   - watch
-> ---
-> apiVersion: rbac.authorization.k8s.io/v1
-> kind: ClusterRoleBinding
-> metadata:
->   name: system:metrics-server
-> roleRef:
->   apiGroup: rbac.authorization.k8s.io
->   kind: ClusterRole
->   name: system:metrics-server
-> subjects:
-> - kind: ServiceAccount
->   name: metrics-server
->   namespace: kube-system
-> ```
+:::warning Metrics Server
+Só o HPA não basta: é preciso ter um **servidor de métricas** (*metrics-server*) para coletar o consumo. Repositório: [kubernetes-sigs/metrics-server](https://github.com/kubernetes-sigs/metrics-server). No Minikube, o jeito mais simples é `minikube addons enable metrics-server`; em outros clusters aplique o `components.yaml` da última *release*.
+:::
+
+```shell title="metrics-server atual"
+# Minikube
+minikube addons enable metrics-server
+
+# Outros clusters (confirmar a versão na página do projeto)
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+```
+
+<details>
+<summary>Manifesto antigo do metrics-server (v0.3.7, o que usei no curso)</summary>
+
+Está em `workspace/projeto-avançado/hpa/servidor-metricas.yaml`. A imagem `k8s.gcr.io` é antiga (o registry atual é `registry.k8s.io`) e a versão é velha; trocei só o `apiregistration.k8s.io/v1beta1` por `v1`.
+
+```yaml title="servidor-metricas.yaml"
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: system:aggregated-metrics-reader
+  labels:
+    rbac.authorization.k8s.io/aggregate-to-view: "true"
+    rbac.authorization.k8s.io/aggregate-to-edit: "true"
+    rbac.authorization.k8s.io/aggregate-to-admin: "true"
+rules:
+- apiGroups: ["metrics.k8s.io"]
+  resources: ["pods", "nodes"]
+  verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: metrics-server:system:auth-delegator
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:auth-delegator
+subjects:
+- kind: ServiceAccount
+  name: metrics-server
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: metrics-server-auth-reader
+  namespace: kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: extension-apiserver-authentication-reader
+subjects:
+- kind: ServiceAccount
+  name: metrics-server
+  namespace: kube-system
+---
+apiVersion: apiregistration.k8s.io/v1
+kind: APIService
+metadata:
+  name: v1beta1.metrics.k8s.io
+spec:
+  service:
+    name: metrics-server
+    namespace: kube-system
+  group: metrics.k8s.io
+  version: v1beta1
+  insecureSkipTLSVerify: true
+  groupPriorityMinimum: 100
+  versionPriority: 100
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: metrics-server
+  namespace: kube-system
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: metrics-server
+  namespace: kube-system
+  labels:
+    k8s-app: metrics-server
+spec:
+  selector:
+    matchLabels:
+      k8s-app: metrics-server
+  template:
+    metadata:
+      name: metrics-server
+      labels:
+        k8s-app: metrics-server
+    spec:
+      serviceAccountName: metrics-server
+      volumes:
+      # mount in tmp so we can safely use from-scratch images and/or read-only containers
+      - name: tmp-dir
+        emptyDir: {}
+      containers:
+      - name: metrics-server
+        image: k8s.gcr.io/metrics-server/metrics-server:v0.3.7
+        imagePullPolicy: IfNotPresent
+        args:
+          - --cert-dir=/tmp
+          - --secure-port=4443
+        ports:
+        - name: main-port
+          containerPort: 4443
+          protocol: TCP
+        securityContext:
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        volumeMounts:
+        - name: tmp-dir
+          mountPath: /tmp
+      nodeSelector:
+        kubernetes.io/os: linux
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: metrics-server
+  namespace: kube-system
+  labels:
+    kubernetes.io/name: "Metrics-server"
+    kubernetes.io/cluster-service: "true"
+spec:
+  selector:
+    k8s-app: metrics-server
+  ports:
+  - port: 443
+    protocol: TCP
+    targetPort: main-port
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: system:metrics-server
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - nodes
+  - nodes/stats
+  - namespaces
+  - configmaps
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: system:metrics-server
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:metrics-server
+subjects:
+- kind: ServiceAccount
+  name: metrics-server
+  namespace: kube-system
+```
+
+</details>
 
 Links:
 
-- https://cursos.alura.com.br/course/kubernetes-deployments-volumes-escalabilidade/task/80509
-- https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler
+- [Curso Alura: Kubernetes, deployments, volumes e escalabilidade](https://cursos.alura.com.br/course/kubernetes-deployments-volumes-escalabilidade/task/80509)
+- [Vertical Pod Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler)
 
----
+```mermaid
+flowchart LR
+    M[metrics-server] --> H[HPA]
+    H -- ajusta réplicas --> D[Deployment]
+    D --> P[Pods]
+    P -- uso de CPU --> M
+```
 
----
+### 10. Helm
 
-# Entendendo o HELM
+O **Helm** é um gerenciador de pacotes para clusters Kubernetes. Imagine uma aplicação com vários arquivos de manifesto:
 
-> Helm e um gerenciador de pacotes de cluster kunerntes, imagine que num deploys de apenas um item eu tenha os aquivos abaixo
+![Vários arquivos YAML que compõem uma aplicação](assets/image-20211128091344881.png)
 
-![image-20211128091344881](assets/image-20211128091344881.png)
+Nesse caso teríamos que dar 5 `kubectl apply -f` para fazer o deploy, ou seja, controlar o processo manualmente. O Helm foi criado para resolver isso.
 
-> Nesse caso teremos que dar 5 `kubectl apply -f` para fazer deploy da nossa aplicação, ou seja realizar o controle manual do processo. Para resolver isso é que o HELM foi criado.
+**Chart**: pense em um pacote versionado que contém todos os arquivos `.yaml` daquela versão.
 
-## Componetes
+![Estrutura de pastas de um chart do Helm](assets/image-20211128091657361.png)
 
-### Chart - exemplos
+![Exemplo de chart do Helm](assets/image-20211128091727836.png)
 
-> Pense em chart com um pacote de versão que contem todos os arquivos **.yaml** que compoem aquela versão.
-> 
-> ex:
-> 
-> ![image-20211128091657361](assets/image-20211128091657361.png)
+Comandos básicos (complemento; *confirmar* na doc do Helm):
 
-![image-20211128091727836](assets/image-20211128091727836.png)
+```shell title="comandos básicos do helm"
+# Repositórios de charts
+helm repo add <nome> <url>
+helm repo update
+
+# Instala um chart (cria uma "release")
+helm install <release> <chart>
+
+# Lista as releases
+helm list
+
+# Atualiza e volta uma versão
+helm upgrade <release> <chart>
+helm rollback <release> <revisão>
+
+# Remove a release
+helm uninstall <release>
+
+# Cria o esqueleto de um chart e gera os manifestos sem aplicar
+helm create <nome-do-chart>
+helm template <release> <chart>
+```
+
+## Comandos úteis
+
+| Comando | O que faz |
+| ------- | --------- |
+| `kubectl get nodes` | Lista os nós criados |
+| `minikube service <nome-do-serviço>` | Abre um service no navegador |
+| `kubectl get pods` | Lista pods |
+| `kubectl get pods -o wide` | Lista pods com detalhes (IP, nó) |
+| `kubectl get pods --watch` | Acompanha o status dos pods |
+| `kubectl run <nome-pod> --image=<imagem>:<versão>` | Cria um pod (ex.: `kubectl run nginx-pod --image=nginx:latest`) |
+| `kubectl describe pod <nome-pod>` | Descreve um pod (ex.: `kubectl describe pod nginx-pod`) |
+| `kubectl edit pod <nome-pod>` | Edita o pod |
+| `kubectl delete pod <nome-pod>` | Apaga um pod |
+| `kubectl delete pods --all` | Apaga todos os pods do namespace |
+| `kubectl exec -it <pod> -- bash` | Entra no container em modo interativo |
+| `kubectl exec -it <pod> --container <container> -- bash` | Entra em um container específico quando há mais de um |
+| `kubectl proxy --port=8085` | Acessa a API do Kubernetes em `localhost:8085/apis` |
+| `kubectl logs -f --selector <label> -n <namespace>` | Segue os logs dos pods com a label |
+
+Para sair do container, use `Ctrl+D`. Exemplo de logs por label:
+
+```shell title="logs por label"
+kubectl logs --selector app=ucontas-api -n ucontas-app
+```
+
+## Dicas e armadilhas
+
+- `kubectl describe` precisa do tipo do recurso: `kubectl describe pod nginx-pod`, e não só o nome.
+- `kubectl proxy --port=8085` (a flag é `--port`, não `--porta`).
+- Antes de rodar qualquer `delete --all`, confira o contexto e o namespace (`kubectl config current-context`).
+- No NodePort, a porta tem que estar entre 30000 e 32767.
+- O IP de um pod muda quando ele é recriado; para um endereço estável use um Service.
+
+## Referências
+
+- [Documentação do Kubernetes](https://kubernetes.io/docs/home/)
+- [Minikube](https://minikube.sigs.k8s.io/docs/start/)
+- [Volumes](https://kubernetes.io/docs/concepts/storage/volumes/)
+- [Probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+- [Metrics Server](https://github.com/kubernetes-sigs/metrics-server)
+- [Helm](https://helm.sh/docs/)

@@ -1,39 +1,37 @@
 ---
-title: "Definindo tasks"
-
+title: "Gradle: criando tasks"
+description: "Como declarar tasks no Gradle, encadear dependências e alterar o comportamento de uma task."
+sidebar_position: 2
+tags: [gradle, groovy]
+updated: 2026-12-02
 ---
 
----
+:::info Resumo
+Tasks são declaradas com `tasks.register`. O código dentro de `doFirst`/`doLast` roda na **execução**; o que fica direto no bloco roda na **configuração** (a cada build, mesmo sem chamar a task).
+:::
 
-```groovy
+## Básico
+
+```groovy title="build.gradle"
 tasks.register('teste') {
-    println 'Hello world'
+    println 'Hello world'        // roda na configuração
 }
 
 tasks.register('hello') {
     doLast {
-        println 'Hello world!'
+        println 'Hello world!'   // roda só quando a task executa
     }
 }
 ```
 
--  Executando task
-
-```groovy
-gradle -q teste 
--ou
-gradle teste // mostra status da execução
+```shell title="executar"
+gradle -q hello     # -q esconde o log do Gradle
+gradle hello        # mostra o status da execução
 ```
 
----
+## Scripts dentro de tasks
 
-## Scripts em tasks
-
-link: https://docs.gradle.org/current/userguide/tutorial_using_tasks.html#sec:projects_and_tasks
-
-### Basico
-
-```groovy
+```groovy title="build.gradle"
 tasks.register('upper') {
     doLast {
         String someString = 'mY_nAmE'
@@ -42,8 +40,6 @@ tasks.register('upper') {
     }
 }
 
-
-// exemplo de repetição
 tasks.register('count') {
     doLast {
         4.times { print "$it " }
@@ -51,74 +47,49 @@ tasks.register('count') {
 }
 ```
 
-- Executando 
+## Dependência entre tasks
 
-```shell
-gradle upper
-```
-
-### Tasks sequencial
-
-```groovy
+```groovy title="build.gradle"
 tasks.register('taskX') {
     dependsOn 'taskY'
-    doLast {
-        println 'taskX'
-    }
+    doLast { println 'taskX' }
 }
 tasks.register('taskY') {
-    doLast {
-        println 'taskY'
-    }
+    doLast { println 'taskY' }
 }
 ```
 
-- Executando 
+`gradle -q taskX` imprime `taskY` e depois `taskX`.
 
-```shell
-gradle taskX
+## Alterar uma task existente
 
-# mostrar a execução das duas tasks, pois a taskX depende da taskY
-```
+`doFirst` entra no início da lista de ações e `doLast` no fim.
 
-### Alterando conportamento de uma task
-
-```groovy
+```groovy title="build.gradle"
 tasks.register('hello') {
-    doLast { // definie a ordem de execução
-        println 'Hello Earth'
-    }
+    doLast { println 'Hello Earth' }
 }
 tasks.named('hello') {
-    doFirst {  // defini a orde de execução 
-        println 'Hello Venus'
-    }
+    doFirst { println 'Hello Venus' }
 }
 tasks.named('hello') {
-    doLast {
-        println 'Hello Mars'
-    }
+    doLast { println 'Hello Mars' }
 }
 tasks.named('hello') {
-    doLast {
-        println 'Hello Jupiter'
-    }
+    doLast { println 'Hello Jupiter' }
 }
 ```
 
-- Executando 
+Saída esperada de `gradle -q hello`:
 
-```shell
-gradle -q hello
-#saida
-#Olá Vênus
-#Olá terra
-#Olá marte
-#Ola jupiter
+```text
+Hello Venus
+Hello Earth
+Hello Mars
+Hello Jupiter
 ```
 
-https://docs.gradle.org/current/userguide/plugins.html#plugins
- |
-  --> Aplicando plug-ins com o DSL de plug-ins
+## Referências
 
-
+- [Tutorial de tasks (Gradle)](https://docs.gradle.org/current/userguide/tutorial_using_tasks.html)
+- [Aplicando plugins com o plugins DSL](https://docs.gradle.org/current/userguide/plugins.html)

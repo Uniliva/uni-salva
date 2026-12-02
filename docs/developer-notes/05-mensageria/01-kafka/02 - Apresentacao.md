@@ -1,14 +1,9 @@
 ---
-title: Apresentação Kafka
-description: Apresentação em slides sobre Kafka e Spring Boot
+title: "Apresentação Kafka"
+description: "Slides sobre Kafka e Spring Boot para download."
+sidebar_position: 2
+tags: [kafka, slides]
+updated: 2026-12-02
 ---
 
-# Apresentação sobre Apache Kafka
-
-A apresentação está disponível para download diretamente nesta página.
-
-Para abrir no seu computador, faça o download do arquivo abaixo:
-
-- [Baixar apresentação Kafka](/slides/Kafka_Spring_Boot_Blueprint.pptx)
-
-Se o arquivo não abrir automaticamente no seu ambiente, você pode baixar e abrir localmente com o Microsoft PowerPoint ou outro visualizador compatível com .pptx.
+Slides sobre Kafka com Spring Boot: [baixar a apresentação (.pptx)](/slides/Kafka_Spring_Boot_Blueprint.pptx).

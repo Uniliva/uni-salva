@@ -1,56 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap');
+
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Minimal docs look: light overrides on top of the default Docusaurus
+ * (Infima) theme. No custom theme package, no swizzled components.
  */
 
-/* You can override the default Infima variables here. */
-/* :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-} */
-
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-/* [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-} */
-
-
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #e91e63;
-  --ifm-color-primary-dark: #d81b5a;
-  --ifm-color-primary-darker: #c21853;
-  --ifm-color-primary-darkest: #a11545;
-  --ifm-color-primary-light: #ec407a;
-  --ifm-color-primary-lighter: #f06292;
-  --ifm-color-primary-lightest: #f48fb1;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #2563eb;
+  --ifm-color-primary-dark: #1d58d8;
+  --ifm-color-primary-darker: #1b54cd;
+  --ifm-color-primary-darkest: #1644a8;
+  --ifm-color-primary-light: #3b72ee;
+  --ifm-color-primary-lighter: #4a7bef;
+  --ifm-color-primary-lightest: #7199f3;
+
+  /* Prose in Literata (made for long reading); UI and headings in Inter */
+  --ifm-font-family-base: Literata, Georgia, 'Times New Roman', serif;
+  --ui-font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ifm-heading-font-family: var(--ui-font);
+  --ifm-font-family-monospace: 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --ifm-font-size-base: 106.25%;
+  --ifm-font-color-base: #2b2f33;
+  --ifm-background-color: #ffffff;
+  --ifm-line-height-base: 1.75;
+  --ifm-leading-desktop: 1.75;
+  --ifm-spacing-vertical: 1.25rem;
+  --ifm-code-font-size: 90%;
+  --ifm-global-radius: 6px;
+  --ifm-heading-font-weight: 600;
+  --ifm-navbar-shadow: none;
+  --ifm-toc-border-color: transparent;
+  --ifm-menu-color-background-active: transparent;
+  --ifm-menu-color-background-hover: rgba(0, 0, 0, 0.04);
+  --ifm-table-stripe-background: transparent;
+  --ifm-table-border-color: #e5e7eb;
+  --ifm-hr-background-color: #e5e7eb;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.06);
+  --doc-border: #e5e7eb;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #ff4081;
-  --ifm-color-primary-dark: #f50057;
-  --ifm-color-primary-darker: #d0004c;
-  --ifm-color-primary-darkest: #b0003f;
-  --ifm-color-primary-light: #ff80ab;
-  --ifm-color-primary-lighter: #ff94c2;
-  --ifm-color-primary-lightest: #ffb2dd;
-  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.1);
+  --ifm-color-primary: #6b9bff;
+  --ifm-color-primary-dark: #4a85ff;
+  --ifm-color-primary-darker: #3a7aff;
+  --ifm-color-primary-darkest: #0f5bff;
+  --ifm-color-primary-light: #8cb1ff;
+  --ifm-color-primary-lighter: #9cbbff;
+  --ifm-color-primary-lightest: #c2d7ff;
+
+  --ifm-font-color-base: #cfcfd4;
+  --ifm-background-color: #0e0e10;
+  --ifm-background-surface-color: #0e0e10;
+  --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.06);
+  --ifm-table-border-color: #27272a;
+  --ifm-hr-background-color: #27272a;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+  --doc-border: #27272a;
+}
+
+/* Navbar: flat, hairline border */
+.navbar {
+  border-bottom: 1px solid var(--doc-border);
+}
+.navbar__title {
+  font-weight: 600;
+}
+.footer {
+  --ifm-footer-background-color: transparent;
+  --ifm-footer-color: var(--ifm-font-color-secondary);
+  --ifm-footer-title-color: var(--ifm-font-color-base);
+  border-top: 1px solid var(--doc-border);
+}
+
+/* Sidebar: hairline divider, quieter items */
+[class*='docSidebarContainer'],
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--doc-border) !important;
+}
+.menu__link {
+  font-size: 0.9rem;
+  border-radius: var(--ifm-global-radius);
+}
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+}
+
+/* Reading column and headings */
+.theme-doc-markdown {
+  max-width: 46rem;
+}
+.markdown h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+.markdown h2 {
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
+  margin-top: 2.5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--doc-border);
+}
+.markdown h3 {
+  font-size: 1.15rem;
+}
+a {
+  text-decoration: none;
+}
+.markdown a:hover {
+  text-decoration: underline;
+}
+
+/* Code, tables, admonitions: flat with thin borders */
+code {
+  border: 1px solid var(--doc-border);
+  background: transparent;
+}
+pre code {
+  border: 0;
+}
+.prism-code,
+[class*='codeBlockContainer'] {
+  box-shadow: none !important;
+  border: 1px solid var(--doc-border);
+  border-radius: var(--ifm-global-radius);
+}
+table {
+  display: table;
+  width: 100%;
+}
+.alert {
+  box-shadow: none;
+  border: 1px solid var(--doc-border);
+  border-left-width: 3px;
+}
+.card,
+.pagination-nav__link {
+  box-shadow: none;
+  border: 1px solid var(--doc-border);
+}
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+}
+.breadcrumbs__link {
+  background: transparent;
+}
+
+/* Reading comfort */
+.markdown {
+  --ifm-leading: 1.4rem;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+.markdown > p,
+.markdown li {
+  max-width: 68ch;
+}
+.markdown > ul,
+.markdown > ol {
+  margin-bottom: 1.4rem;
+}
+.markdown li + li {
+  margin-top: 0.35rem;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  line-height: 1.3;
+}
+.markdown h1 {
+  margin-bottom: 1.75rem;
+}
+.markdown h3 {
+  margin-top: 2rem;
+}
+.markdown blockquote {
+  border-left: 2px solid var(--doc-border);
+  color: var(--ifm-font-color-secondary, inherit);
+  font-style: italic;
+}
+
+/* UI chrome in the sans face */
+.navbar,
+.menu,
+.table-of-contents,
+.breadcrumbs,
+.pagination-nav,
+.footer,
+.theme-doc-footer,
+.alert,
+table {
+  font-family: var(--ui-font);
+}
+.table-of-contents__link {
+  font-size: 0.82rem;
+}
+.table-of-contents__link--active {
+  font-weight: 500;
+}
+.menu__link {
+  padding: 0.35rem 0.7rem;
+  line-height: 1.45;
+}
+.menu__list .menu__list {
+  border-left: 1px solid var(--doc-border);
+  margin-left: 0.7rem;
+}
+.menu__list .menu__list .menu__link {
+  margin-left: 0;
+}
+
+/* Code: roomier, calmer */
+code {
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+}
+pre code {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  padding: 1rem 1.1rem;
 }

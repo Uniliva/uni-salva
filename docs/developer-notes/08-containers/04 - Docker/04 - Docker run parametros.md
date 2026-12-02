@@ -1,115 +1,76 @@
 ---
-title: 04 - Docker run parametros
+title: "Docker: parâmetros do run"
+description: "Principais opções do docker run: nome, variáveis, portas, modo detach, volumes e link."
+sidebar_position: 5
+tags: [docker, shell]
+updated: 2026-12-02
 ---
 
-----
+:::info Resumo
+Opções do `docker run` que mais uso. Todas vêm **antes** do nome da imagem.
+:::
 
-## Parametros do docker run
+## Nome e modo detach
 
-### Definir nome do container
-
-`--name <nome>`
-
-```shellscript
-docker run -d -p 80:80 --name uniserver  localhost/webserver 
+```shell title="nome e segundo plano"
+# --name define o nome; -d roda em segundo plano e libera o terminal
+docker run -d --name uniserver localhost/webserver
 ```
 
----
+## Variáveis de ambiente
 
-### Definir variáveis de ambiente 
-
--e, --env, --env-file
-
-```shelscript
+```shell title="-e, --env e --env-file"
 docker run -e MYVAR1=123 --env MYVAR2=foo --env-file ./env.list ubuntu bash
 ```
 
-----
+## Portas
 
-### Definir a porta
+Formatos de `-p`:
 
-- Definindo portas
+- `-p <porta-host>:<porta-container>`
+- `-p <porta-host>:<porta-container>/<protocolo>`
+- `-p <ip-host>:<porta-host>:<porta-container>/<protocolo>`
 
- -p < porta-host-hospedeiro>:< porta-host-container>
- -p < porta-host-hospedeiro>:< porta-host-container>/< protocolo>
- -p < ip_maquina_hospedeira>:< porta-host-hospedeiro>:< porta-host-container>/< protocolo>
- 
-
-```shellscript
-#ex
-docker run -d -p 6000:80 --name uniserver  localhost/webserver 
-docker run -d -p 7500:80/udp --name uniserver  localhost/webserver 
-docker run -d -p 192.168.0.1:7500:80/udp --name uniserver  localhost/webserver 
-
-docker run -it --name rabbitmq -p 8080:15672 -p 5672:5672 rabbitmq:3-management
+```shell title="mapear portas"
+docker run -d -p 6000:80 --name uniserver localhost/webserver
+docker run -d -p 7500:80/udp --name uniserver localhost/webserver
+docker run -d -p 192.168.0.1:7500:80/udp --name uniserver localhost/webserver
 ```
 
-- Gerando portas aleatorias deacodo com as portas da imagem
+Com `-P` o Docker publica as portas expostas pela imagem em portas aleatórias do host:
 
-Ue o -P no comando RUN para dizer ao docker que gere portas aleatoramente para as portas do container
-
-```shellscript
-#ex
-docker run -d -P --name uniserver  localhost/webserver 
-
-#use para ver as porta geradas
-docker port uniserver
+```shell title="portas aleatórias"
+docker run -d -P --name uniserver localhost/webserver
+docker port uniserver     # mostra as portas geradas
 ```
 
-vc vera algo mais ou menos assim
+![Saída do docker port mostrando as portas geradas](./_resources/1b04ab418d48ebe013e05e26b2c7f4c2.png)
 
-![](./_resources/1b04ab418d48ebe013e05e26b2c7f4c2.png)
+## Volumes
 
+| Opção                                  | Para quê                                        |
+| -------------------------------------- | ----------------------------------------------- |
+| `-v <caminho-no-container>`            | Cria um volume para o container                 |
+| `-v <caminho-no-host>:<caminho-no-container>` | Monta uma pasta do host no container     |
+| `--volumes-from=<container>`           | Compartilha os volumes de outro container       |
 
+```shell title="exemplos de volume"
+docker run -d --name uniserver -v /opt/web/unisite ubuntu:18.04
+docker run -d --name uniserver -v /opt/web/site/uni:/opt/web/unisite ubuntu:18.04
+docker run -d --name uniserver2 --volumes-from=uniserver ubuntu:18.04
 
----
-
-### Rodar e liberar o terminal
-
--d 
-
-Use a opção -d para rodar detachado
-
----
-
-### Passar o volume para o docker
-
-`-v <path-in-container>`  //serve para criar um volume para o container
-`-v <path_in_host>:<path-in-container>` //serve para linkar uma volume da maquina host no container
-`--volumes-from=<container_name>` //serve para compartilhar um volume
-
-Use a opção -v para um volume ao container
-
-```shellscript
-docker run -d  --name <nome> -v <path-in-container> <image> 
-docker run -d  --name <nome> -v <path_in_host>:<path-in-container> <image> 
-docker run -d  --name <nome> --volumes-from=<container nome> <image> 
-
-
-#ex 
-docker run -d --name uniserver -v /opt/web/unisite  ubuntu:18:04
-docker run -d --name uniserver -v /opt/web/site/uni:/opt/web/unisite  ubuntu:18:04
-docker run -d --name uniserver2 --volumes-from=uniserver  ubuntu:18:04
-
-#use para ter mais informações da montagem, procure por mount
-docker inspect <container_id>
+# detalhes da montagem: procure por "Mounts"
+docker inspect <container>
 ```
 
----
+## Conectar containers (legado)
 
-### Conectar dois container
+`--link <container>:<alias>` liga dois containers: o Docker cria variáveis de ambiente com os dados do container ligado e adiciona o alias na tabela de hosts. Dá para linkar a vários.
 
-Pode se usar a opção **--link** `<nome do container>` para criar uma ligação de rede entre os contêiner
-
-`--link <caontainer_nome ou ID>:<alias_para_container>`
-
-```shellscript
-docker run -d -p <porta-host-hospedeiro>:<porta-host-container> --name <nome> <image> --link <other_container_name>:<alias_para_container>
-#ex
-docker run -d -p 80:80 --name uniserver localhost/webserver --link container_2:servicor_web
+```shell title="--link (antes do nome da imagem)"
+docker run -d -p 80:80 --name uniserver --link container_2:servidor_web localhost/webserver
 ```
 
-- Usar um alias é importante pois o docker criar variáveis de ambiente que indicam as configurações do conteiner listado e adiciona ele na tabelas hosts
-
--É possivel linkar um container a varios outros  
-
+:::warning Legado
+`--link` está depreciado. Use [redes customizadas](./07%20-%20Rede%20no%20docker.md).
+:::

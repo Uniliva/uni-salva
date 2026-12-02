@@ -1,51 +1,48 @@
 ---
-
-title: 02 - Instalando o docker
-updated: 2019-12-09 10:59:28Z
-created: 2019-12-09 09:56:33Z
+title: "Docker: instalação"
+description: "Instalar o Docker no Linux, conferir a versão e liberar o uso sem sudo."
+sidebar_position: 1
+tags: [docker, linux]
+created: 2019-12-09
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+Instala o Docker no Linux pelo script oficial ou pelo gerenciador de pacotes, e libera o uso para o seu usuário.
+:::
 
+## Pré-requisitos
 
+- Processador 64 bits.
+- Kernel 3.8 ou superior (`uname -r`).
 
+## Instalar
 
-## Instalação
-
-Pra instalar o docker no linux entre como root e de o caomando
-
-```shell
-- debian
-curl -fsSl https://get.docker.com// | sh
-ou
-apt-get install docker.io
-
--centos
-yum instal -y docker
+```shell title="script oficial (qualquer distro)"
+curl -fsSL https://get.docker.com | sudo sh
 ```
 
-### Reqisitos de instalação
+```shell title="pelo gerenciador de pacotes"
+# Debian/Ubuntu
+sudo apt-get install docker.io
 
-- Processador 64 bits
-- kernel 3.8 ou superior
-
-```shell
-uname -r
+# CentOS (o pacote oficial é o docker-ce; veja a documentação do Docker)
+sudo yum install -y docker
 ```
 
-### Comando para ver informações
-
-```shell
+```shell title="conferir"
 docker version
 docker info
 ```
 
-### Dando permissão ao usuarios
+## Usar sem sudo
 
-Para dar permissão ao usuario comum ao docker use:
-
-```shell
+```shell title="adicionar o usuário ao grupo docker"
 sudo usermod -aG docker $USER
 ```
 
-É necessario fazer o log out
+É preciso fazer *logout* e login de novo para valer.
+
+## Referências
+
+- [Instalação (Docker Docs)](https://docs.docker.com/engine/install/)

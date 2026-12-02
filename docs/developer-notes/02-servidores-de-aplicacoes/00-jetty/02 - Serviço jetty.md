@@ -1,59 +1,60 @@
 ---
-title: "Configurando como serviço"
-
+title: "Jetty como serviço no Windows"
+description: "Registrar o Jetty como serviço do Windows usando o Apache Commons Daemon (ProcRun)."
+sidebar_position: 2
+tags: [jetty, windows, servico]
+updated: 2026-12-02
 ---
 
+:::info Resumo
+Usa o **Apache Commons Daemon (ProcRun)** para instalar o Jetty como serviço do Windows, que sobe junto com a máquina.
+:::
 
-### Passo 1: Baixar e instalar o  Apache ProcRun.
+## Pré-requisitos
 
-- Faça o download de uma cópia dos binários nativos do Apache ProcRun [aqui](http://www.apache.org/dist/commons/daemon/binaries/).
+- Jetty instalado, veja [Instalando o Jetty](./01%20-%20install%20jetty.md).
+- Binários do ProcRun, baixados em [downloads.apache.org/commons/daemon/binaries](https://downloads.apache.org/commons/daemon/binaries/windows/). Copie `prunmgr.exe` e `prunsrv.exe` para `C:\opt`.
 
-![](assets/2022-11-02-10-39-27-image.png)
+## Criar o serviço
 
-- Descompacte e mova os arquivos **prunmgr.exe** e **prunsrv.exe** para C:\opt
+Crie `C:\opt\install-jetty-service.bat` com o conteúdo abaixo e dê dois cliques para instalar.
 
----
-
-### Passo2: Criar um serviço para o jetty
-
-- dentro de **C:\opt** crie um arquivo com o nome **install-jetty-service.bat** com os valores:
-
-```bat
+```bat title="C:\opt\install-jetty-service.bat"
 @echo off
 set SERVICE_NAME=JettyService
 set JETTY_HOME=C:\opt\jetty
 set JETTY_BASE=C:\opt\nexus-app
-set STOPKEY=secret
+set STOPKEY=<chave-de-parada>
 set STOPPORT=50001
 
 set PR_INSTALL=C:\opt\prunsrv.exe
 
-@REM Service Log Configuration
+@REM Logs do serviço
 set PR_LOGPREFIX=%SERVICE_NAME%
 set PR_LOGPATH=C:\opt\logs
 set PR_STDOUTPUT=auto
 set PR_STDERROR=auto
 set PR_LOGLEVEL=Debug
 
-@REM Path to Java Installation
-set JAVA_HOME=C:\Program Files\Java\jdk1.7.0_45
+@REM Caminho do Java (ajuste para o JDK que você usa)
+set JAVA_HOME=C:\Program Files\Java\<jdk>
 set PR_JVM=%JAVA_HOME%\jre\bin\server\jvm.dll
 set PR_CLASSPATH=%JETTY_HOME%\start.jar;%JAVA_HOME%\lib\tools.jar
 
-@REM JVM Configuration
+@REM Memória da JVM (MB)
 set PR_JVMMS=128
 set PR_JVMMX=512
 set PR_JVMSS=4000
 set PR_JVMOPTIONS=-Duser.dir="%JETTY_BASE%";-Djava.io.tmpdir="C:\opt\temp";-Djetty.home="%JETTY_HOME%";-Djetty.base="%JETTY_BASE%"
-@REM Startup Configuration
-set JETTY_START_CLASS=org.eclipse.jetty.start.Main
 
+@REM Início
+set JETTY_START_CLASS=org.eclipse.jetty.start.Main
 set PR_STARTUP=auto
 set PR_STARTMODE=java
 set PR_STARTCLASS=%JETTY_START_CLASS%
 set PR_STARTPARAMS=STOP.KEY="%STOPKEY%";STOP.PORT=%STOPPORT%
 
-@REM Shutdown Configuration
+@REM Parada
 set PR_STOPMODE=java
 set PR_STOPCLASS=%JETTY_START_CLASS%
 set PR_STOPPARAMS=--stop;STOP.KEY="%STOPKEY%";STOP.PORT=%STOPPORT%;STOP.WAIT=10
@@ -91,9 +92,14 @@ echo The Service "%SERVICE_NAME%" has been installed
 :end
 ```
 
-### Passo 3: Execute
+Depois abra os **Serviços** do Windows (`services.msc`) e inicie o `JettyService`.
 
-> - Depois execute o arquivo, clicando duas vezes no **install-jetty-service.bat**.
-> - Abra o Service Local e inicie o serviço.
+![Serviço JettyService na lista de serviços do Windows](assets/2022-11-02-10-43-58-image.png)
 
-![](assets/2022-11-02-10-43-58-image.png)
+:::warning Versão do Java
+O script original usava JDK 1.7 (`jre\bin\server\jvm.dll` e `tools.jar` só existem até o Java 8). Em JDK 9+ o caminho da `jvm.dll` é `%JAVA_HOME%\bin\server\jvm.dll` e não há `tools.jar`. *Confirmar* conforme o JDK instalado.
+:::
+
+:::tip Pasta de logs
+Crie `C:\opt\logs` antes de iniciar o serviço, para o `PR_LOGPATH` existir.
+:::

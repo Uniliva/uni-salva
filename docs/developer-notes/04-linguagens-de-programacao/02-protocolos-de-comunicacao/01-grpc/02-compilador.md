@@ -1,26 +1,25 @@
 ---
-title: "Compilador local"
-
+title: "gRPC: compilador protobuf"
+description: "Instalar o protoc e gerar código Java a partir de arquivos .proto."
+sidebar_position: 1
+tags: [grpc, protobuf, java]
+updated: 2026-12-02
 ---
 
----
+:::info Resumo
+O `protoc` compila arquivos `.proto` em classes Java.
+:::
 
-### Instalando compilador do protobuf
-
-link: [Como posso instalar o protobuf no ubuntu 12.04?](https://qastack.com.br/ubuntu/532701/how-can-i-install-protobuf-in-ubuntu-12-04)
-
-ou
-
-```shell
-sudo apt-get install libprotobuf-java protobuf-compiler
+```shell title="instalar no Ubuntu/Debian"
+sudo apt install libprotobuf-java protobuf-compiler
+protoc --version
 ```
 
-## Gerando codigo
-
-```shell
-protoc -I=$SRC_DIR --java_out=$DST_DIR $SRC_DIR/<file>.proto
+```shell title="gerar código Java"
+# -I: diretório raiz dos .proto | --java_out: onde o código é gerado
+protoc -I=<pasta-src> --java_out=<pasta-destino> <pasta-src>/<arquivo>.proto
 ```
 
-- I - diretorio raiz do projeto
-- java_out - Diretorio onde vai ser gerado o codigo
-- Diretorio do arquivo proto
+:::tip Maven/Gradle
+Em projeto real normalmente se usa o plugin de protobuf do Maven ou Gradle em vez de rodar o `protoc` na mão. *Confirmar* o plugin do seu projeto.
+:::

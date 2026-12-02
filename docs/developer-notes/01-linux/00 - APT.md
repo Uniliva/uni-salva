@@ -1,173 +1,118 @@
 ---
-title: "00 - APT"
+title: "APT"
+description: "Comandos do APT para instalar, atualizar, travar versões e resolver problemas de pacotes no Debian/Ubuntu."
+sidebar_position: 1
+tags: [linux, apt, ubuntu]
+updated: 2026-12-02
 ---
 
-## Introdução
+:::info Resumo
+**APT** é o gerenciador de pacotes do Debian/Ubuntu. Use `apt` no terminal e `apt-get` em scripts (saída e opções estáveis). `dpkg` é a camada baixa: instala `.deb` local, mas não resolve dependências.
+:::
 
-O APT (Advanced Package Tool) é a interface usada para gerenciar pacotes em sistemas Debian/Ubuntu. Esta nota resume comandos práticos, melhores práticas e soluções para problemas comuns.
+## Comandos do dia a dia
 
-## Onde estão a configuração e caches
-
-- Arquivos de repositórios: `/etc/apt/sources.list` e `/etc/apt/sources.list.d/`
-- Listas baixadas: `/var/lib/apt/lists/`
-- Cache de pacotes: `/var/cache/apt/archives/`
-
-Exemplo:
-
-```shell
-sudo ls -la /var/lib/apt/lists /var/cache/apt/archives /etc/apt/sources.list.d
-```
-
-## Apt vs apt-get vs apt-cache vs dpkg
-
-- `apt` é a interface amigável para humanos (combina funcionalidades de `apt-get` e `apt-cache`).
-- `apt-get` e `apt-cache` são comandos legados, ainda usados em scripts.
-- `dpkg` opera no nível mais baixo (instala pacotes .deb localmente) e não resolve dependências automaticamente.
-
-Use `apt` interativamente e `apt-get` em scripts se precisar de compatibilidade estrita.
-
-## Comandos comuns (exemplos)
-
-- Atualizar listas e sistema:
-
-```shell
+```shell title="atualizar, instalar, remover"
+# Sempre atualize as listas antes de instalar
 sudo apt update
-sudo apt upgrade        # atualiza pacotes instalados
-sudo apt full-upgrade   # permite alterações de dependências (recomenda para upgrades maiores)
+sudo apt upgrade          # atualiza pacotes instalados
+sudo apt full-upgrade     # pode remover pacotes para resolver dependências
+
+sudo apt install <pacote>
+sudo apt remove <pacote>  # mantém arquivos de configuração
+sudo apt purge <pacote>   # remove também as configurações
+sudo apt autoremove       # remove dependências órfãs
 ```
 
-- Instalar / remover:
-
-```shell
-sudo apt install pacote-name         # instala
-sudo apt remove pacote-name          # remove, mantendo arquivos de config
-sudo apt purge pacote-name           # remove e apaga configs
-sudo apt autoremove                  # remove dependências não usadas
+```shell title="pesquisar"
+apt search <termo>
+apt show <pacote>
+apt policy <pacote>           # versões disponíveis e prioridades
+apt-cache depends <pacote>    # do que ele depende
+apt-cache rdepends <pacote>   # quem depende dele
 ```
 
-- Procurar / mostrar informações:
-
-```shell
-apt search termo
-apt show pacote-name
-apt policy pacote-name               # ver prioridades e versões disponíveis
-apt-cache depends pacote-name        # dependências
-apt-cache rdepends pacote-name       # quem depende
+```shell title="limpar cache"
+sudo apt autoclean   # remove só .deb antigos
+sudo apt clean       # remove todo o cache de pacotes
 ```
 
-- Cache / limpeza:
+## Onde ficam os arquivos
 
-```shell
-sudo apt autoclean    # remove .deb antigos do cache
-sudo apt clean        # remove todo o cache de pacotes
+| Caminho                                           | O que é                        |
+| ------------------------------------------------- | ------------------------------ |
+| `/etc/apt/sources.list` e `/etc/apt/sources.list.d/` | Repositórios configurados   |
+| `/var/lib/apt/lists/`                             | Listas de pacotes baixadas     |
+| `/var/cache/apt/archives/`                        | Cache dos `.deb`               |
+
+## Em scripts
+
+Evita perguntas interativas.
+
+```shell title="instalação sem prompt"
+sudo DEBIAN_FRONTEND=noninteractive apt-get -yq install <pacote>
 ```
 
-## Uso em scripts e automação
+## Adicionar repositório com chave
 
-Para evitar prompts interativos em scripts:
+`apt-key` está obsoleto. Guarde a chave em `/usr/share/keyrings/` e referencie com `signed-by`.
 
-```shell
-DEBIAN_FRONTEND=noninteractive sudo apt-get -yq install pacote-name
-```
-
-Evite usar `apt` (interativo) em scripts; prefira `apt-get` quando precisar de opções previsíveis.
-
-## Segurança: chaves e repositórios
-
-- Os repositórios são declarados em `/etc/apt/sources.list` e arquivos em `/etc/apt/sources.list.d/`.
-- `apt-key` está obsoleto; prefira armazenar chaves com `gpg --dearmor` em `/usr/share/keyrings/` e referenciar com `signed-by` na entrada do `sources.list`:
-
-```shell
-curl -fsSL https://repo.example.com/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/example-archive-keyring.gpg
-echo "deb [signed-by=/usr/share/keyrings/example-archive-keyring.gpg] http://repo.example.com/ubuntu stable main" | sudo tee /etc/apt/sources.list.d/example.list
+```shell title="repositório de terceiros"
+curl -fsSL https://<repo>/key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/<nome>.gpg
+echo "deb [signed-by=/usr/share/keyrings/<nome>.gpg] https://<repo>/ubuntu stable main" | sudo tee /etc/apt/sources.list.d/<nome>.list
 sudo apt update
 ```
 
-## Gerenciar versões e 'pinning'
+## Travar versão (hold e pinning)
 
-- Segurar (hold) um pacote para não atualizar:
-
-```shell
-sudo apt-mark hold pacote-name
-sudo apt-mark unhold pacote-name
+```shell title="segurar um pacote"
+sudo apt-mark hold <pacote>     # não atualiza mais
+sudo apt-mark unhold <pacote>
 ```
 
-- Pinning (forçar preferência de versão) via `/etc/apt/preferences.d/` (exemplo):
-
-```
-Package: pacote-name
+```text title="/etc/apt/preferences.d/<pacote>"
+Package: <pacote>
 Pin: version 1.2.3-1
 Pin-Priority: 1001
 ```
 
-## Resolução de problemas comuns
+## Resolvendo problemas
 
-- Pacote quebrado / dependências faltando:
-
-```shell
+```shell title="pacote quebrado ou dependência faltando"
 sudo apt --fix-broken install
 sudo dpkg --configure -a
-sudo apt-get -f install
 ```
 
-- Trava de apt/dpkg (locks): não remova arquivos sem entender o processo. Primeiro verifique se há um processo em execução:
+Erro de *lock* (`Could not get lock`): primeiro veja se há outro apt/dpkg rodando.
 
-```shell
-ps aux | egrep "apt|dpkg"
+```shell title="quem está segurando o lock"
+ps aux | grep -E "apt|dpkg"
 sudo lsof /var/lib/dpkg/lock-frontend /var/lib/apt/lists/lock /var/cache/apt/archives/lock
 ```
 
-Se for um timer de atualização automática (`apt-daily.service`), espere ou desative temporariamente:
+Se for a atualização automática, espere ou pare os serviços:
 
-```shell
-sudo systemctl stop apt-daily.service apt-daily.timer
-sudo systemctl stop apt-daily-upgrade.timer apt-daily-upgrade.service
+```shell title="parar atualização automática"
+sudo systemctl stop apt-daily.service apt-daily.timer apt-daily-upgrade.service apt-daily-upgrade.timer
 ```
 
-Como última opção, se tiver certeza, e nenhum processo estiver usando os locks, remova-os e reconfigure:
+:::warning Remover lock à força
+Só como último caso, com certeza de que nenhum processo usa os locks. Fazer isso com o apt ativo pode corromper a base do dpkg.
 
 ```shell
 sudo rm /var/lib/dpkg/lock-frontend /var/lib/apt/lists/lock /var/cache/apt/archives/lock
 sudo dpkg --configure -a
-sudo apt update
 ```
+:::
 
--- Atenção: remover locks pode corromper a base de dados se um processo ainda estiver ativo.
+## Atualizações de segurança automáticas
 
-## Atualizações automáticas (security)
-
-Para habilitar atualizações de segurança automaticamente instale e configure `unattended-upgrades`:
-
-```shell
+```shell title="unattended-upgrades"
 sudo apt install unattended-upgrades apt-listchanges
 sudo dpkg-reconfigure --priority=low unattended-upgrades
 ```
 
-## Boas práticas
-
-- Sempre `sudo apt update` antes de instalar.
-- Use `apt full-upgrade` com cuidado (pode remover pacotes para satisfazer dependências).
-- Revise novas chaves/PPAs antes de adicioná-los.
-- Em servidores, prefira atualizações de segurança automáticas para pacotes críticos.
-
-## Resumo rápido de comandos
-
-```
-sudo apt update
-sudo apt upgrade
-sudo apt full-upgrade
-sudo apt install pacote
-sudo apt remove pacote
-sudo apt purge pacote
-sudo apt autoremove
-sudo apt autoclean
-sudo apt clean
-sudo apt --fix-broken install
-sudo dpkg --configure -a
-sudo apt-mark hold pacote
-```
-
 ## Referências
 
-- Documentação oficial APT: https://wiki.debian.org/apt
-- Man pages: `man apt`, `man apt-get`, `man sources.list`
+- [Debian Wiki: Apt](https://wiki.debian.org/Apt)
+- `man apt`, `man apt-get`, `man sources.list`

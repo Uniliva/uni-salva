@@ -1,86 +1,56 @@
 ---
-title: 1 - Anotações
+title: "Jackson: anotações"
+description: "Anotações mais usadas do Jackson para serializar, desserializar e controlar propriedades JSON em Java."
+sidebar_position: 4
+tags: [java, jackson, json]
+updated: 2026-12-02
 ---
 
-### Jackson Serialization Annotations
+:::info Resumo
+Colinha das anotações do **Jackson** agrupadas por uso: serialização, desserialização, inclusão de propriedades e gerais. Baseado no guia da [Baeldung](https://www.baeldung.com/jackson-annotations).
+:::
 
----
+## Serialização
 
-#### @JsonRawValue
+### `@JsonRawValue`
 
-A anotação @JsonRawValue pode instruir Jackson a serializar uma propriedade exatamente como está.
+Serializa o conteúdo do campo como JSON cru, sem aspas/escape.
 
 ```java
 public class RawBean {
     public String name;
- 
+
     @JsonRawValue
-    public String json;
+    public String json;     // ex.: new RawBean("My bean", "{\"attr\":false}")
 }
 ```
 
-A saída de serializar a entidade é:
+Saída esperada:
 
 ```json
-{
-    "name":"My bean",
-    "json":{
-        "attr":false
-    }
-}
+{ "name": "My bean", "json": { "attr": false } }
 ```
-----
 
-#### @JsonValue
+### `@JsonValue`
 
-@JsonValue indica um método único que a biblioteca usará para serializar toda a instância.
-
-Por exemplo, em uma enumeração, anotamos o getName com @JsonValue para que qualquer uma dessas entidades seja serializada por meio de seu nome:
+Um único método que serializa a instância inteira (útil em enums).
 
 ```java
 public enum TypeEnumWithValue {
     TYPE1(1, "Type A"), TYPE2(2, "Type 2");
- 
+
     private Integer id;
     private String name;
- 
-    // standard constructors
- 
+    // construtor padrão
+
     @JsonValue
-    public String getName() {
-        return name;
-    }
+    public String getName() { return name; }
 }
 ```
 
+### `@JsonRootName`
 
----
-
-#### @JsonRootName
-
-A anotação @JsonRootName é usada - se o agrupamento estiver ativado - para especificar o nome do wrapper raiz a ser usado.
-
-- Serializar significa que, em vez de serializar um Usuário para algo como:
-
-```json
-{
-    "id": 1,
-    "name": "John"
-}
-```
-
-- Vai ser serializado assim:
-
-```json
-{
-    "User": {
-        "id": 1,
-        "name": "John"
-    }
-}
-```
-
-Então, vejamos um exemplo - vamos usar a anotação @JsonRootName para indicar o nome dessa entidade potencial do wrapper:
+Envolve o objeto em um nome raiz. Só funciona com `WRAP_ROOT_VALUE` habilitado.
 
 ```java
 @JsonRootName(value = "user")
@@ -88,144 +58,102 @@ public class UserWithRoot {
     public int id;
     public String name;
 }
+
+// habilitar no ObjectMapper
+new ObjectMapper().enable(SerializationFeature.WRAP_ROOT_VALUE);
 ```
 
+Saída esperada:
 
----
+```json
+{ "user": { "id": 1, "name": "John" } }
+```
 
-#### @JsonSerialize
+### `@JsonSerialize`
 
-@JsonSerialize indica um serializador personalizado para usar ao serealizar a entidade.
+Usa um serializador personalizado.
 
 ```java
 public class EventWithSerializer {
     public String name;
- 
+
     @JsonSerialize(using = CustomDateSerializer.class)
     public Date eventDate;
 }
 ```
 
-ver mais em: https://www.baeldung.com/jackson-annotations
+## Desserialização
 
-----
-----
+### `@JsonCreator` e `@JsonProperty`
 
-### Jackson Deserialization Annotations
-
-----
-
-#### @JsonCreator
-
-Podemos usar a anotação @JsonCreator para ajustar o construtor / fábrica usado na desserialização.
-
-É muito útil quando precisamos desserializar algum JSON que não corresponde exatamente à entidade de destino que precisamos obter.
-
-Vamos ver um exemplo; digamos que precisamos desserializar o seguinte JSON:
-
-```json
-{
-    "id":1,
-    "theName":"My bean"
-}
-```
-
-No entanto, não existe o campo **theName** em nossa entidade de destino - há apenas um campo de **nome**.
-
-Agora, não queremos alterar a própria entidade - precisamos apenas de um pouco mais de controle sobre o processo de desserialização - anotando o construtor com **@JsonCreator** e usando a anotação **@JsonProperty** também:
+Escolhem o construtor usado ao desserializar; úteis quando o JSON não bate com a classe. Aqui o JSON tem `theName`, mas a classe tem `name`.
 
 ```java
 public class BeanWithCreator {
     public int id;
     public String name;
- 
+
     @JsonCreator
     public BeanWithCreator(
-      @JsonProperty("id") int id, 
-      @JsonProperty("theName") String name
-      ) {
+            @JsonProperty("id") int id,
+            @JsonProperty("theName") String name) {
         this.id = id;
         this.name = name;
     }
 }
 ```
 
-----
+```json
+{ "id": 1, "theName": "My bean" }
+```
 
-#### @JacksonInject
+### `@JacksonInject`
 
-@JacksonInject indica que uma propriedade obterá seu valor da injeção e não dos dados JSON.
+O valor vem de injeção e não do JSON.
 
 ```java
 public class BeanWithInject {
     @JacksonInject
     public int id;
-     
     public String name;
 }
+
+String json = "{\"name\":\"My bean\"}";
+InjectableValues inject = new InjectableValues.Std().addValue(int.class, 1);
+BeanWithInject bean = new ObjectMapper().reader(inject)
+    .forType(BeanWithInject.class)
+    .readValue(json);
+// bean.name = "My bean", bean.id = 1
 ```
 
-E aqui está como isso funciona:
+### `@JsonDeserialize`
+
+Usa um desserializador personalizado.
 
 ```java
-@Test
-public void whenDeserializingUsingJsonInject_thenCorrect()
-  throws IOException {
-  
-    String json = "{\"name\":\"My bean\"}";
-     
-    InjectableValues inject = new InjectableValues.Std()
-      .addValue(int.class, 1);
-    BeanWithInject bean = new ObjectMapper().reader(inject)
-      .forType(BeanWithInject.class)
-      .readValue(json);
-     
-    assertEquals("My bean", bean.name);
-    assertEquals(1, bean.id);
-}
-```
-
-----
-
-#### @JsonDeserialize
-
-@JsonDeserialize indica o uso de um desserializador personalizado.
-
-```java
-public class EventWithSerializer {
+public class EventWithDeserializer {
     public String name;
- 
+
     @JsonDeserialize(using = CustomDateDeserializer.class)
     public Date eventDate;
 }
 ```
 
-----
+### `@JsonAlias`
 
-#### @JsonAlias
-
-O @JsonAlias ​​define um ou mais nomes alternativos para uma propriedade durante a desserialização.
+Nomes alternativos aceitos na leitura.
 
 ```java
 public class AliasBean {
     @JsonAlias({ "fName", "f_name" })
-    private String firstName;   
+    private String firstName;
     private String lastName;
 }
 ```
 
----
----
+## Inclusão de propriedades
 
-###  Jackson Property Inclusion Annotations
-
----
-
-#### @JsonIgnoreProperties
-
-@JsonIgnoreProperties é uma anotação em nível de classe que marca uma propriedade ou uma lista de propriedades que Jackson ignorará
-
-```java
+```java title="@JsonIgnoreProperties (classe): ignora campos pelo nome"
 @JsonIgnoreProperties({ "id" })
 public class BeanWithIgnore {
     public int id;
@@ -233,32 +161,19 @@ public class BeanWithIgnore {
 }
 ```
 
----
-
-#### @JsonIgnore
-
-A anotação @JsonIgnore é usada para marcar uma propriedade a ser ignorada no nível do campo.
-
-```java
+```java title="@JsonIgnore (campo)"
 public class BeanWithIgnore {
     @JsonIgnore
     public int id;
- 
     public String name;
 }
 ```
 
----
-
-#### @JsonIgnoreType
-
-@JsonIgnoreType marca todas as propriedades de um tipo anotado para serem ignoradas.
-
-```java
+```java title="@JsonIgnoreType: ignora todas as propriedades desse tipo"
 public class User {
     public int id;
     public Name name;
- 
+
     @JsonIgnoreType
     public static class Name {
         public String firstName;
@@ -267,13 +182,7 @@ public class User {
 }
 ```
 
----
-
-#### @JsonInclude
-
-Podemos usar @JsonInclude para excluir propriedades com valores vazios / nulos / padrão.
-
-```java
+```java title="@JsonInclude: exclui nulos, vazios ou padrão"
 @JsonInclude(Include.NON_NULL)
 public class MyBean {
     public int id;
@@ -281,100 +190,71 @@ public class MyBean {
 }
 ```
 
-----
-----
+## Gerais
 
-### Jackson General Annotations
+### `@JsonProperty`
 
-
-#### @JsonProperty
-
-Podemos adicionar a anotação @JsonProperty para indicar o nome da propriedade em JSON.
-
-Vamos usar @JsonProperty para serializar / desserializar o nome da propriedade quando estivermos lidando com getters e setters não padrão:
+Define o nome da propriedade no JSON, útil com getters e setters fora do padrão.
 
 ```java
 public class MyBean {
     public int id;
     private String name;
- 
+
     @JsonProperty("name")
-    public void setTheName(String name) {
-        this.name = name;
-    }
- 
+    public void setTheName(String name) { this.name = name; }
+
     @JsonProperty("name")
-    public String getTheName() {
-        return name;
-    }
+    public String getTheName() { return name; }
 }
 ```
 
----
+### `@JsonFormat`
 
-#### @JsonFormat
-
-A anotação @JsonFormat especifica um formato ao serializar valores de Data / Hora.
+Formato de datas/horas.
 
 ```java
 public class EventWithFormat {
     public String name;
- 
-    @JsonFormat(
-      shape = JsonFormat.Shape.STRING,
-      pattern = "dd-MM-yyyy hh:mm:ss")
+
+    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd-MM-yyyy hh:mm:ss")
     public Date eventDate;
 }
 ```
 
----
+### `@JsonManagedReference` e `@JsonBackReference`
 
-#### @JsonManagedReference, @JsonBackReference
-
-As anotações @JsonManagedReference e @JsonBackReference podem lidar com relacionamentos pai / filho e contornar loops.
-
-No exemplo a seguir - usamos @JsonManagedReference e @JsonBackReference para serializar nossa entidade ItemWithRef:
+Resolvem relação pai/filho e evitam loop infinito: o lado *managed* é serializado e o lado *back* é omitido.
 
 ```java
 public class ItemWithRef {
     public int id;
     public String itemName;
- 
+
     @JsonManagedReference
     public UserWithRef owner;
 }
-```
 
-Nossa entidade UserWithRef:
-
-```java
 public class UserWithRef {
     public int id;
     public String name;
- 
+
     @JsonBackReference
     public List<ItemWithRef> userItems;
 }
 ```
 
----
----
+## Anotação customizada
 
-###  Custom Jackson Annotation
-
-A seguir, vamos ver como criar uma anotação personalizada de Jackson. Podemos fazer uso da anotação @JacksonAnnotationsInside:
+`@JacksonAnnotationsInside` agrupa várias anotações em uma só.
 
 ```java
 @Retention(RetentionPolicy.RUNTIME)
-    @JacksonAnnotationsInside
-    @JsonInclude(Include.NON_NULL)
-    @JsonPropertyOrder({ "name", "id", "dateCreated" })
-    public @interface CustomAnnotation {}
-```
+@JacksonAnnotationsInside
+@JsonInclude(Include.NON_NULL)
+@JsonPropertyOrder({ "name", "id", "dateCreated" })
+public @interface CustomAnnotation {}
 
-Agora, se usarmos a nova anotação em uma entidade:
-
-```java
 @CustomAnnotation
 public class BeanWithCustomAnnotation {
     public int id;
@@ -383,28 +263,8 @@ public class BeanWithCustomAnnotation {
 }
 ```
 
-Teste
+Com `new BeanWithCustomAnnotation(1, "My bean", null)`, a saída esperada é:
 
-```java
-@Test
-public void whenSerializingUsingCustomAnnotation_thenCorrect()
-  throws JsonProcessingException {
-    BeanWithCustomAnnotation bean 
-      = new BeanWithCustomAnnotation(1, "My bean", null);
- 
-    String result = new ObjectMapper().writeValueAsString(bean);
- 
-    assertThat(result, containsString("My bean"));
-    assertThat(result, containsString("1"));
-    assertThat(result, not(containsString("dateCreated")));
-}
-```
-
-saida
-
-```java
-{
-    "name":"My bean",
-    "id":1
-}
+```json
+{ "name": "My bean", "id": 1 }
 ```

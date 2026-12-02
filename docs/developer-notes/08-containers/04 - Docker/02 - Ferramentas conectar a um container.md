@@ -1,31 +1,21 @@
 ---
-
-title: 02 - Ferramentas conectar a um container
-updated: 2020-01-27 09:47:34Z
-created: 2020-01-27 09:36:57Z
+title: "Docker: nsenter e exec"
+description: "Entrar em um container com nsenter ou docker exec."
+sidebar_position: 3
+tags: [docker, shell]
+created: 2020-01-27
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+Para rodar comandos Linux que a imagem reduzida não tem, entre no namespace do container com `nsenter` ou use `docker exec`. Sair com `exit` não encerra o container.
+:::
 
-
-
-
-[[toc]]
-
----
-
-### NSENTER 
-
-Permite que executes comando linux que talvez não tenha ma imagem reduzida do docker.
-
-```shell
-nsenter -m -u -n -i -t <PID> /bin/bash
+```shell title="nsenter (usa o PID do processo do container)"
+PID=$(docker inspect -f '{{.State.Pid}}' <container>)
+sudo nsenter -m -u -n -i -t $PID /bin/bash
 ```
 
-Vc pode usar em alternativa ao item acima o comando:
-
-```shell
-docker exec <container-id> /bin/bash
+```shell title="alternativa: docker exec"
+docker exec -it <container> /bin/bash
 ```
-
-Para ambos executar o comando exit ele não encerra o container.

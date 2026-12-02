@@ -1,335 +1,139 @@
 ---
-title: "Arch"
+title: "Instalando o Arch Linux"
+description: "Passo a passo de instalação do Arch Linux em UEFI com GRUB e GNOME."
+sidebar_position: 4
+tags: [linux, arch]
+updated: 2026-12-02
 ---
 
+:::info Resumo
+Instalação manual do Arch em UEFI: particionar, instalar a base, configurar sistema, GRUB e GNOME. Os nomes de disco (`/dev/sda1` etc.) são do meu exemplo; confira os seus com `lsblk`.
+:::
 
-## Documentação
+:::warning Apaga dados
+Particionar e formatar destrói o conteúdo do disco. Confirme o disco com `lsblk` antes.
+:::
 
-link: https://wiki.archlinux.org/index.php/Installation_guide
+## Preparar o live
 
-* * *
-
-## Instalação
-
-Inicie o archlinux e:
-
-- Sete o teclado
-
-```shell
+```shell title="teclado e rede"
 loadkeys br-abnt2
-```
-
-- Verifique se vc tem conexão de rede
-
-```shell
 ip link
-
-ping google.com.br
+ping -c 3 archlinux.org
 ```
 
-- Caso você tenha Wi-Fi:
+Wi-Fi (o antigo `wifi-menu` não existe mais no live atual; use `iwctl`):
 
-```shell
-wifi-menu
+```shell title="wi-fi com iwctl"
+iwctl
+# dentro do prompt:
+#   station <wlan0> scan
+#   station <wlan0> get-networks
+#   station <wlan0> connect <rede>
 ```
 
-> Abre um diálogo simples de escaneamento de rede, permitindo que você selecione com o teclado a rede desejada, digite a senha e pronto.
+## Particionar e formatar
 
-* * *
-
-- Particionamendo do disco
-
->  Use o comando para iniciar o particionamento do disco
-
-```shell
-# Para listar as partições existentes
- lsblk 
-fdisk -l 
-
-# Para cira novas partições GPT, para a partição /dev/sda
+```shell title="particionamento GPT"
+lsblk
 cfdisk /dev/sda
 ```
 
-| **Partição**                | **Tipo de partirção** | **Sugestão de tamanho** | **Ponto de montagem** |
-| --------------------------- | --------------------- | ----------------------- | --------------------- |
-| /dev/efi\_system\_partition | EFI system partition  | 500MB                   | /mnt/boot             |
-| /dev/*swap_partition*       | Linux swap            | 2G                      | \[SWAP\]              |
-| /dev/root_partition         | Linux x86-64 root (/) | O resto                 | /mnt                  |
+| Partição       | Tipo            | Tamanho sugerido | Montagem    |
+| -------------- | --------------- | ---------------- | ----------- |
+| `/dev/sda1`    | EFI System      | 500 MB           | `/mnt/boot/efi` |
+| `/dev/sda2`    | Linux swap      | 2 GB             | `[SWAP]`    |
+| `/dev/sda3`    | Linux root (/)  | o resto          | `/mnt`      |
 
-### Formatando o disco
-
-- Patição de boot (não fiz isso) 
-
-```shell
-#mkfs.fat -F32 /dev/boot_partition
+```shell title="formatar e montar"
 mkfs.fat -F32 /dev/sda1
-```
-
-- **Partição de SWAP**
-
-```shell
-# mkswap /dev/swap_partition
 mkswap /dev/sda2
-```
+mkfs.ext4 /dev/sda3
 
-- **Partição de do filesystem**
-
-```shell
-# mkfs.ext4 /dev/root_partition
-mkfs.ext4 
 mount /dev/sda3 /mnt
-```
-
-* * *
-
-## Pontos de montagem
-
-- **Partição do filesystem**
-
-```shell
-# mount /dev/root_partition/mnt
-mount /dev/sda3 /mnt
-
-mkdir /mnt/home
-mkdir /mnt/boot
-mkdir /mnt/boot/efi
-```
-
-- **Partição de boot**
-
-```shell
-# mount /dev/boot_partition/mnt
+mkdir -p /mnt/boot/efi
 mount /dev/sda1 /mnt/boot/efi
+swapon /dev/sda2
 ```
 
-- **Habilitando Swap**
+## Instalar a base
 
-```shell
-# swapon /dev/swap_partition
-swapon  /dev/sda2
-```
-
-* * *
-
-## instalando o arch linux
-
-```shell
+```shell title="pacstrap e fstab"
 pacstrap /mnt base linux linux-firmware
-```
-
-Isso pode demorar um tempinho, vá tomar um chá
-
-* * *
-
-## Gerando tabela FSTAB
-
-Vamos gerar a nossa tabela FSTAB, que vai dizer para o sistema onde estão montadas cada uma das partições, faremos isso usando este comando:
-
-```shell
-# Cria a tabela do fstab
-genfstab -U -p /mnt >> /mnt/etc/fstab
-
-# mostra o conteudo da tabela fstab
-cat  /mnt/etc/fstab
-```
-
-Esse “-U” ali “no meio da turma” é para que seja usados os IDs dos discos no FSTAB, ao invés dos rótulos
-
-* * *
-
-## Alterando para o sistema instalado
-
-```shell
+# -U usa UUID dos discos em vez de rótulos
+genfstab -U /mnt >> /mnt/etc/fstab
+cat /mnt/etc/fstab
 arch-chroot /mnt
 ```
 
-Uma vez logado no seu sistema (repare que o terminal mudou de aparência), tudo o que você fizer agora, ficará em definitivo no seu Arch Linux.
+Dali em diante os comandos rodam dentro do sistema novo.
 
-* * *
+## Configurar o sistema
 
-## Alterando a data e hora
-
-Para alterar ajustar o fuso horario precisamos criar um link simbolivo
-
-```shell
-# ln -sf /usr/share/zoneinfo/Região/Cidade /etc/localtime
-
-Ex:
+```shell title="fuso, relógio e idioma"
 ln -sf /usr/share/zoneinfo/America/Sao_Paulo /etc/localtime
-```
-
-- Sincronizar o relógio com as informações da BIOS
-
-```shell
 hwclock --systohc
-```
 
-- Validando
-
-```shell
-date
-```
-
-* * *
-
-## Configurar o idioma do sistema
-
-- Instalando o nano
-
-```shell
 pacman -S nano
-```
-
-Para alterar para português
-
-- descomente a linha “pt_BR.UTF-8 UTF-8”
-
-```shell
+# descomente "pt_BR.UTF-8 UTF-8" em /etc/locale.gen
 nano /etc/locale.gen
-```
-
-- Gere o arquivo
-
-```shell
 locale-gen
+echo LANG=pt_BR.UTF-8 > /etc/locale.conf
+echo KEYMAP=br-abnt2 > /etc/vconsole.conf
 ```
 
-- Atualize a linguagem
-
-```shell
-echo LANG=pt_BR.UTF-8 >> /etc/locale.conf
+```shell title="hostname e hosts"
+echo <hostname> > /etc/hostname
 ```
 
-- Configure o teclado
-
-```shell
-echo KEYMAP=br-abnt2 >> /etc/vconsole.conf
+```text title="/etc/hosts"
+127.0.0.1   localhost
+::1         localhost
+127.0.1.1   <hostname>.localdomain   <hostname>
 ```
 
-* * *
-
-## Configurar Sistema
-
-### Nome da maquina
-
-- Nome da maquina (Pode ser qualquer nome)
-
-```shell
-# coloquei uni_arch
-nano /etc/hostname
+```shell title="senha do root, usuário e sudo"
+passwd                                          # senha do root
+useradd -m -g users -G wheel <usuario>
+passwd <usuario>
+pacman -S sudo
+EDITOR=nano visudo                              # adicione: <usuario> ALL=(ALL) ALL
 ```
 
-Porem vc deve adicionalos na tabela hosts
-
-- Atualizando tabela hosts
-
-```shell
-nano /etc/hosts
-
-# ADD
-127.0.0.1      localhost.localdomain            localhost
-::1            localhost.localdomain            localhost
-127.0.1.1      uni_arch.localdomain                uni_arch
+```shell title="pacotes úteis"
+pacman -S dosfstools os-prober mtools networkmanager network-manager-applet wpa_supplicant wireless_tools dialog
+systemctl enable NetworkManager
 ```
 
-### senha do usuario root
+:::tip Em VM
+Em máquina virtual dá para usar a rede do próprio systemd (`systemd-networkd` e `systemd-resolved` já vêm no pacote `systemd`) e `iwd` para Wi-Fi, em vez do NetworkManager. *Confirmar* a configuração de rede escolhida, porque o texto original só listava os pacotes.
+:::
 
-- Digite o comando
+## Bootloader (GRUB, UEFI)
 
-```shell
-passwd
-```
-
-senha: unisenha
-
-* * *
-
-### Criando usuarios
-
-- Digite os comandos abaixo
-
-```shell
-# useradd -m -g users -G wheel nome_desejado_para_o_usuario
-useradd -m -g users -G wheel uni_user
-```
-
-* * *
-
-### Instalando pacotes uteis
-
-- Use o comando
-
-```shell
-# pacman -S dosfstools os-prober mtools network-manager-applet networkmanager wpa_supplicant wireless_tools dialog sudo
-
-# na vm
-pacman -S dosfstools os-prober mtools  systemd-networkd, systemd-resolved iwd  sudo
-```
-
-* * *
-
-### Adicionando usuario ao sudores
-
-- é preciso adicionar o seu usuário dentro do arquivo “sudoers”:
-
-```shell
-nano /etc/sudoers
-```
-
-- Ao final do arquivo adicione “USER_NAME ALL=(ALL) ALL”, por exemplo:
-
-```shell
-uni_user ALL=(ALL) ALL
-```
-
-* * *
-
-## Configurando a o GRUB - UEFI
-
-```shell
-pacman -S grub-efi-x86_64 efibootmgr
+```shell title="instalar o GRUB"
+pacman -S grub efibootmgr
 grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=arch_grub --recheck
-cp /usr/share/locale/en@quot/LC_MESSAGES/grub.mo /boot/grub/locale/en.mo
-```
-
-- E por fim, vamos gerar o arquivo de configurações do Boot:
-
-```shell
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
-Chegamos ao final da instalação padrão, digite “exit” ou pressione “Ctrl+D” e use o comando “reboot” para reiniciar o computador, remova o pen drive da máquina.
+Depois: `exit`, `reboot` e remova o pendrive.
 
-* * *
+## Interface gráfica
 
-# Instalando aplicações
-
-- Xorg
-
-```shell
+```shell title="Xorg e GNOME"
 pacman -Sy
-pacman -S xorg-server
-```
-
-- Placa de video virtual box
-
-```shell
-pacman -S virtualbox-guest-utils virtualbox-guest-modules-arch mesa mesa-libgl
-```
-
-- Gnome
-
-```shell
-pacman -S gnome gnome-terminal nautilus gnome-tweaks gnome-control-center gnome-backgrounds adwaita-icon-theme
-pacman -S firefox 
+pacman -S xorg-server gnome gnome-terminal nautilus gnome-tweaks gnome-control-center gnome-backgrounds adwaita-icon-theme firefox
 systemctl enable gdm
 ```
 
----
+```shell title="VirtualBox (só se for VM)"
+pacman -S virtualbox-guest-utils mesa
+```
 
-## Documentação
+## Referências
 
-- https://diolinux.com.br/linux/arch-linux/como-instalar-arch-linux-tutorial-iniciantes.html
-- [https://wiki.archlinux.org/index.php/Installation\_guide\_(Português)](https://wiki.archlinux.org/index.php/Installation_guide_%28Portugu%C3%AAs%29 "https://wiki.archlinux.org/index.php/Installation_guide_(Portugu%C3%AAs)")
-- [https://wiki.archlinux.org/index.php/General\_recommendations\_(Português)](https://wiki.archlinux.org/index.php/General_recommendations_%28Portugu%C3%AAs%29 "https://wiki.archlinux.org/index.php/General_recommendations_(Portugu%C3%AAs)")
-- https://wiki.archlinux.org/index.php/GRUB#Installation
+- [Guia de instalação (Arch Wiki)](https://wiki.archlinux.org/title/Installation_guide_(Portugu%C3%AAs))
+- [Recomendações gerais (Arch Wiki)](https://wiki.archlinux.org/title/General_recommendations_(Portugu%C3%AAs))
+- [GRUB (Arch Wiki)](https://wiki.archlinux.org/title/GRUB)
+- [Tutorial Diolinux](https://diolinux.com.br/linux/arch-linux/como-instalar-arch-linux-tutorial-iniciantes.html)

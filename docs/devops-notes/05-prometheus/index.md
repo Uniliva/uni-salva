@@ -1,151 +1,195 @@
 ---
-title: "📈 Prometheus"
+title: "Prometheus"
+description: "Conceitos, arquitetura, tipos de métrica e PromQL do Prometheus, com um laboratório em Docker Compose."
+sidebar_position: 1
+tags: [prometheus, observabilidade, monitoramento]
+updated: 2026-12-02
 ---
 
+:::info Resumo
+**Prometheus** é um toolkit *open source* de **monitoramento** e **alerta** baseado em métricas. Ele coleta (*scrape*) métricas expostas por HTTP, guarda em um banco de séries temporais e permite consultar com PromQL, normalmente com dashboards no [Grafana](../04-grafana/index.md).
+:::
 
-### Conceito iniciais
+## Quando usar
 
-> - Trabalha com metricas e alertas para monitorar sistemas.
-> - Toolkit de **monitoramento** e **alerta** de sistema **open sourc**e.
-> - Criado pela **SoundCloud**, Agora faz parte da **Cloud Native Computer Foundation**.
-> - Captura e armazenamena dados em formatos dimensionais.
-> - Tem coletas poderosas com o PromQL.
-> - Usado em conjunto com o **Grafana**.
-> - Tem diversas soluções para integrações.
+- Monitorar aplicações, bancos de dados e servidores com métricas numéricas.
+- Disparar alertas quando uma métrica passa de um limite.
 
+## Pré-requisitos
 
+- Docker e Docker Compose para o laboratório desta nota.
 
----
+## Conceitos-chave
 
-### Dinâmica de funcionamento
+- Criado pela **SoundCloud**; hoje faz parte da **Cloud Native Computer Foundation** (CNCF).
+- Captura e armazena dados em formato dimensional (métrica + *labels*).
+- Consultas poderosas com a **PromQL**.
+- Usado em conjunto com o **Grafana** e tem diversas integrações.
 
-![Como funciona](./assets/7c7f3c71c42ef4d7043f61bfd5b6c9767f308b8c.png)
+### Pull x Push
 
+![Como funciona o Prometheus: servidor busca métricas nos alvos](./assets/7c7f3c71c42ef4d7043f61bfd5b6c9767f308b8c.png)
 
-há duas forma de funcionamento:
+Há duas formas de funcionamento:
 
-- Sistema baseado em Pull.
+- **Baseado em pull** (o que o Prometheus usa):
+  - O Prometheus busca (*scrape*) as métricas na aplicação, via **HTTP**.
+  - A aplicação deve expor um endpoint `/metrics` no formato do Prometheus.
+  - Configuram-se **targets** (alvos) para coletar de tempos em tempos.
+  - Consegue coletar métricas de aplicação, banco de dados e sistema operacional. Para isso existem bibliotecas cliente (SDKs) e **exporters**.
+- **Baseado em push**:
+  - A aplicação envia os dados para o serviço de monitoramento.
+  - É o modelo mais comum na stack **ELK** (via Beats/Logstash).
+  - No Prometheus, o *push* só existe para casos especiais, pelo **Pushgateway**.
 
-  - Um agente do **serviço de monitoramento** recupera os dados da **aplicação**.
-  - Muito usado com a **Stack do ELK**.
+:::note Correção
+Na primeira versão desta nota eu tinha trocado os dois: o Prometheus é *pull*, não *push*.
+:::
 
-- Sistema baseado em Push.
+### Exporters
 
-  - A **aplicação** envia os dados para um agente do **serviço de monitoramento**.
-  - Modelo usado pelo **Prometheus**.
-  - Recupera metricas via **http**. a aplicação deve disponibilizar uma endpoint **/metrics** no formato do Prometheus.
-  - Configura-se **targets** para recuperar de tempos em tempos.
-  - Consegue recuperar metricas de aplicação , banco de dados, sistemas operacionais. Para isso existe um conjunto de SDK e **exports** para isso.
+- Fornecem um endpoint de coleta de métricas para aplicações, sistemas operacionais e bancos de dados.
+- Servem de intermediário para a coleta (o Prometheus não precisa entender o sistema de origem).
 
-- **Exports**
+<img src="https://rtfm.co.ua/wp-content/uploads/2023/02/prom-exporter-2.png" alt="Fluxo de um exporter customizado em Python expondo métricas para o Prometheus" />
 
-  <img src="https://rtfm.co.ua/wp-content/uploads/2023/02/prom-exporter-2.png" alt="Prometheus: Building a Custom Prometheus Exporter in Python" />
+## Arquitetura do Prometheus
 
-  - Fornece um **endpoint** de coleta de **metricas** para **aplicações**, **sistemas operacionais** e **banco de dados**.
-  - Serve como **intermediário** para a coleta de metricas.
-
-
-
----
-
-### Arquitetura do Prometheus
-
-![Prometheus architecture](https://prometheus.io/assets/architecture.png)
-
-Na arquitetura do **Prometheus temos**:
+![Arquitetura do Prometheus](https://prometheus.io/assets/architecture.png)
 
 - **Prometheus server**
-  - **Retrival** - Componente que **orquesta** o processo de recebimento de metricas e o armazenamento na base de adados
-  - **TSDB** - Base de dados do tipo de serie de tempos (**timeseries** database).
-  - **Http Server** - Servidor de web, onde fica exporto **endpoints** para recuperar as metricas salvas e as metricas do proprio **Prometheus**.
+  - **Retrieval**: componente que orquestra a coleta de métricas e o armazenamento na base de dados.
+  - **TSDB**: base de dados de séries temporais (*time series database*).
+  - **HTTP server**: servidor web onde ficam os endpoints para consultar as métricas salvas e as do próprio Prometheus.
 - **Service discovery**
-  - Em arquiteturas de **microserviços** pode haver varias instâncias para o **prometheus** monitorar, por isso o **Retrival** tem a capacidade de se conectar a services discoverys para descobrir quais instancias ele deve recuperar as **metricas**.
-- **PushGateway**
-  - Serve para agrupar as **metricas de varias** soluções em um só lugar para se recuperado pelo **prometheus**.
-  - Usado em serviços que executam em **janelas de execução variadas** e que encerram após isso, nesse caso ao executar esses serviços envias as **metricas** para esse **push gateway** que armazena **temporariamente** para o **prometheus**.
+  - Em microsserviços há várias instâncias para monitorar; o *Retrieval* se conecta a mecanismos de *service discovery* para descobrir quais instâncias coletar.
+- **Pushgateway**
+  - Agrupa métricas de várias soluções em um só lugar para o Prometheus recuperar.
+  - Usado em serviços de execução curta (*jobs*) que encerram logo: eles enviam as métricas ao Pushgateway, que as guarda temporariamente.
 - **Prometheus targets**
-  - São os **endpoints** de metricas dos serviços que o **prometheus** vai realizar pull (scraping) de tempos em tempos através **Retrival** .
-- **Alert manager**
-  - Permite configurar **thresholds** e **ações** (alertas) para as metricas.
-  - Recebe atualização das metricas de **tempos em tempos** do prometheus.
-  - Pode executar **ações (alertas)** como enviar **e-mails** ou acionar outros **serviços de notificação.**
+  - Endpoints de métricas dos serviços que o Prometheus coleta de tempos em tempos.
+- **Alertmanager**
+  - Permite configurar limites (*thresholds*) e ações (alertas) para as métricas.
+  - As regras de alerta são avaliadas pelo Prometheus, que envia os alertas ao Alertmanager.
+  - Pode enviar e-mails ou acionar outros serviços de notificação.
 - **PromQL**
-  - Permite executar **querys** com as metricas através da **Prometheus Web UI** ou do **Grafana**.
-  - Usando o **Http Server** explicado anteriormente.
+  - Permite consultar as métricas pela Prometheus Web UI ou pelo Grafana, usando o HTTP server.
 - **Grafana**
-  - Sistema que permite montar **dashboards** com as métricas coletadas pelo **prometheus**.
-  - Realiza queries usando o **PromQL** no **Http Server** do prometheus para recuperar as métricas.
+  - Monta dashboards com as métricas coletadas, consultando em PromQL o HTTP server do Prometheus.
 
+```mermaid
+flowchart LR
+    T[Targets e exporters] -- scrape /metrics --> S[Prometheus server]
+    J[Jobs curtos] -- push --> PG[Pushgateway] -- scrape --> S
+    SD[Service discovery] --> S
+    S --> DB[(TSDB)]
+    S -- alertas --> AM[Alertmanager] --> N[E-mail e outros]
+    G[Grafana] -- PromQL --> S
+```
 
+## Trabalhando com dados
 
----
+- Armazenamento em **TSDB** (*time series database*): os dados mudam conforme o tempo.
+- Usa **labels** para adicionar propriedades às métricas.
+- É otimizado para esse caso, o que melhora a performance.
+- Dados antigos passam por compactação para liberar armazenamento.
 
-### Trabalhando com dados
+:::note Confirmar
+Eu tinha anotado que dados antigos ficam "menos precisos" por causa da compressão. Pelo que sei, a compactação do TSDB do Prometheus não perde precisão e ele não faz *downsampling* sozinho (isso é feito por ferramentas como Thanos). Também há retenção por tempo/tamanho (padrão de 15 dias, *confirmar* na versão em uso).
+:::
 
-- Armazenamento
-  - **TSDB** (Time Series Database).
-  - Os dados mudam conforme o tempo.
-  - Trabalha com **label** para adicionar propriedades a métricas.
-  - **Otimizado** para esse caso, o que melhora a **performance**.
-  - Para dados mais **antigos** há um **compressão** para liberar armazenamento, por isso talvez não sejam tão precisos.
+## Tipos de métricas
 
+![Tipos de métricas do Prometheus](assets/metric-type-image.png)
 
+- **Counter**: contador, só aumenta (e zera se o processo reinicia).
+  - Ex.: quantidade de visitas, de erros, de cliques.
+- **Gauge**: varia com o tempo; pode subir, descer ou estabilizar.
+  - Ex.: uso de CPU e memória, usuários ativos.
+- **Histogram**: distribuição de frequência em faixas (*buckets*), baseada em amostras.
+  - A aplicação (cliente) conta as observações nos buckets; os percentis são calculados depois no Prometheus, com `histogram_quantile`.
+- **Summary**: também distribuição de frequência, parecido com o histogram.
+  - Os percentis (*quantiles*) são calculados no cliente e expostos prontos; não dá para agregá-los entre instâncias.
 
----
+:::note Correção
+Antes eu tinha anotado que, no *summary*, quem calcula a distribuição é o Prometheus. Pelo que entendo é o contrário (histogram calcula no servidor, summary no cliente); *confirmar* na [doc oficial](https://prometheus.io/docs/concepts/metric_types/).
+:::
 
-### Tipos de métricas
+## PromQL
 
-![Tipos metricas](assets/metric-type-image.png)
+**PromQL** (*Prometheus Query Language*) é a "SQL do Prometheus", usada para consultar os dados.
 
-- **Counter** - é um **contador**, tem o valor **incremental**, sempre aumenta.
-  - Quantidade de visitas, erros, clique em um botão.
-- **Gauge** - é uma métrica que varia com o tempo. pode aumentar, diminuir ou estabilizar.
-  - Uso de cpu, de memoria. Quantidade de usuários ativos.
-- **Histogram** - é uma métrica que permite a distribuição de frequência.
-  - Baseado em amostra, possível agregar valores baseados nas propriedades.
-  - Quem gerar o histograma é o cliente.
-- **Summary** - é uma métrica que permite a distribuição de frequência.
-  - Similar ao **histogram**, porém nessa quem calcula a distribuição é o **prometheus**.
-  - Retorna os dados mais brutos para o **prometheus** e ali se cria a distribuição de frequência.
+```text title="exemplos de consultas"
+# Alvos que estão no ar (1) ou fora (0)
+up
 
+# Requisições por segundo nos últimos 5 minutos, por job
+sum by (job) (rate(http_requests_total[5m]))
 
+# Percentil 95 a partir de um histogram
+histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))
+```
 
----
+## Treinando
 
-### PromQL
+O laboratório está em `treinando/` (Prometheus + Grafana, com o Prometheus já cadastrado como datasource).
 
-- Prometheus query language. (SQL do **prometheus**).
-- Usado para consultar dados no **prometheus**.
+```shell title="subir o laboratório"
+cd treinando
 
+# A senha do admin do Grafana vem de uma variável (defina a sua)
+export GRAFANA_ADMIN_PASSWORD=<senha-do-grafana>
 
+# Sobe os containers
+docker compose up -d
 
----
-###  Treinando
+# Logs do Prometheus
+docker compose logs -f prometheus
+```
 
-- Acesse a pasta *treinando*
+- Prometheus: `http://localhost:9090`
+- Grafana: `http://localhost:3000` (usuário `admin`)
 
-- De os comando abaixo para subir o prometheus.
+O **node-exporter** (métricas da máquina) está comentado no `docker-compose.yml` e o job `node` também no `prometheus.yml`. Para usá-lo, descomente os dois e rode:
 
-- ```shell
-  # Para subir os container
-  docker-compose up -d
-  
-  # Para ver os logs do prometheus
-  docker-compose logs -f prometheus
-  
-  # Para ver os logs do node export
-  docker-compose logs -f node-exporter
-   
-  ```
+```shell title="logs do node-exporter (depois de descomentar)"
+docker compose logs -f node-exporter
+```
 
+```yaml title="prometheus/prometheus.yml"
+global:
+  scrape_interval: 1m
 
+scrape_configs:
+  - job_name: 'prometheus'
+    scrape_interval: 1m
+    static_configs:
+      - targets: ['localhost:9090']
 
+  # - job_name: 'node'
+  #   static_configs:
+  #     - targets: ['node-exporter:9100']
+```
 
+```yaml title="grafana/datasource.yml"
+apiVersion: 1
 
-continuar -> https://prometheus.io/docs/concepts/metric_types/
+datasources:
+- name: Prometheus
+  type: prometheus
+  url: http://prometheus:9090
+  isDefault: true
+  access: proxy
+  editable: true
+```
 
+## Dicas e armadilhas
 
+- No Compose, o Grafana alcança o Prometheus pelo nome do serviço (`http://prometheus:9090`), não por `localhost`.
+- O campo `version` do `docker-compose.yml` está obsoleto no Compose v2, por isso foi removido.
+- Próximo passo: dashboards com Grafana (a fazer).
 
----
+## Referências
 
-### Dashboards com Grafana
+- [Tipos de métricas](https://prometheus.io/docs/concepts/metric_types/)
+- [Documentação do Prometheus](https://prometheus.io/docs/introduction/overview/)

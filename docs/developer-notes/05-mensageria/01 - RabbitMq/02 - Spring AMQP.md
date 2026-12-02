@@ -1,21 +1,19 @@
 ---
-
-title: 02 - Spring AMQP
-updated: 2020-08-04 10:21:27Z
-created: 2020-08-04 10:01:54Z
+title: "RabbitMQ: Spring AMQP"
+description: "Exemplos de producer e consumer com Spring AMQP: uso simples, configuração Java e Spring Boot."
+sidebar_position: 3
+tags: [rabbitmq, spring, java]
+created: 2020-08-04
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+Exemplos de uso do **Spring AMQP** para declarar uma fila, enviar e receber mensagens no RabbitMQ.
+:::
 
+## Dependência
 
-
-[[toc]]
-
---
-
-## Dependencia
-
-```
+```xml title="pom.xml"
 <dependency>
   <groupId>org.springframework.amqp</groupId>
   <artifactId>spring-rabbit</artifactId>
@@ -23,41 +21,26 @@ created: 2020-08-04 10:01:54Z
 </dependency>
 ```
 
-## importes 
+:::tip Versão
+`2.2.9.RELEASE` é de 2020. *Confirmar* a versão atual. Com Spring Boot, o starter `spring-boot-starter-amqp` já traz tudo e dispensa a configuração manual.
+:::
 
-```
-import org.springframework.amqp.core.AmqpAdmin;
-import org.springframework.amqp.core.AmqpTemplate;
-import org.springframework.amqp.core.Queue;
-import org.springframework.amqp.rabbit.connection.CachingConnectionFactory;
-import org.springframework.amqp.rabbit.connection.ConnectionFactory;
-import org.springframework.amqp.rabbit.core.RabbitAdmin;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
-```
+## Exemplo simples
 
-### Exemplo simples em java
-
-```
+```java title="sem Spring"
 ConnectionFactory connectionFactory = new CachingConnectionFactory();
 AmqpAdmin admin = new RabbitAdmin(connectionFactory);
-admin.declareQueue(new Queue("myqueue"));
+admin.declareQueue(new Queue("myqueue"));        // cria a fila
 AmqpTemplate template = new RabbitTemplate(connectionFactory);
-template.convertAndSend("myqueue", "foo");
-String foo = (String) template.receiveAndConvert("myqueue");
+template.convertAndSend("myqueue", "foo");       // envia
+String foo = (String) template.receiveAndConvert("myqueue");  // recebe
 ```
 
-### Com configuração Java
+Imports usados: `org.springframework.amqp.core.{AmqpAdmin, AmqpTemplate, Queue}` e `org.springframework.amqp.rabbit.connection.{CachingConnectionFactory, ConnectionFactory}` e `org.springframework.amqp.rabbit.core.{RabbitAdmin, RabbitTemplate}`.
 
+## Com configuração Java
 
-```
-ApplicationContext context =
-    new AnnotationConfigApplicationContext(RabbitConfiguration.class);
-AmqpTemplate template = context.getBean(AmqpTemplate.class);
-template.convertAndSend("myqueue", "foo");
-String foo = (String) template.receiveAndConvert("myqueue");
-
-........
-
+```java title="RabbitConfiguration.java"
 @Configuration
 public class RabbitConfiguration {
 
@@ -78,16 +61,21 @@ public class RabbitConfiguration {
 
     @Bean
     public Queue myQueue() {
-       return new Queue("myqueue");
+        return new Queue("myqueue");
     }
 }
 ```
 
-
-### Com a configuração automática de inicialização do Spring
-
-
+```java title="usando o template"
+ApplicationContext context = new AnnotationConfigApplicationContext(RabbitConfiguration.class);
+AmqpTemplate template = context.getBean(AmqpTemplate.class);
+template.convertAndSend("myqueue", "foo");
+String foo = (String) template.receiveAndConvert("myqueue");
 ```
+
+## Com Spring Boot (autoconfiguração)
+
+```java title="Application.java"
 @SpringBootApplication
 public class Application {
 
@@ -95,6 +83,7 @@ public class Application {
         SpringApplication.run(Application.class, args);
     }
 
+    // envia uma mensagem na inicialização
     @Bean
     public ApplicationRunner runner(AmqpTemplate template) {
         return args -> template.convertAndSend("myqueue", "foo");
@@ -105,13 +94,14 @@ public class Application {
         return new Queue("myqueue");
     }
 
+    // consumer: chamado a cada mensagem da fila
     @RabbitListener(queues = "myqueue")
     public void listen(String in) {
         System.out.println(in);
     }
-
 }
 ```
 
+## Referências
 
-4.1.2 Gerenciamento de Conexão e Recursos
+- [Spring AMQP: documentação](https://docs.spring.io/spring-amqp/reference/)

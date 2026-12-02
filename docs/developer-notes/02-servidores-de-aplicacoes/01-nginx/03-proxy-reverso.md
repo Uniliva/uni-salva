@@ -1,55 +1,42 @@
 ---
-title: "Proxy reverso"
-
+title: "Nginx: proxy reverso"
+description: "Configurar o Nginx como proxy reverso repassando requisições para outro servidor."
+sidebar_position: 3
+tags: [nginx, proxy]
+updated: 2026-12-02
 ---
 
----
+:::info Resumo
+O **proxy reverso** recebe a requisição no Nginx e repassa para um servidor de destino (`proxy_pass`).
+:::
 
-- 1º Desabilite o Default Virtual Host
+```mermaid
+flowchart LR
+    C[Cliente] -->|porta 80| N[Nginx<br/>proxy_pass]
+    N --> S1[Servidor de destino]
+```
 
-```shell
+O cliente só conversa com o Nginx; quem atende de verdade é o servidor de destino.
+
+```shell title="1. desativar o site padrão"
 sudo unlink /etc/nginx/sites-enabled/default
 ```
 
-- 2º Crie o Proxy Reverso Nginx
-
-```shell
-# Criando arquivo
-touch etc/nginx/sites-available/reverse-proxy.conf
-
-
-# Edite 
-code etc/nginx/sites-available/reverse-proxy.conf
-# sudo nano etc/nginx/sites-available/reverse-proxy.conf
-
-
-# Adicione 
-
+```nginx title="/etc/nginx/sites-available/reverse-proxy.conf"
 server {
     listen 80;
-    location / {
-        proxy_pass http://192.x.x.2; # redireciona o que vem para esse ip
-    }
 
+    location / {
+        # tudo que chega aqui vai para o destino
+        proxy_pass http://<ip-ou-host-destino>;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
 }
 ```
 
-- 3º Ative a configuração
-
-```shell
+```shell title="2. ativar, validar e reiniciar"
 sudo ln -s /etc/nginx/sites-available/reverse-proxy.conf /etc/nginx/sites-enabled/reverse-proxy.conf
-```
-
-- 4º  Teste o Nginx o Proxy Reverso Nginx
-
-```shell
-service nginx configtest
-```
-
-- 5º Reinicie o serviço
-
-```shell
-systemctl restart nginx
-# ou
-sudo service nginx restart
+sudo nginx -t        # substitui o antigo "service nginx configtest"
+sudo systemctl restart nginx
 ```

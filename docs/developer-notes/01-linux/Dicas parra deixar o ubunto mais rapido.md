@@ -1,142 +1,98 @@
 ---
-title: Dicas para deixar o Ubuntu mais rápido
+title: "Dicas para deixar o Ubuntu mais rápido"
+description: "Checklist de limpeza, serviços, swap, TRIM e logs para melhorar boot e responsividade no Ubuntu."
+sidebar_position: 5
+tags: [linux, ubuntu, performance]
+updated: 2026-12-02
 ---
----
 
-Este documento reúne dicas práticas para melhorar a responsividade e o tempo de inicialização do Ubuntu (ou distribuições baseadas em Debian). Algumas operações podem alterar o comportamento do sistema: faça backup, teste em uma VM ou leia as notas antes de aplicar em um servidor/PC de produção.
+:::info Resumo
+Checklist de comandos para acelerar o boot e a responsividade do Ubuntu/Debian. Faça backup e teste antes de aplicar em produção.
+:::
 
-## 1 — Limpeza básica de pacotes e cache
+## Checklist rápido
 
-```shell
-sudo apt update
-sudo apt upgrade -y
-sudo apt autoremove --purge -y
-sudo apt autoclean
-```
-
-Remover pacotes não usados e limpar cache libera espaço e pode reduzir I/O em discos lentos.
-
-## 2 — Analisar tempo de boot e serviços pesados
-
-```shell
-systemd-analyze blame        # lista serviços por tempo de inicialização
-systemd-analyze critical-chain
-```
-
-Desative serviços desnecessários:
-
-```shell
-sudo systemctl disable --now nome-do-servico.service
-```
-
-Verifique unidades habilitadas:
-
-```shell
-systemctl list-unit-files --state=enabled
-```
-
-## 3 — Otimizações de swap / memórias (swappiness & zram)
-
-Reduzir `swappiness` evita que o kernel troque tão cedo:
-
-```shell
+```shell title="tudo de uma vez"
+sudo apt update && sudo apt upgrade -y
+sudo apt autoremove --purge -y && sudo apt autoclean
+sudo systemctl enable --now fstrim.timer         # só em SSD
 sudo sysctl vm.swappiness=10
-# persistente
+sudo journalctl --vacuum-time=2weeks
+```
+
+## Detalhes
+
+### Boot e serviços
+
+```shell title="o que atrasa o boot"
+systemd-analyze blame
+systemd-analyze critical-chain
+systemctl list-unit-files --state=enabled
+sudo systemctl disable --now <servico>.service   # ex.: bluetooth, se não usar
+```
+
+### Swap e memória
+
+`swappiness` baixo faz o kernel usar a RAM por mais tempo antes de trocar para o disco. `zram` cria swap comprimido em RAM (bom para pouca memória).
+
+```shell title="swappiness persistente"
 echo 'vm.swappiness=10' | sudo tee /etc/sysctl.d/99-swappiness.conf
+sudo sysctl --system
 ```
 
-`zram` cria swap comprimido em RAM — útil em máquinas com pouca memória:
-
-```shell
+```shell title="zram"
 sudo apt install zram-tools -y
-# em algumas distros o serviço ativa automaticamente; verifique a documentação da sua distro
 ```
 
-## 4 — TRIM (SSD) e tuning de disco
+### SSD (TRIM)
 
-Ative TRIM periódico para SSDs:
-
-```shell
+```shell title="TRIM"
 sudo systemctl enable --now fstrim.timer
-# executar manualmente
-sudo fstrim -v /
+sudo fstrim -v /      # executa agora
 ```
 
-## 5 — Limpar logs do journal
+### Logs do journal
 
-```shell
+```shell title="limitar logs antigos"
 sudo journalctl --vacuum-size=200M
 sudo journalctl --vacuum-time=2weeks
 ```
 
-Isto reduz uso de disco por logs antigos.
+### Preload
 
-## 6 — Preload / preload-like
-
-O `preload` tenta acelerar o carregamento de aplicações mais usadas:
-
-```shell
+```shell title="preload"
 sudo apt install preload -y
-sudo systemctl enable --now preload
 ```
 
-Nem sempre traz ganhos perceptíveis; teste se funciona no seu fluxo.
+O ganho nem sempre é perceptível; teste no seu uso.
 
-## 7 — rsync / backup incremental (melhora I/O em sincronizações)
+### Desktop GNOME
 
-Use `rsync -avP --delete` para espelhar diretórios de forma eficiente e retomável.
-
-```shell
-rsync -avP --delete /origem/ usuario@host:/destino/
-```
-
-## 8 — Desativar efeitos visuais (desktop) e apps de inicialização
-
-- Em GNOME: desative animações via `gsettings`:
-
-```shell
+```shell title="desligar animações"
 gsettings set org.gnome.desktop.interface enable-animations false
 ```
 
-- Remova aplicativos de inicialização desnecessários: `gnome-session-properties` ou remover arquivos em `~/.config/autostart/`.
+Apps de inicialização: `gnome-session-properties` ou arquivos em `~/.config/autostart/`.
 
-## 9 — Power / CPU tuning (laptops)
+### Notebook (energia)
 
-Instale `tlp` e `powertop` para gerenciamento de energia:
-
-```shell
+```shell title="tlp e powertop"
 sudo apt install tlp powertop -y
 sudo systemctl enable --now tlp
-sudo powertop --auto-tune   # recomenda alterações temporárias
+sudo powertop --auto-tune     # ajustes temporários
 ```
 
-## 10 — Limpar espaço e arquivos grandes
+### Espaço em disco
 
-```shell
-ncdu /                # precisa instalar ncdu
+```shell title="achar o que ocupa espaço"
 sudo apt install ncdu -y
+ncdu /
 ```
 
-## 11 — Outras recomendações úteis
+## Dicas e armadilhas
 
-- Atualize drivers gráficos (NVIDIA/AMD) se necessário; drivers corretos melhoram desempenho de GPU.
-- Use desktops mais leves (XFCE, LXQt) em máquinas antigas.
-- Desabilite `tracker` / indexing se não usar busca de arquivos.
-- Evite remover `snap`/`flatpak` se depender de pacotes instalados por eles; remova com cautela.
-
-## 12 — Exemplo rápido: checklist para acelerar uma máquina
-
-```shell
-sudo apt update && sudo apt upgrade -y
-sudo apt autoremove --purge -y && sudo apt autoclean
-sudo systemctl disable --now bluetooth.service   # exemplo, se não usar bluetooth
-sudo systemctl enable --now fstrim.timer
-sudo sysctl vm.swappiness=10
-sudo journalctl --vacuum-time=2weeks
-```
-
-## Avisos e boas práticas
-
-- Faça backup antes de mudanças significativas.
-- Teste alterações em VM antes de aplicar em produção.
-- Alguns pacotes/serviços dependem de outros; verifique dependências antes de desabilitar serviços.
+- Drivers gráficos corretos (NVIDIA/AMD) melhoram o desempenho de GPU.
+- Em máquina antiga, use um desktop leve (XFCE, LXQt).
+- Desligue o `tracker` (indexação) se não usa a busca de arquivos.
+- Cuidado ao remover `snap`/`flatpak` se você depende de apps instalados por eles.
+- Antes de desativar um serviço, veja se outro depende dele.

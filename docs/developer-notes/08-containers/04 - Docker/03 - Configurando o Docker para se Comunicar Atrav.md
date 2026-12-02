@@ -1,14 +1,17 @@
 ---
-
-title: 03 - Configurando o Docker para se Comunicar Através da Rede
-updated: 2019-12-09 11:15:40Z
-created: 2019-12-09 11:14:59Z
+title: "Docker: daemon pela rede"
+description: "Links para configurar o daemon do Docker (dockerd) para comunicação pela rede."
+sidebar_position: 4
+tags: [docker, rede]
+created: 2019-12-09
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::note Nota incompleta
+Esta nota tinha só os links abaixo, sem os passos. *Pendente:* documentar como expor o daemon por TCP (flag `-H` do `dockerd` ou chave `hosts` no `daemon.json`) e proteger com TLS.
+:::
 
+## Referências
 
-
-https://www.udemy.com/course/docker-do-zero-a-maestria-conteinerizacao-desmistificada/learn/lecture/16271688#overview
-
-https://docs.docker.com/engine/reference/commandline/dockerd/
+- [Documentação do dockerd](https://docs.docker.com/reference/cli/dockerd/)
+- [Curso Docker do Zero à Maestria (Udemy)](https://www.udemy.com/course/docker-do-zero-a-maestria-conteinerizacao-desmistificada/)

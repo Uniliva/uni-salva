@@ -1,66 +1,31 @@
 ---
-
-title: 09 -  Salvar imagem do docker
-updated: 2020-02-16 21:37:07Z
-created: 2020-01-29 09:16:17Z
+title: "Docker: publicar no Docker Hub"
+description: "Criar tag, fazer login e dar push de uma imagem para o Docker Hub, e baixá-la em outra máquina."
+sidebar_position: 11
+tags: [docker, dockerhub]
+created: 2020-01-29
+updated: 2026-12-02
 ---
 
-<!-- TODO: revisar -->
+:::info Resumo
+Publica uma imagem no **Docker Hub** para usá-la em outras máquinas. Antes, crie um repositório para a imagem no Docker Hub.
+:::
 
-
-
-
-### Crie um repositorio
-
-- Vá ate o docker hub e crie um repositório para a imagem do projeto.
-
----
-### Crie uma tag
-
-Caso seu projeto não tenha, você pode criar uma tag usando:
-
-```shellscript
-docker tag local-image:tagname user-docker-hub/new-repo:tagname
-
-#ex:
-docker tag uni-helo-world:0.1 uniliva/uni-hello-world:1.0
-```
-
----
-
-### Faça login no docker hub
-
-```shellscript
+```shell title="tag, login e push"
+docker tag <imagem-local>:<tag> <usuario>/<repositorio>:<tag>
 docker login
+docker push <usuario>/<repositorio>:<tag>
+
+# exemplo
+docker tag uni-helo-world:0.1 uniliva/uni-hello-world:1.0
+docker push uniliva/uni-hello-world:1.0
 ```
 
----
-
-### Dê um push da sua imagem
-
-```shellscript
-docker push user-docker-hub/image
-
-#ex:
-docker push uniliva/uni-hello-world
-```
-
----
-
-## Faça o dowload de sua nova imagem
-
-Acesso outro host e use:
-
-```shellscript
+```shell title="baixar e executar em outro host"
 docker pull uniliva/uni-hello-world:1.0
-
-#execute com:
-
 docker run uniliva/uni-hello-world:1.0
 ```
 
-<br/>
-
-:::danger
-É necessario informar a versão da imagem
+:::warning Informe a versão
+Sem a tag, o `push` e o `pull` usam `latest`. Informe a versão sempre.
 :::
