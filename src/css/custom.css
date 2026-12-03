@@ -220,3 +220,164 @@ pre code {
   line-height: 1.65;
   padding: 1rem 1.1rem;
 }
+
+/* ---------- Impressão / exportar PDF ---------- */
+@media print {
+  /* Orientação e margens: ajuste aqui */
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+
+  /* Remove limites de largura/altura do layout para não cortar texto */
+  html,
+  body,
+  #__docusaurus,
+  .main-wrapper,
+  [class*='docsWrapper'],
+  [class*='docRoot'],
+  [class*='docMainContainer'],
+  [class*='docItemWrapper'] {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+  .row {
+    display: block !important;
+    margin: 0 !important;
+  }
+  .col {
+    max-width: none !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  article,
+  .theme-doc-markdown,
+  .markdown {
+    max-width: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Interface do site */
+  .navbar,
+  .theme-doc-sidebar-container,
+  .theme-doc-toc-desktop,
+  .theme-doc-toc-mobile,
+  .theme-doc-breadcrumbs,
+  .theme-doc-footer,
+  .pagination-nav,
+  .footer,
+  .theme-edit-this-page,
+  .theme-last-updated,
+  .hash-link,
+  .clean-btn,
+  .no-print,
+  [class*='announcementBar'],
+  [class*='backToTopButton'] {
+    display: none !important;
+  }
+
+  /* Tema claro e conteúdo em largura total */
+  :root,
+  html[data-theme='dark'] {
+    --ifm-background-color: #fff !important;
+    --ifm-font-color-base: #000 !important;
+    color-scheme: light;
+  }
+  body,
+  [class*='docMainContainer'],
+  [class*='docItemCol'],
+  .main-wrapper {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .container,
+  [class*='docItemCol'],
+  [class*='docItemContainer'] {
+    max-width: 100% !important;
+    width: 100% !important;
+    flex: 0 0 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Cores e fundos (destaque de sintaxe) preservados */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Quebras de página */
+  h1, h2, h3, h4 {
+    break-after: avoid;
+  }
+  /* Blocos longos podem quebrar entre páginas; pequenos tentam ficar inteiros */
+  table, img, svg, blockquote, .admonition {
+    break-inside: avoid;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  .markdown p,
+  .markdown ul,
+  .markdown ol,
+  .markdown li {
+    max-width: none !important;
+    width: auto !important;
+  }
+  [class*='codeBlockContainer'],
+  [class*='codeBlockContent'],
+  [class*='codeBlock'] pre {
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+    box-shadow: none !important;
+  }
+  pre,
+  pre code,
+  [class*='codeBlockLines'] {
+    white-space: pre-wrap !important;
+    word-break: break-word;
+    overflow: visible !important;
+    break-inside: auto;
+  }
+  [class*='codeLine'] {
+    break-inside: avoid;
+  }
+  [class*='buttonGroup'] {
+    display: none !important;
+  }
+  table {
+    width: 100%;
+    font-size: 0.85em;
+  }
+  img, svg {
+    max-width: 100% !important;
+    height: auto;
+  }
+
+  /* Conteúdo recolhido deve aparecer */
+  details > *:not(summary) {
+    display: block !important;
+  }
+}
+
+/* Medição da altura para a página contínua (espelha as regras de impressão) */
+html.print-measure pre,
+html.print-measure pre code,
+html.print-measure [class*='codeBlockLines'] {
+  white-space: pre-wrap !important;
+  word-break: break-word;
+  overflow: visible !important;
+}
+html.print-measure [class*='codeBlockContent'],
+html.print-measure [class*='codeBlock'] pre {
+  max-height: none !important;
+}
