@@ -382,39 +382,54 @@ html.print-measure [class*='codeBlock'] pre {
   max-height: none !important;
 }
 
-/* Modo foco: esconde sidebar e sumário, centraliza e alarga a leitura */
-#focus-mode-toggle,
-#sepia-toggle {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 100;
-  display: none;
+/* Botões de leitura (sépia e modo foco) na navbar */
+#reading-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-right: 0.25rem;
+}
+.reading-tool {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 2rem;
+  height: 2rem;
   padding: 0;
-  border: 1px solid var(--doc-border);
-  border-radius: 10px;
-  background: var(--ifm-background-color);
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   color: var(--ifm-font-color-base);
   cursor: pointer;
   opacity: 0.75;
-  transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
-#focus-mode-toggle:hover,
-#focus-mode-toggle:focus-visible,
-#focus-mode-toggle[aria-pressed='true'],
-#sepia-toggle:hover,
-#sepia-toggle:focus-visible,
-#sepia-toggle[aria-pressed='true'] {
+.reading-tool:hover,
+.reading-tool:focus-visible {
   opacity: 1;
-  border-color: var(--ifm-color-primary);
+  background: var(--ifm-menu-color-background-hover);
+}
+.reading-tool[aria-pressed='true'] {
+  opacity: 1;
   color: var(--ifm-color-primary);
 }
+/* Ícone do sépia sempre na cor sépia */
+#sepia-toggle {
+  color: #a0662b;
+}
+#sepia-toggle[aria-pressed='true'] {
+  color: #8a4b14;
+  background: rgba(160, 102, 43, 0.15);
+}
+/* Foco só em páginas de docs e telas largas (no celular o menu já é recolhido); sépia só no tema claro */
+#focus-mode-toggle {
+  display: none;
+}
+html[data-theme='dark'] #sepia-toggle {
+  display: none;
+}
 @media (min-width: 997px) {
-  html[data-docs-layout="1"] #focus-mode-toggle {
+  html[data-docs-layout='1'] #focus-mode-toggle {
     display: inline-flex;
   }
   html[data-focus-mode="1"] .theme-doc-sidebar-container {
@@ -428,30 +443,28 @@ html.print-measure [class*='codeBlock'] pre {
   html[data-focus-mode="1"] .theme-doc-toc-desktop {
     display: none;
   }
-  html[data-focus-mode="1"] .theme-doc-markdown,
-  html[data-focus-mode="1"] [class*='docItemContainer'] > article {
-    max-width: 50rem;
-    margin-left: auto;
-    margin-right: auto;
+  /* Modo foco: conteúdo em ~80% da largura da tela */
+  html[data-focus-mode="1"] [class*='docMainContainer'] {
+    max-width: 100%;
+    width: 100%;
+    flex-grow: 1;
+  }
+  html[data-focus-mode="1"] [class*='docMainContainer'] .container {
+    max-width: none;
   }
   html[data-focus-mode="1"] [class*='docItemContainer'] {
-    max-width: 56rem;
+    width: 80vw;
+    max-width: 80vw;
     margin-left: auto;
     margin-right: auto;
   }
-}
-
-/* Botão sépia: ao lado do modo foco; só faz sentido no tema claro */
-#sepia-toggle {
-  right: 3.5rem;
-  display: inline-flex;
-}
-html[data-theme='dark'] #sepia-toggle {
-  display: none;
-}
-@media (max-width: 996px) {
-  #sepia-toggle {
-    right: 1rem;
+  html[data-focus-mode="1"] .theme-doc-markdown,
+  html[data-focus-mode="1"] [class*='docItemContainer'] > article {
+    max-width: none;
+  }
+  html[data-focus-mode="1"] .markdown > p,
+  html[data-focus-mode="1"] .markdown li {
+    max-width: none;
   }
 }
 
@@ -502,8 +515,4 @@ html[data-reading='sepia'][data-theme='light'] .markdown table tr {
 }
 html[data-reading='sepia'][data-theme='light'] .markdown table thead tr {
   background-color: rgba(120, 90, 40, 0.08);
-}
-html[data-reading='sepia'][data-theme='light'] #focus-mode-toggle,
-html[data-reading='sepia'][data-theme='light'] #sepia-toggle {
-  background: #f4ecd8;
 }

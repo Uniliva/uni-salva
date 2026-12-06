@@ -1,6 +1,6 @@
 ---
 title: "Visão geral e comparação de mercado"
-description: "Guia rápido para escolher banco de dados: relacional vs NoSQL, tipos de NoSQL, comparação entre MySQL, PostgreSQL, Aurora, Oracle, MongoDB, DynamoDB e Redis."
+description: "Guia rápido para escolher banco de dados: relacional vs NoSQL, tipos de NoSQL, comparação entre MySQL, PostgreSQL, Aurora, Oracle, MongoDB, DynamoDB, Firebase, Cassandra e Redis."
 sidebar_position: 0
 tags: [banco-de-dados, sql, nosql, comparacao]
 created: 2026-12-05
@@ -8,41 +8,24 @@ updated: 2026-12-05
 ---
 
 :::info Resumo
-Não existe "o melhor banco", existe o banco **certo para o seu problema**. Esta página é a porta de entrada da seção: mostra como escolher em poucos minutos, o que muda entre relacional e NoSQL, compara os sete bancos que a gente estuda aqui e explica por que o mercado acaba escolhendo cada um. Na dúvida, comece por um relacional (PostgreSQL ou MySQL) e só complique quando houver um motivo concreto.
+Não existe "o melhor banco", existe o banco **certo para o seu problema**. Esta página é a porta de entrada da seção: mostra como escolher em poucos minutos, o que muda entre relacional e NoSQL, compara os nove bancos que a gente estuda aqui e explica por que o mercado acaba escolhendo cada um. Na dúvida, comece por um relacional (PostgreSQL ou MySQL) e só complique quando houver um motivo concreto.
 :::
 
 ## Como escolher em 30 segundos
 
 Responda as perguntas de cima para baixo e pare na primeira caixa verde. É um atalho, não uma lei: o resto da página explica o porquê de cada caminho.
 
-```mermaid
-flowchart TD
-    A[Preciso guardar dados] --> B{Dado temporário,<br/>acesso ultrarrápido?}
-    B -- Sim --> R[Redis<br/>cache, sessão, fila]
-    B -- Não --> C{Tem relações fortes<br/>e precisa de transação?}
-    C -- Sim --> D{Já está na AWS<br/>e quer menos operação?}
-    D -- Sim --> AU[Aurora]
-    D -- Não --> E{Empresa já usa Oracle<br/>ou sistema legado?}
-    E -- Sim --> OR[Oracle]
-    E -- Não --> F{Precisa de recursos avançados:<br/>JSON, geo, extensões?}
-    F -- Sim --> PG[PostgreSQL]
-    F -- Não --> MY[MySQL]
-    C -- Não --> G{Escala massiva com<br/>acesso previsível por chave?}
-    G -- Sim --> DY[DynamoDB]
-    G -- Não --> H{Dados flexíveis,<br/>formato muda sempre?}
-    H -- Sim --> MO[MongoDB]
-    H -- Não --> PG
+![Fluxo de decisão: de "preciso guardar dados" até o banco indicado, passando por Redis, relacionais, Firestore, Cassandra, DynamoDB e MongoDB](./assets/fluxo-de-decisao.svg)
 
-    style R fill:#c8e6c9
-    style AU fill:#c8e6c9
-    style OR fill:#c8e6c9
-    style PG fill:#c8e6c9
-    style MY fill:#c8e6c9
-    style DY fill:#c8e6c9
-    style MO fill:#c8e6c9
-```
+O desenho editável está em [fluxo-de-decisao.drawio](./assets/fluxo-de-decisao.drawio) (abre no [draw.io](https://app.diagrams.net)).
 
 ## Relacional vs NoSQL: o que muda de verdade
+
+Antes dos detalhes, o mapa: cada banco desta seção no seu modelo de dados.
+
+![Mapa dos bancos por modelo de dados: relacional, documento, chave-valor e colunar](./assets/mapa-por-modelo.svg)
+
+Desenho editável: [mapa-por-modelo.drawio](./assets/mapa-por-modelo.drawio).
 
 "NoSQL" não é um bicho único; é um guarda-chuva para tudo que não segue o modelo de tabelas com SQL. Mas as diferenças práticas aparecem em cinco pontos.
 
@@ -91,7 +74,7 @@ Cada família resolve um tipo de problema. Os exemplos abaixo são só para dar 
 
 ### Documento
 
-Guarda documentos (parecidos com JSON) completos, cada um com seu formato. Bom para objetos "inteiros" que você lê e grava de uma vez. Exemplo desta seção: **MongoDB**.
+Guarda documentos (parecidos com JSON) completos, cada um com seu formato. Bom para objetos "inteiros" que você lê e grava de uma vez. Exemplos desta seção: **MongoDB** e o **Firestore** (do Firebase), que acrescenta sincronização em tempo real e modo offline para apps.
 
 ```json title="um documento de pedido"
 {
@@ -116,7 +99,7 @@ GET sessao:abc123
 
 ### Colunar (*wide-column*)
 
-Organiza por famílias de colunas em vez de linhas, pensado para volumes enormes com escrita pesada, como séries temporais e logs. Exemplos de mercado: Apache Cassandra e HBase (não fazem parte desta seção, mas é bom conhecer o nome). O DynamoDB às vezes aparece nessa categoria por causa da modelagem por chave de partição.
+Organiza por famílias de colunas em vez de linhas, pensado para volumes enormes com escrita pesada, como séries temporais e logs. Exemplo desta seção: **Apache Cassandra**, que nasceu para escrita massiva espalhada em vários data centers (HBase é outro nome que vale conhecer). O DynamoDB às vezes aparece nessa categoria por causa da modelagem por chave de partição.
 
 ### Grafo
 
@@ -124,7 +107,7 @@ Guarda **nós e relações** e é imbatível para perguntas do tipo "amigos de a
 
 ## Tabela comparativa geral
 
-Visão de sobrevoo dos sete bancos desta seção. "Escala" é a tendência natural de cada um, não um limite absoluto.
+Visão de sobrevoo dos nove bancos desta seção. "Escala" é a tendência natural de cada um, não um limite absoluto.
 
 | Banco | Modelo | Licença / custo | Escala | Onde brilha | Ponto fraco | Curva de aprendizado |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -134,6 +117,8 @@ Visão de sobrevoo dos sete bancos desta seção. "Escala" é a tendência natur
 | **Oracle** | Relacional | Comercial, licenciamento caro e complexo | Vertical forte, clusters (RAC) | Bancos, ERPs, sistemas críticos e legados | Custo e complexidade de licença; dependência do fornecedor | Alta |
 | **MongoDB** | Documento | Código aberto (SSPL) e serviço gerenciado (Atlas) | Horizontal por sharding | Dados flexíveis, objetos aninhados, protótipos rápidos | Sem joins robustos; modelagem ruim vira dor de cabeça | Baixa para começar, média para modelar bem |
 | **DynamoDB** | Chave-valor / documento | Serviço da AWS, cobrança por capacidade ou uso | Horizontal, praticamente sem teto | Escala massiva com acesso previsível, latência estável | Consultas fora dos padrões planejados são difíceis; modelagem exige antecipar acessos | Média a alta (pela modelagem) |
+| **Firebase (Firestore)** | Documento (com tempo real e offline) | Serviço do Google, cobrança por leitura, escrita e armazenamento | Horizontal, gerenciada | Apps web e mobile com sincronização em tempo real, protótipo rápido | Custo por operação pode surpreender; consultas limitadas (sem joins); preso ao Google | Baixa para começar, média para modelar e proteger com regras |
+| **Cassandra** | Colunar (wide-column) | Código aberto (Apache 2.0); serviços gerenciados de terceiros e da nuvem | Horizontal, sem mestre, multi-datacenter | Escrita massiva, séries temporais, alta disponibilidade geográfica | Modelagem rígida por consulta; operação complexa; consistência exige cuidado | Alta |
 | **Redis** | Chave-valor em memória | Código aberto (confira a licença da versão que usar) e serviços gerenciados | Vertical + cluster | Cache, sessão, filas, ranking, contadores | Dados vivem em memória (caro) e não é feito para ser o banco principal | Baixa |
 
 :::warning Licenças mudam
@@ -181,6 +166,18 @@ Rankings como o [DB-Engines](https://db-engines.com/en/ranking) e pesquisas como
 - Evoluir o formato é fácil, ótimo para produto em descoberta ou dados que variam de item para item (catálogos, conteúdo).
 - Cuidado: flexibilidade sem planejamento vira dados inconsistentes e consultas lentas.
 
+### Por que Firebase (Firestore) para apps com tempo real
+
+- A tela atualiza sozinha quando o dado muda (*listeners*), e o app continua funcionando offline e sincroniza depois. Para chat, colaboração e painéis ao vivo, isso economiza meses.
+- Autenticação, regras de segurança e SDKs de web e mobile vêm no mesmo pacote, então um time pequeno entrega rápido.
+- Em troca: cobrança por leitura e escrita (uma tela mal desenhada vira conta alta), consultas limitadas e dependência do Google.
+
+### Por que Cassandra para escrita massiva e vários data centers
+
+- Não tem nó mestre: qualquer nó aceita escrita, e dá para espalhar réplicas por regiões. Boa escolha quando "não pode parar" e o volume de escrita é enorme.
+- Brilha em séries temporais, telemetria e históricos, com consultas conhecidas de antemão.
+- Em troca: modelagem pensada por consulta, sem joins, e operação trabalhosa. Muita gente prefere um serviço gerenciado compatível.
+
 ### Redis como cache e não como banco principal
 
 - Vive em memória, então responde em fração de milissegundo. Perfeito para cache, sessão, fila, ranking e limite de requisições.
@@ -190,17 +187,11 @@ Rankings como o [DB-Engines](https://db-engines.com/en/ranking) e pesquisas como
 
 *Polyglot persistence* é a ideia de usar **vários bancos no mesmo sistema**, cada um no que faz melhor, em vez de forçar um só a fazer tudo. É comum em sistemas de médio e grande porte.
 
-Exemplo de loja virtual: o relacional cuida do que não pode errar (pedidos e pagamento), o documento guarda o catálogo flexível, o Redis acelera o que é lido toda hora e o DynamoDB guarda eventos em volume alto.
+Exemplo de loja virtual: o relacional cuida do que não pode errar (pedidos e pagamento), o documento guarda o catálogo flexível, o Redis acelera o que é lido toda hora, o DynamoDB guarda carrinho e eventos, o Firestore sincroniza o app em tempo real e o Cassandra recebe telemetria e histórico em volume alto.
 
-```mermaid
-flowchart LR
-    U[Usuário] --> API[API da loja]
-    API --> RD[(Redis<br/>cache e sessão)]
-    API --> PG[(PostgreSQL<br/>pedidos e pagamentos)]
-    API --> MG[(MongoDB<br/>catálogo de produtos)]
-    API --> DY[(DynamoDB<br/>eventos e carrinho)]
-    RD -. miss, busca no banco .-> PG
-```
+![Arquitetura de uma loja virtual com Firestore, Redis, PostgreSQL, MongoDB, DynamoDB e Cassandra atrás da API](./assets/arquitetura-poliglota.svg)
+
+Desenho editável: [arquitetura-poliglota.drawio](./assets/arquitetura-poliglota.drawio).
 
 :::warning Mais bancos, mais problemas
 Cada banco novo é mais um para monitorar, fazer backup, atualizar e ensinar ao time. Só adicione quando o ganho for claro. Um bom relacional resolve muito mais do que parece.
@@ -214,6 +205,8 @@ Cada banco novo é mais um para monitorar, fazer backup, atualizar e ensinar ao 
 - **Escolher pela moda** (o que está no hype) em vez de pelo padrão de acesso aos dados.
 - **Ignorar o time**: o melhor banco na teoria perde para o que sua equipe sabe operar às três da manhã.
 - **Esquecer o custo na nuvem**: serviço gerenciado poupa operação, mas cobra por leitura, escrita, armazenamento e tráfego. Estime antes.
+- **Ignorar o custo por operação do Firestore**: listeners e telas que leem coleções inteiras viram conta alta. Meça leituras por tela.
+- **Usar Cassandra como se fosse relacional**: sem desenhar a tabela para cada consulta, ela vira lenta ou impossível de consultar (e `ALLOW FILTERING` não é solução).
 - **Modelar DynamoDB como se fosse relacional**: sem pensar nos acessos primeiro, as consultas ficam caras ou impossíveis.
 - **Misturar banco demais cedo demais**, criando complexidade sem necessidade.
 
@@ -226,6 +219,8 @@ Cada banco novo é mais um para monitorar, fazer backup, atualizar e ensinar ao 
 | Já estou na AWS e quero relacional sem dor operacional | Aurora | Gerenciado, compatível com MySQL ou PostgreSQL |
 | Empresa grande com ERP ou sistema legado em Oracle | Oracle | Migrar custa mais do que manter |
 | Dados em formato variável, aninhados, que mudam sempre | MongoDB | Documento flexível |
+| App web ou mobile com dados ao vivo e modo offline | Firebase (Firestore) | Sincronização em tempo real e SDKs prontos |
+| Escrita massiva, séries temporais, vários data centers | Cassandra | Sem mestre, escala horizontal na escrita |
 | Milhões de acessos por chave, latência previsível, sem servidor | DynamoDB | Escala horizontal gerenciada |
 | Página lenta porque repete a mesma consulta | Redis (como cache) | Memória, resposta quase instantânea |
 | Sessão de login, limite de requisições, ranking | Redis | Estruturas prontas e rápidas |
@@ -235,7 +230,7 @@ Cada banco novo é mais um para monitorar, fazer backup, atualizar e ensinar ao 
 
 ## Mapa da seção
 
-Cada nota abaixo aprofunda um banco desta página.
+Cada nota abaixo aprofunda um banco desta página. Para decidir com a equipe, comece pelos guias [Como escolher um banco relacional](./01-relacionais/00-como-escolher.md) e [Como escolher um banco não relacional](./02-nao-relacionais/00-como-escolher.md).
 
 - **Relacionais**
   - [MySQL](./01-relacionais/01-mysql/01-guia-rapido.md)
@@ -245,6 +240,8 @@ Cada nota abaixo aprofunda um banco desta página.
 - **Não relacionais**
   - [MongoDB](./02-nao-relacionais/01-mongodb/01-guia-rapido.md)
   - [DynamoDB](./02-nao-relacionais/02-dynamodb/01-guia-rapido.md)
+  - [Firebase (Firestore)](./02-nao-relacionais/03-firebase/01-guia-rapido.md)
+  - [Cassandra](./02-nao-relacionais/04-cassandra/01-guia-rapido.md)
   - [Redis](../10-cache/01-redis/01%20-%20Instalação%20Docker.md) (agora no grupo Cache)
 
 ## Referências

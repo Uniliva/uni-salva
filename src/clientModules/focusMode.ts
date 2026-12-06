@@ -4,7 +4,7 @@ const KEY = 'focus-mode';
 const SEPIA_KEY = 'reading-sepia';
 const SEPIA_ID = 'sepia-toggle';
 const ICON_SEPIA =
-  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>';
+  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
 const BTN_ID = 'focus-mode-toggle';
 const ICON_ON =
   '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
@@ -40,7 +40,7 @@ function isSepia(): boolean {
 function renderSepia(btn: HTMLButtonElement): void {
   const on = isSepia();
   btn.innerHTML = ICON_SEPIA;
-  const label = on ? 'Desligar o tom sépia' : 'Tom sépia para leitura (só no tema claro)';
+  const label = on ? 'Desligar o modo leitura sépia' : 'Modo leitura em tom sépia (só no tema claro)';
   btn.title = label;
   btn.setAttribute('aria-label', label);
   btn.setAttribute('aria-pressed', String(on));
@@ -55,22 +55,29 @@ function setSepia(on: boolean): void {
   if (btn) renderSepia(btn);
 }
 
-function ensureButton(): void {
-  if (!document.getElementById(SEPIA_ID)) {
-    const sb = document.createElement('button');
-    sb.id = SEPIA_ID;
-    sb.type = 'button';
-    sb.addEventListener('click', () => setSepia(!isSepia()));
-    renderSepia(sb);
-    document.body.appendChild(sb);
-  }
-  if (document.getElementById(BTN_ID)) return;
+function makeButton(id: string, onClick: () => void, render: (b: HTMLButtonElement) => void): HTMLButtonElement {
   const btn = document.createElement('button');
-  btn.id = BTN_ID;
+  btn.id = id;
   btn.type = 'button';
-  btn.addEventListener('click', () => setFocus(!isActive()));
+  btn.className = 'reading-tool';
+  btn.addEventListener('click', onClick);
   render(btn);
-  document.body.appendChild(btn);
+  return btn;
+}
+
+// Coloca os botões no início do lado direito da navbar. A navbar é do React e pode
+// ser recriada, então esta função é idempotente e roda a cada rota e mutação relevante.
+function ensureButton(): void {
+  // só depois da hidratação, para não causar divergência com o HTML do servidor
+  if (document.documentElement.dataset.hasHydrated !== 'true') return;
+  const bar = document.querySelector('.navbar__items--right');
+  if (!bar || bar.querySelector('#reading-tools')) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'reading-tools';
+  wrap.appendChild(makeButton(SEPIA_ID, () => setSepia(!isSepia()), renderSepia));
+  wrap.appendChild(makeButton(BTN_ID, () => setFocus(!isActive()), render));
+  // antes dos links do LinkedIn e do GitHub (primeiro item da direita)
+  bar.insertBefore(wrap, bar.firstChild);
 }
 
 // Só mostra o botão em páginas com sidebar de docs. Usa data-attributes porque o Docusaurus
@@ -90,6 +97,24 @@ if (typeof window !== 'undefined') {
       e.preventDefault();
       setFocus(!isActive());
     }
+  });
+}
+
+if (typeof window !== 'undefined') {
+  // Recoloca os botões se o React recriar a navbar
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      ensureButton();
+    });
+  }).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['data-has-hydrated'],
   });
 }
 
