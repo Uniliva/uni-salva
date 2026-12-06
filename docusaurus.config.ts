@@ -15,6 +15,16 @@ const config: Config = {
       onBrokenMarkdownLinks: 'warn',
     },
   },
+  clientModules: ['./src/clientModules/focusMode.ts'],
+  // Aplica foco/sépia antes da primeira pintura (evita piscar ao carregar)
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "try{var d=document.documentElement;if(localStorage.getItem('focus-mode')==='1')d.dataset.focusMode='1';if(localStorage.getItem('reading-sepia')==='1')d.dataset.reading='sepia';}catch(e){}",
+    },
+  ],
   themes: ['@docusaurus/theme-mermaid'],
 
   // Set the production url of your site here

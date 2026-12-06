@@ -381,3 +381,129 @@ html.print-measure [class*='codeBlockContent'],
 html.print-measure [class*='codeBlock'] pre {
   max-height: none !important;
 }
+
+/* Modo foco: esconde sidebar e sumário, centraliza e alarga a leitura */
+#focus-mode-toggle,
+#sepia-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--doc-border);
+  border-radius: 10px;
+  background: var(--ifm-background-color);
+  color: var(--ifm-font-color-base);
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+#focus-mode-toggle:hover,
+#focus-mode-toggle:focus-visible,
+#focus-mode-toggle[aria-pressed='true'],
+#sepia-toggle:hover,
+#sepia-toggle:focus-visible,
+#sepia-toggle[aria-pressed='true'] {
+  opacity: 1;
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+@media (min-width: 997px) {
+  html[data-docs-layout="1"] #focus-mode-toggle {
+    display: inline-flex;
+  }
+  html[data-focus-mode="1"] .theme-doc-sidebar-container {
+    display: none;
+  }
+  html[data-focus-mode="1"] [class*='docItemCol'] {
+    max-width: none !important;
+    flex-basis: 100% !important;
+  }
+  html[data-focus-mode="1"] .col:has(> .theme-doc-toc-desktop),
+  html[data-focus-mode="1"] .theme-doc-toc-desktop {
+    display: none;
+  }
+  html[data-focus-mode="1"] .theme-doc-markdown,
+  html[data-focus-mode="1"] [class*='docItemContainer'] > article {
+    max-width: 50rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  html[data-focus-mode="1"] [class*='docItemContainer'] {
+    max-width: 56rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Botão sépia: ao lado do modo foco; só faz sentido no tema claro */
+#sepia-toggle {
+  right: 3.5rem;
+  display: inline-flex;
+}
+html[data-theme='dark'] #sepia-toggle {
+  display: none;
+}
+@media (max-width: 996px) {
+  #sepia-toggle {
+    right: 1rem;
+  }
+}
+
+/* Tom sépia (leitura): só sobrescreve as variáveis do tema claro; a tipografia não muda */
+html[data-reading='sepia'][data-theme='light'] {
+  --ifm-color-primary: #9a4a12;
+  --ifm-color-primary-dark: #8a4310;
+  --ifm-color-primary-darker: #823f0f;
+  --ifm-color-primary-darkest: #6b340c;
+  --ifm-color-primary-light: #aa5416;
+  --ifm-color-primary-lighter: #b25818;
+  --ifm-color-primary-lightest: #c46d2e;
+  --ifm-font-color-base: #433422;
+  --ifm-font-color-secondary: #6b5a43;
+  --ifm-color-emphasis-700: #5c4c37;
+  --ifm-background-color: #f4ecd8;
+  --ifm-background-surface-color: #f4ecd8;
+  --ifm-navbar-background-color: #f4ecd8;
+  --ifm-menu-color-background-hover: rgba(67, 52, 34, 0.07);
+  --ifm-table-border-color: #dccfae;
+  --ifm-hr-background-color: #dccfae;
+  --docusaurus-highlighted-code-line-bg: rgba(67, 52, 34, 0.1);
+  --doc-border: #dccfae;
+}
+html[data-reading='sepia'][data-theme='light'] body,
+html[data-reading='sepia'][data-theme='light'] .navbar,
+html[data-reading='sepia'][data-theme='light'] [class*='docMainContainer'] {
+  background-color: #f4ecd8;
+}
+html[data-reading='sepia'][data-theme='light'] .prism-code,
+html[data-reading='sepia'][data-theme='light'] [class*='codeBlockContainer'] pre {
+  background-color: #ece1c5 !important;
+  color: #433422 !important;
+}
+html[data-reading='sepia'][data-theme='light'] [class*='codeBlockContainer'] {
+  background-color: #ece1c5 !important;
+}
+html[data-reading='sepia'][data-theme='light'] .markdown code {
+  color: #6b340c;
+  background-color: rgba(120, 90, 40, 0.08);
+}
+html[data-reading='sepia'][data-theme='light'] .alert {
+  background-color: rgba(120, 90, 40, 0.06);
+  color: #433422;
+}
+html[data-reading='sepia'][data-theme='light'] .markdown table tr {
+  background-color: transparent;
+}
+html[data-reading='sepia'][data-theme='light'] .markdown table thead tr {
+  background-color: rgba(120, 90, 40, 0.08);
+}
+html[data-reading='sepia'][data-theme='light'] #focus-mode-toggle,
+html[data-reading='sepia'][data-theme='light'] #sepia-toggle {
+  background: #f4ecd8;
+}
