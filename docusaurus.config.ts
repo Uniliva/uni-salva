@@ -56,10 +56,6 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },
         theme: {
           customCss: './src/css/custom.css',
@@ -98,6 +94,11 @@ const config: Config = {
           sidebarId: 'aiNotesSidebar',
           position: 'left',
           label: 'AI Notes',
+        },{
+          type: 'docSidebar',
+          sidebarId: 'archNotesSidebar',
+          position: 'left',
+          label: 'Arch Notes',
         },
         {
           href: 'https://www.linkedin.com/in/uniliva',

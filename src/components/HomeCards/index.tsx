@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import {Code, Cloud, Server, Sparkles, ArrowRight} from 'lucide-react';
+import {Code, Cloud, Server, Sparkles, Landmark, ArrowRight} from 'lucide-react';
 import styles from './styles.module.css';
 
 const cards = [
@@ -27,6 +27,12 @@ const cards = [
     title: 'AI Notes',
     desc: 'LLMs, contexto e prompts, RAG, MCP, agentes e Skills.',
     Icon: Sparkles,
+  },
+  {
+    to: '/docs/arch-notes',
+    title: 'Arch Notes',
+    desc: 'SOLID, clean code, hexagonal, system design e multi-tenant.',
+    Icon: Landmark,
   },
 ];
 

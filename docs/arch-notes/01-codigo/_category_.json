@@ -1,0 +1,8 @@
+{
+  "label": "📐 Código e boas práticas",
+  "position": 1,
+  "link": {
+    "type": "generated-index",
+    "description": "SOLID, clean code e boas práticas do dia a dia."
+  }
+}

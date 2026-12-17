@@ -1,0 +1,8 @@
+{
+  "label": "🧩 Arquitetura de software",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Como organizar a aplicação: arquitetura hexagonal e multi-tenant."
+  }
+}
