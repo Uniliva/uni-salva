@@ -5,7 +5,7 @@ sidebar_label: "✍️ Prompts"
 sidebar_position: 2
 tags: [ia, prompt]
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-17
 ---
 
 :::info Resumo
@@ -22,7 +22,9 @@ O **prompt** é a instrução enviada ao modelo. Quanto mais claro o objetivo, o
 - **Prompt do usuário**: a tarefa do momento.
 - **Few-shot**: incluir poucos exemplos de entrada e saída esperada.
 - **Zero-shot**: pedir sem exemplos.
-- **Saída estruturada**: pedir um formato (por exemplo, JSON) para facilitar o uso por código.
+- **Saída estruturada** (*structured outputs*): pedir um formato (por exemplo, JSON) para facilitar o uso por código. Várias APIs permitem passar um *schema* e garantem que a resposta o siga, o que é mais confiável que só pedir no texto.
+- **Tags XML**: separar partes do prompt com tags (`<documento>`, `<instrucoes>`) ajuda o modelo a não misturar instruções e dados.
+- **Esforço de raciocínio**: em modelos de raciocínio, em vez de pedir "pense passo a passo" no texto, use o parâmetro de raciocínio (*extended thinking* ou esforço) da API (**confirmar** o nome por modelo).
 
 ## Como fazer
 
@@ -41,6 +43,9 @@ Texto: <cole o texto aqui>
 - Para raciocínio mais longo, peça para pensar por etapas antes da resposta final (o ganho depende do modelo, **confirmar**).
 - Peça para usar só o contexto fornecido quando quiser reduzir alucinação.
 - Itere: teste, olhe o erro, ajuste o prompt.
+- Modelos novos seguem instruções de forma mais literal: prompts antigos cheios de CAIXA ALTA e "NUNCA" podem exagerar. Explique o *porquê* da regra em vez de gritar.
+- Guarde um conjunto de casos de teste (as entradas que já deram problema) e rode a cada mudança no prompt; veja [Boas práticas](../05-boas-praticas.md).
+- Trate o prompt como código: versione e revise.
 
 ## Referências
 

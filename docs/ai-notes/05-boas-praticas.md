@@ -5,7 +5,7 @@ sidebar_label: "✅ Boas práticas"
 sidebar_position: 5
 tags: [ia, boas-praticas]
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-17
 ---
 
 :::info Resumo
@@ -41,3 +41,25 @@ flowchart TD
 - Comece simples (prompt) e só adicione RAG, ferramentas e agentes se precisar.
 - Dê o mínimo de permissão a ferramentas e servidores MCP; confirme ações destrutivas.
 - Meça com exemplos reais antes de confiar em uma configuração.
+
+## Avaliação (*evals*)
+
+Detalhes em [Avaliação e observabilidade](./06-avaliacao-e-observabilidade.md).
+
+- Monte um conjunto pequeno de casos reais (entrada e resposta esperada ou critério) e rode a cada mudança de prompt, modelo ou ferramenta. Sem isso, "melhorou" é só impressão.
+- Prefira checagens automáticas quando der (teste passa, JSON válido, fonte citada). Para respostas abertas, use um modelo como juiz (*LLM-as-judge*) com critérios claros e confira por amostragem humana.
+- Reavalie ao trocar de versão do modelo: o comportamento muda mesmo com o mesmo prompt.
+
+## Segurança
+
+Detalhes em [Segurança de agentes](./04-agentes-e-integracoes/05-seguranca-de-agentes.md).
+
+- **Prompt injection**: texto em páginas, e-mails, arquivos e resultados de tools pode trazer instruções maliciosas. Trate tudo que o agente lê como dado, nunca como ordem.
+- Combinação perigosa: acesso a dados privados, leitura de conteúdo não confiável e capacidade de enviar dados para fora. Evite juntar as três no mesmo agente sem confirmação humana.
+- Rode agentes em ambiente isolado (container, conta com poucos privilégios) e peça aprovação para ações irreversíveis (apagar, pagar, enviar, publicar).
+- Registre o que o agente fez (logs) para poder auditar.
+
+## Custo e latência
+
+- Use o menor modelo que atende, cache de prompt para prefixos repetidos e processamento em lote (*batch*) para trabalho que não precisa de resposta imediata (**confirmar** descontos por provedor).
+- Raciocínio e agentes gastam muitos tokens; defina limites de passos e de orçamento.

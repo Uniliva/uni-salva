@@ -5,7 +5,7 @@ sidebar_label: "⚖️ Alternativas ao RAG"
 sidebar_position: 2
 tags: [ia, rag, contexto]
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-17
 ---
 
 :::info Resumo
@@ -26,7 +26,7 @@ RAG não é a única forma de dar conhecimento ao modelo. Conforme as janelas de
 - **Prós**: simples, sem índice nem busca para falhar.
 - **Contras**: custo e latência crescem com o tamanho; limite da janela; qualidade pode cair em contextos muito longos (**confirmar** no modelo usado).
 
-A Anthropic cita essa abordagem como opção para bases pequenas e diz que o cache de prompt a torna bem mais rápida e barata, mas que, com a base crescendo, é preciso uma solução mais escalável (ver [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)). Um limite aproximado de 200 mil tokens aparece em artigos de terceiros; **confirmar** antes de usar como regra.
+A Anthropic cita essa abordagem como opção para bases pequenas e diz que o cache de prompt a torna bem mais rápida e barata, mas que, com a base crescendo, é preciso uma solução mais escalável (ver [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval)). Com janelas de 1 milhão de tokens nos modelos mais recentes da Anthropic (**confirmar** por modelo), "colocar tudo no prompt" cabe em bases bem maiores que antes. Isso não torna RAG obsoleto: custo, latência e perda de atenção em contextos muito longos continuam, então meça.
 
 ### 2. Cache de prompt / contexto
 

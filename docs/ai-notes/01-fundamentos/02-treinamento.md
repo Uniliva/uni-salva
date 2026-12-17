@@ -5,7 +5,7 @@ sidebar_label: "🏋️ Treinamento"
 sidebar_position: 2
 tags: [ia, llm, treinamento]
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-17
 ---
 
 :::info Resumo
@@ -22,6 +22,9 @@ Um LLM passa por etapas: **pré-treino** (aprende a língua e muito conhecimento
 - **Pré-treino** (*pre-training*): o modelo aprende a prever o próximo token em enormes volumes de texto. É a etapa mais cara e gera o "modelo base".
 - **Ajuste fino** (*fine-tuning*): treino adicional, em dados menores e específicos, para uma tarefa ou estilo (por exemplo, seguir instruções).
 - **RLHF** (*Reinforcement Learning from Human Feedback*): pessoas comparam respostas e o modelo é ajustado para preferir as melhores. Alinha o comportamento (útil, seguro).
+- **RLAIF e IA constitucional** (*Constitutional AI*): parte do feedback vem de outro modelo guiado por princípios escritos, em vez de só de pessoas.
+- **Aprendizado por reforço com recompensa verificável** (*RLVR*): o modelo é treinado em tarefas em que dá para checar a resposta automaticamente (testes de código, contas), o que ajudou a criar os modelos de raciocínio (**confirmar** os detalhes por provedor, pois muitos não são públicos).
+- **Destilação** (*distillation*): treinar um modelo menor para imitar um maior, ganhando velocidade e custo.
 
 ```mermaid
 flowchart LR

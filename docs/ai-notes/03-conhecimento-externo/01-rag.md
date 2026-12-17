@@ -5,7 +5,7 @@ sidebar_label: "🔎 RAG"
 sidebar_position: 1
 tags: [ia, rag]
 created: 2026-12-02
-updated: 2026-12-02
+updated: 2026-12-17
 ---
 
 :::info Resumo
@@ -59,6 +59,9 @@ Pergunta: <pergunta do usuário>
 - Mantenha o índice atualizado quando os documentos mudam.
 - RAG x fine-tuning: RAG injeta *conhecimento* e é fácil de atualizar; fine-tuning muda *comportamento* e estilo.
 - Busca híbrida (vetorial mais palavra-chave) e reranqueamento costumam melhorar resultados (**confirmar** o ganho no seu caso).
+- Avalie o RAG em duas partes: a *recuperação* (o trecho certo veio no topo?) e a *geração* (a resposta usou os trechos fielmente?). Sem separar, você não sabe qual consertar.
+- Dados de terceiros viram contexto: documentos indexados podem conter instruções maliciosas (*prompt injection indireta*). Trate como dado e controle quem pode escrever na base.
+- Hoje o RAG também aparece como *ferramenta* de um agente (ele decide quando e o que buscar), em vez de um passo fixo antes de toda pergunta.
 
 - Nem sempre RAG é a melhor escolha: veja as [alternativas](./02-alternativas-ao-rag.md).
 
