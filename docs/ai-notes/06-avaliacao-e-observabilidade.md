@@ -2,7 +2,7 @@
 title: "Avaliação e observabilidade"
 description: "Como medir se uma aplicação com LLM funciona (evals) e acompanhar o que ela faz em produção."
 sidebar_label: "📏 Avaliação e observabilidade"
-sidebar_position: 8
+sidebar_position: 9
 tags: [ia, evals, observabilidade]
 created: 2026-12-17
 updated: 2026-12-17

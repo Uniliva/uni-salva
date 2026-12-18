@@ -38,13 +38,18 @@ Siga os grupos na ordem: cada um usa conceitos do anterior.
 | 🧠 Agentes pessoais | [Hermes Agent](./06-agentes-pessoais/01-hermes.md) | Agente que aprende skills e memória com o uso |
 | 🧠 Agentes pessoais | [OpenClaw](./06-agentes-pessoais/02-openclaw.md) | Assistente auto-hospedado nos seus apps de mensagem |
 | 🧠 Agentes pessoais | [Second brain](./06-agentes-pessoais/03-second-brain.md) | Base pessoal de notas como memória do agente |
+| 🏗️ Arquiteturas com IA | [Assistente com RAG e ferramentas](./07-arquiteturas-com-ia/01-assistente-com-rag.md) | Orquestrador, busca e ações |
+| 🏗️ Arquiteturas com IA | [Expondo seu produto com MCP](./07-arquiteturas-com-ia/02-expondo-seu-produto-com-mcp.md) | Servidor MCP para agentes dos clientes |
+| 🏗️ Arquiteturas com IA | [Gateway de LLM](./07-arquiteturas-com-ia/03-gateway-de-llm.md) | Roteamento, custo e proteções centrais |
+| 🏗️ Arquiteturas com IA | [Multiagentes](./07-arquiteturas-com-ia/04-multiagentes-e-orquestracao.md) | Orquestrador, subagentes e revisão |
+| 🏗️ Arquiteturas com IA | [Pipeline assíncrono](./07-arquiteturas-com-ia/05-pipeline-assincrono-de-ia.md) | Fila, lote e revisão humana |
 | ✅ Fechamento | [Boas práticas](./05-boas-praticas.md) | Checklist, avaliação, segurança e custo |
 | ✅ Fechamento | [Avaliação e observabilidade](./06-avaliacao-e-observabilidade.md) | Evals, modelo como juiz e traces |
 | ✅ Fechamento | [Glossário](./07-glossario.md) | Termos de A a Z com links |
 
 ```mermaid
 flowchart LR
-    A[Fundamentos] --> B[Contexto e prompts] --> C[Conhecimento externo] --> D[Agentes e integrações] --> H[Harness e métodos] --> P[Agentes pessoais] --> E[Boas práticas]
+    A[Fundamentos] --> B[Contexto e prompts] --> C[Conhecimento externo] --> D[Agentes e integrações] --> H[Harness e métodos] --> P[Agentes pessoais] --> X[Arquiteturas com IA] --> E[Boas práticas]
 ```
 
 ## O que há de novo nesta revisão (dez/2026)

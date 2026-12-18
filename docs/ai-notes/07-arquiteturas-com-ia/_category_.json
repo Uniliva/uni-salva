@@ -1,0 +1,8 @@
+{
+  "label": "🏗️ Arquiteturas com IA",
+  "position": 7,
+  "link": {
+    "type": "generated-index",
+    "description": "Desenhos de sistemas que usam LLM, e como expor ferramentas para clientes via MCP e APIs."
+  }
+}
