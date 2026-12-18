@@ -80,7 +80,7 @@ Não exponha a porta 11434 na internet: a API não tem autenticação própria. 
 ## Dicas e armadilhas
 
 :::tip Dica
-Comece com um modelo pequeno e suba de tamanho só se a qualidade não bastar. Compare com a API usando o mesmo [conjunto de testes](../06-avaliacao-e-observabilidade.md).
+Comece com um modelo pequeno e suba de tamanho só se a qualidade não bastar. Compare com a API usando o mesmo [conjunto de testes](../08-qualidade-e-seguranca/02-avaliacao-e-observabilidade.md).
 :::
 
 - Se o modelo não cabe na VRAM, parte vai para a RAM e fica muito lento. Escolha uma quantização menor ou um modelo menor.

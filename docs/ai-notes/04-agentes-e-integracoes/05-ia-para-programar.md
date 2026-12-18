@@ -2,7 +2,7 @@
 title: "Usando IA para programar"
 description: "Agentes de código como o Claude Code: instruções do projeto, hooks, subagentes e um fluxo de trabalho seguro."
 sidebar_label: "👨‍💻 IA para programar"
-sidebar_position: 4
+sidebar_position: 5
 tags: [ia, agentes, codigo, claude-code]
 created: 2026-12-17
 updated: 2026-12-17
@@ -93,7 +93,7 @@ Leia o diff, rode os testes e abra um *pull request* para revisão humana. O age
 ## Dicas e armadilhas
 
 :::warning Atenção
-Evite liberar tudo sem perguntar (modos que pulam permissões) fora de um ambiente isolado, como um container sem segredos. Veja [Segurança de agentes](./05-seguranca-de-agentes.md).
+Evite liberar tudo sem perguntar (modos que pulam permissões) fora de um ambiente isolado, como um container sem segredos. Veja [Segurança de agentes](../08-qualidade-e-seguranca/01-seguranca-de-agentes.md).
 :::
 
 - Tarefas pequenas e bem descritas funcionam melhor que "refaça tudo". Divida e peça por etapas.

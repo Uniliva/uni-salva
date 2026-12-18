@@ -69,7 +69,7 @@ npm run lint && npm test && npm run build
 
 ### 3. Limite o que ele pode fazer
 
-Comece com permissões estreitas (só leitura, comandos allowlist) e abra aos poucos. Veja [Boas práticas](../05-boas-praticas.md).
+Comece com permissões estreitas (só leitura, comandos allowlist) e abra aos poucos. Veja [Boas práticas](../08-qualidade-e-seguranca/03-boas-praticas.md).
 
 ### 4. Ajuste o harness quando o agente errar
 

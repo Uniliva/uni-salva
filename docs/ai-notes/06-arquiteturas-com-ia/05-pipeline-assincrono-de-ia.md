@@ -61,7 +61,7 @@ Respeite limites do provedor com retentativa e *backoff* exponencial, e use lote
 ## Dicas e armadilhas
 
 - Guarde a versão do prompt e do modelo junto do resultado, para reprocessar quando mudar.
-- Meça a taxa de acerto em amostra revisada; veja [Avaliação](../06-avaliacao-e-observabilidade.md).
+- Meça a taxa de acerto em amostra revisada; veja [Avaliação](../08-qualidade-e-seguranca/02-avaliacao-e-observabilidade.md).
 - Dados pessoais nos documentos: defina retenção e mascaramento.
 
 ## Referências

@@ -2,7 +2,7 @@
 title: "Segurança de agentes"
 description: "Prompt injection, permissões, sandbox e aprovação humana para agentes que agem no mundo real."
 sidebar_label: "🛡️ Segurança de agentes"
-sidebar_position: 5
+sidebar_position: 1
 tags: [ia, agentes, seguranca]
 created: 2026-12-17
 updated: 2026-12-17
@@ -14,12 +14,12 @@ Um agente lê conteúdo de fora e executa ações reais. Isso cria o risco centr
 
 ## Quando usar
 
-- Antes de dar a um agente acesso a e-mail, arquivos, banco, navegador, terminal ou [servidores MCP](./02-mcp.md).
+- Antes de dar a um agente acesso a e-mail, arquivos, banco, navegador, terminal ou [servidores MCP](../04-agentes-e-integracoes/02-mcp.md).
 - Ao revisar um agente que já roda e você não sabe o que ele pode fazer.
 
 ## Pré-requisitos
 
-- Entender o [loop do agente](./01-ferramentas-e-agentes.md) e como o [contexto](../02-contexto-e-prompts/01-contexto.md) mistura instruções e dados.
+- Entender o [loop do agente](../04-agentes-e-integracoes/01-ferramentas-e-agentes.md) e como o [contexto](../02-contexto-e-prompts/01-contexto.md) mistura instruções e dados.
 
 ## Conceitos-chave
 
@@ -50,7 +50,7 @@ Liste as fontes de entrada (quem pode escrever nelas?) e as ações de saída (o
 
 - Tokens com escopo mínimo e de curta duração; conta de serviço própria, nunca a sua pessoal de administrador.
 - Ferramentas só de leitura quando possível; escrita separada e protegida.
-- Em [MCP](./02-mcp.md), instale só servidores confiáveis e revise o que cada tool faz.
+- Em [MCP](../04-agentes-e-integracoes/02-mcp.md), instale só servidores confiáveis e revise o que cada tool faz.
 
 ### 3. Isolar a execução
 
@@ -67,7 +67,7 @@ Peça confirmação para: apagar, pagar, enviar mensagens, publicar, mudar permi
 
 ### 5. Registrar e monitorar
 
-Guarde logs de cada tool call (quem, o quê, com quais argumentos). Veja [Avaliação e observabilidade](../06-avaliacao-e-observabilidade.md).
+Guarde logs de cada tool call (quem, o quê, com quais argumentos). Veja [Avaliação e observabilidade](./02-avaliacao-e-observabilidade.md).
 
 ## Dicas e armadilhas
 

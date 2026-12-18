@@ -112,7 +112,7 @@ Use `enum` para campos com opções fechadas e marque como `required` só o que 
 - Se o provedor não oferece schema garantido, valide com uma biblioteca (Pydantic, Zod) e tente de novo em caso de erro.
 - Imagens e PDFs consomem muitos tokens: reduza a resolução ou envie só as páginas necessárias.
 - Texto em imagem de baixa qualidade vira erro de leitura; para documentos digitais, extrair o texto antes costuma ser mais barato e preciso.
-- Dados pessoais em imagens e PDFs seguem a mesma regra de [boas práticas](../05-boas-praticas.md): saiba para onde vão.
+- Dados pessoais em imagens e PDFs seguem a mesma regra de [boas práticas](../08-qualidade-e-seguranca/03-boas-praticas.md): saiba para onde vão.
 
 ## Referências
 

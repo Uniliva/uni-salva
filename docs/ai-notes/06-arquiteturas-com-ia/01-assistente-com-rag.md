@@ -56,12 +56,12 @@ nunca com uma conta de serviço onipotente.
 
 ### 3. Registre tudo
 
-Guarde pergunta, trechos recuperados, tool calls e resposta. Sem isso não dá para depurar nem [avaliar](../06-avaliacao-e-observabilidade.md).
+Guarde pergunta, trechos recuperados, tool calls e resposta. Sem isso não dá para depurar nem [avaliar](../08-qualidade-e-seguranca/02-avaliacao-e-observabilidade.md).
 
 ## Dicas e armadilhas
 
 :::warning Atenção
-Documento recuperado também é entrada não confiável: pode conter instruções maliciosas. Veja [Segurança de agentes](../04-agentes-e-integracoes/05-seguranca-de-agentes.md).
+Documento recuperado também é entrada não confiável: pode conter instruções maliciosas. Veja [Segurança de agentes](../08-qualidade-e-seguranca/01-seguranca-de-agentes.md).
 :::
 
 - Filtre a busca por permissão **antes** de enviar trechos ao modelo, senão ele pode vazar o que o usuário não podia ver.

@@ -20,7 +20,7 @@ Em vez de (ou além de) construir seu próprio chat, você publica um **servidor
 ## Pré-requisitos
 
 - [MCP](../04-agentes-e-integracoes/02-mcp.md)
-- [Segurança de agentes](../04-agentes-e-integracoes/05-seguranca-de-agentes.md)
+- [Segurança de agentes](../08-qualidade-e-seguranca/01-seguranca-de-agentes.md)
 
 ## Conceitos-chave
 

@@ -2,7 +2,7 @@
 title: "Avaliação e observabilidade"
 description: "Como medir se uma aplicação com LLM funciona (evals) e acompanhar o que ela faz em produção."
 sidebar_label: "📏 Avaliação e observabilidade"
-sidebar_position: 9
+sidebar_position: 2
 tags: [ia, evals, observabilidade]
 created: 2026-12-17
 updated: 2026-12-17
@@ -14,7 +14,7 @@ Como a saída do modelo varia, "parece bom" não basta. **Avaliações** (*evals
 
 ## Quando usar
 
-- Ao mudar prompt, modelo, ferramentas ou [RAG](./03-conhecimento-externo/01-rag.md) e querer saber se piorou.
+- Ao mudar prompt, modelo, ferramentas ou [RAG](../03-conhecimento-externo/01-rag.md) e querer saber se piorou.
 - Ao colocar um agente em produção e precisar entender falhas e gastos.
 - Ao comparar modelos ou provedores para uma tarefa sua.
 
@@ -100,8 +100,8 @@ Rode os evals a cada troca de versão do modelo. Mesmo o prompt idêntico pode s
 
 - Mude uma coisa por vez, senão não dá para saber o que causou a diferença.
 - Conferir o juiz: compare as notas dele com as suas em uma amostra antes de confiar.
-- Para [agentes](./04-agentes-e-integracoes/01-ferramentas-e-agentes.md), avalie também o **caminho** (tools certas, número de passos) e o resultado final.
-- Avalie [RAG](./03-conhecimento-externo/03-embeddings-e-busca.md) em duas partes: recuperação e geração.
+- Para [agentes](../04-agentes-e-integracoes/01-ferramentas-e-agentes.md), avalie também o **caminho** (tools certas, número de passos) e o resultado final.
+- Avalie [RAG](../03-conhecimento-externo/03-embeddings-e-busca.md) em duas partes: recuperação e geração.
 - Cuidado com dados pessoais nos logs; mascare ou limite a retenção.
 
 ## Referências

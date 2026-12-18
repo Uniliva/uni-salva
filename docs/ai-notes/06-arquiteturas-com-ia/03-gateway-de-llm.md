@@ -20,7 +20,7 @@ Um **gateway de LLM** é um proxy entre suas aplicações e os provedores de mod
 ## Pré-requisitos
 
 - [Contexto](../02-contexto-e-prompts/01-contexto.md) (cache de prompt)
-- [Avaliação e observabilidade](../06-avaliacao-e-observabilidade.md)
+- [Avaliação e observabilidade](../08-qualidade-e-seguranca/02-avaliacao-e-observabilidade.md)
 
 ## Conceitos-chave
 
@@ -63,7 +63,7 @@ Custo por app, latência e taxa de erro. Sem medir, não dá para otimizar.
 ## Dicas e armadilhas
 
 - O gateway vira ponto único de falha: rode redundante e com *timeouts*.
-- Fallback entre modelos muda o comportamento; teste a qualidade com [evals](../06-avaliacao-e-observabilidade.md).
+- Fallback entre modelos muda o comportamento; teste a qualidade com [evals](../08-qualidade-e-seguranca/02-avaliacao-e-observabilidade.md).
 - Não registre prompts com dados sensíveis sem política de retenção.
 
 ## Referências

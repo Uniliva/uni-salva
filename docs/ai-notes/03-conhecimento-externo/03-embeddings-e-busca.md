@@ -87,7 +87,7 @@ def recall_at_k(casos, buscar, k=5):
 Se já usa PostgreSQL, a extensão `pgvector` guarda vetores no mesmo banco. Para busca híbrida você combina com a busca de texto do Postgres e funde os resultados por conta própria (**confirmar** recursos atuais). Bancos vetoriais dedicados costumam trazer híbrida pronta.
 :::
 
-- Sem avaliação, qualquer ajuste é palpite. Separe medir a *recuperação* de medir a *resposta* (ver [Avaliação](../06-avaliacao-e-observabilidade.md)).
+- Sem avaliação, qualquer ajuste é palpite. Separe medir a *recuperação* de medir a *resposta* (ver [Avaliação](../08-qualidade-e-seguranca/02-avaliacao-e-observabilidade.md)).
 - Documento atualizado e índice velho dão resposta velha: reindexe quando o conteúdo muda.
 - Mais trechos no prompt não é melhor: custam tokens e diluem a atenção do modelo. Envie poucos e bons.
 - Benchmarks de blogs e fornecedores valem como direção; só o seu teste decide.

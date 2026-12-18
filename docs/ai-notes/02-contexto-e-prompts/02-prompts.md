@@ -44,7 +44,7 @@ Texto: <cole o texto aqui>
 - Peça para usar só o contexto fornecido quando quiser reduzir alucinação.
 - Itere: teste, olhe o erro, ajuste o prompt.
 - Modelos novos seguem instruções de forma mais literal: prompts antigos cheios de CAIXA ALTA e "NUNCA" podem exagerar. Explique o *porquê* da regra em vez de gritar.
-- Guarde um conjunto de casos de teste (as entradas que já deram problema) e rode a cada mudança no prompt; veja [Boas práticas](../05-boas-praticas.md).
+- Guarde um conjunto de casos de teste (as entradas que já deram problema) e rode a cada mudança no prompt; veja [Boas práticas](../08-qualidade-e-seguranca/03-boas-praticas.md).
 - Trate o prompt como código: versione e revise.
 
 ## Referências
