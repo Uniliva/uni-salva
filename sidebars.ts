@@ -61,6 +61,18 @@ const crossLinks = [
           {type: 'ref' as const, id: 'developer-notes/mensageria/kafka/arquiteturas/cargas-pesadas-e-baixa-latencia', label: 'Cargas pesadas e baixa latência'},
         ],
       },
+      {
+        type: 'category' as const,
+        label: '🤖 Arquiteturas com IA',
+        collapsed: true,
+        items: [
+          {type: 'ref' as const, id: 'ai-notes/arquiteturas-com-ia/assistente-com-rag', label: 'Assistente com RAG'},
+          {type: 'ref' as const, id: 'ai-notes/arquiteturas-com-ia/expondo-seu-produto-com-mcp', label: 'Expondo seu produto com MCP'},
+          {type: 'ref' as const, id: 'ai-notes/arquiteturas-com-ia/gateway-de-llm', label: 'Gateway de LLM'},
+          {type: 'ref' as const, id: 'ai-notes/arquiteturas-com-ia/multiagentes-e-orquestracao', label: 'Multiagentes e orquestração'},
+          {type: 'ref' as const, id: 'ai-notes/arquiteturas-com-ia/pipeline-assincrono-de-ia', label: 'Pipeline assíncrono de IA'},
+        ],
+      },
     ],
   },
 ];
