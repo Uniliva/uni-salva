@@ -9,7 +9,7 @@ updated: 2026-12-02
 ---
 
 :::info Resumo
-Trilha de estudo em ordem, do básico ao avançado: o que é um LLM, como é treinado, contexto e prompts, ferramentas e agentes, RAG, MCP, Skills e boas práticas.
+Trilha de estudo em ordem, do básico ao avançado: o que é um LLM, como é treinado, contexto e prompts, ferramentas e agentes, RAG, MCP, Skills, harness, rules, spec-driven development, agentes pessoais, second brain e boas práticas.
 :::
 
 ## Trilha de estudo
@@ -27,11 +27,17 @@ Siga os grupos na ordem: cada um usa conceitos do anterior.
 | 🤖 Agentes e integrações | [Ferramentas e agentes](./04-agentes-e-integracoes/01-ferramentas-e-agentes.md) | Do responder ao agir |
 | 🤖 Agentes e integrações | [MCP](./04-agentes-e-integracoes/02-mcp.md) | Protocolo padrão para ligar o modelo a ferramentas e dados |
 | 🤖 Agentes e integrações | [Skills](./04-agentes-e-integracoes/03-skills.md) | Instruções carregadas sob demanda |
-| ✅ Fechamento | [Boas práticas](./05-boas-praticas.md) | Checklist e escolha de técnica |
+| 🧰 Harness e métodos | [Harness](./05-harness-e-metodos/01-harness.md) | Tudo ao redor do modelo que o torna um agente |
+| 🧰 Harness e métodos | [Rules](./05-harness-e-metodos/02-rules.md) | AGENTS.md, CLAUDE.md e instruções fixas |
+| 🧰 Harness e métodos | [Spec-driven development](./05-harness-e-metodos/03-spec-driven-development.md) | Spec, plano, tarefas e só então código |
+| 🧠 Agentes pessoais | [Hermes Agent](./06-agentes-pessoais/01-hermes.md) | Agente que aprende skills e memória com o uso |
+| 🧠 Agentes pessoais | [OpenClaw](./06-agentes-pessoais/02-openclaw.md) | Assistente auto-hospedado nos seus apps de mensagem |
+| 🧠 Agentes pessoais | [Second brain](./06-agentes-pessoais/03-second-brain.md) | Base pessoal de notas como memória do agente |
+| ✅ Fechamento | [Boas práticas](./07-boas-praticas.md) | Checklist e escolha de técnica |
 
 ```mermaid
 flowchart LR
-    A[Fundamentos] --> B[Contexto e prompts] --> C[Conhecimento externo] --> D[Agentes e integrações] --> E[Boas práticas]
+    A[Fundamentos] --> B[Contexto e prompts] --> C[Conhecimento externo] --> D[Agentes e integrações] --> H[Harness e métodos] --> P[Agentes pessoais] --> E[Boas práticas]
 ```
 
 ## Dicas e armadilhas
