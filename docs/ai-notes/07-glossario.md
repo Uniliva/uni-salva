@@ -2,7 +2,7 @@
 title: "Glossário"
 description: "Termos de IA usados nas notas, em ordem alfabética, com link para onde cada um é explicado."
 sidebar_label: "📖 Glossário"
-sidebar_position: 7
+sidebar_position: 9
 tags: [ia, glossario]
 created: 2026-12-17
 updated: 2026-12-17

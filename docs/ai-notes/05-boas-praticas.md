@@ -2,7 +2,7 @@
 title: "Boas práticas"
 description: "Checklist para usar IA com segurança e qualidade."
 sidebar_label: "✅ Boas práticas"
-sidebar_position: 5
+sidebar_position: 7
 tags: [ia, boas-praticas]
 created: 2026-12-02
 updated: 2026-12-17

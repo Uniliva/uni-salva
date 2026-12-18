@@ -9,7 +9,7 @@ updated: 2026-12-17
 ---
 
 :::info Resumo
-Trilha de estudo em ordem, do básico ao avançado: o que é um LLM, como é treinado, contexto e prompts, ferramentas e agentes, RAG, MCP, Skills e boas práticas.
+Trilha de estudo em ordem, do básico ao avançado: o que é um LLM, como é treinado, contexto e prompts, ferramentas e agentes, RAG, MCP, Skills, harness, rules, spec-driven development, agentes pessoais, second brain e boas práticas.
 :::
 
 ## Trilha de estudo
@@ -32,18 +32,24 @@ Siga os grupos na ordem: cada um usa conceitos do anterior.
 | 🤖 Agentes e integrações | [Skills](./04-agentes-e-integracoes/03-skills.md) | Instruções carregadas sob demanda |
 | 🤖 Agentes e integrações | [IA para programar](./04-agentes-e-integracoes/04-ia-para-programar.md) | Agentes de código, CLAUDE.md e hooks |
 | 🤖 Agentes e integrações | [Segurança de agentes](./04-agentes-e-integracoes/05-seguranca-de-agentes.md) | Prompt injection, permissões e sandbox |
+| 🧰 Harness e métodos | [Harness](./05-harness-e-metodos/01-harness.md) | Tudo ao redor do modelo que o torna um agente |
+| 🧰 Harness e métodos | [Rules](./05-harness-e-metodos/02-rules.md) | AGENTS.md, CLAUDE.md e instruções fixas |
+| 🧰 Harness e métodos | [Spec-driven development](./05-harness-e-metodos/03-spec-driven-development.md) | Spec, plano, tarefas e só então código |
+| 🧠 Agentes pessoais | [Hermes Agent](./06-agentes-pessoais/01-hermes.md) | Agente que aprende skills e memória com o uso |
+| 🧠 Agentes pessoais | [OpenClaw](./06-agentes-pessoais/02-openclaw.md) | Assistente auto-hospedado nos seus apps de mensagem |
+| 🧠 Agentes pessoais | [Second brain](./06-agentes-pessoais/03-second-brain.md) | Base pessoal de notas como memória do agente |
 | ✅ Fechamento | [Boas práticas](./05-boas-praticas.md) | Checklist, avaliação, segurança e custo |
 | ✅ Fechamento | [Avaliação e observabilidade](./06-avaliacao-e-observabilidade.md) | Evals, modelo como juiz e traces |
 | ✅ Fechamento | [Glossário](./07-glossario.md) | Termos de A a Z com links |
 
 ```mermaid
 flowchart LR
-    A[Fundamentos] --> B[Contexto e prompts] --> C[Conhecimento externo] --> D[Agentes e integrações] --> E[Boas práticas]
+    A[Fundamentos] --> B[Contexto e prompts] --> C[Conhecimento externo] --> D[Agentes e integrações] --> H[Harness e métodos] --> P[Agentes pessoais] --> E[Boas práticas]
 ```
 
 ## O que há de novo nesta revisão (dez/2026)
 
-- Novas notas: modelos abertos e local, saída estruturada e multimodal, embeddings e busca, IA para programar, segurança de agentes, avaliação e observabilidade e glossário.
+- Novas notas: harness, rules, spec-driven development, Hermes, OpenClaw, second brain, modelos abertos e local, saída estruturada e multimodal, embeddings e busca, IA para programar, segurança de agentes, avaliação e observabilidade e glossário.
 - Modelos de raciocínio, multimodal e escolha de tamanho de modelo em [O que é IA e LLM](./01-fundamentos/01-ia-e-llm.md).
 - Engenharia de contexto, compactação e cache em [Contexto](./02-contexto-e-prompts/01-contexto.md).
 - Workflows x agentes, padrões, `AGENTS.md` e A2A em [Ferramentas e agentes](./04-agentes-e-integracoes/01-ferramentas-e-agentes.md).
